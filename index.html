@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punjab Mines E-Auction — Registered Users Directory</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <div class="brand-eyebrow">Punjab Mines &amp; Minerals • E-Auction Tracker</div>
+        <h1>Registered / Receipt Upload Users</h1>
+        <p class="header-subtitle">Click any block to see its registered users in a popup, or open its separate page.</p>
+      </div>
+      <div class="header-actions">
+        <button id="exportCsvBtn" class="btn btn-header" type="button">Export CSV</button>
+        <button id="exportJsonBtn" class="btn btn-header" type="button">Export JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="progressBanner" class="progress-banner" aria-live="polite">
+      <div id="progressText" class="progress-text">Loading auction data…</div>
+      <div class="progress-meter-wrap">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <span id="progressPct" class="progress-pct tabular">0 / 70 (0%)</span>
+      </div>
+    </section>
+
+    <section id="kpiGrid" class="kpi-grid" aria-label="Summary metrics"></section>
+
+    <section class="controls-panel" aria-label="Search and filter controls">
+      <div class="controls-row">
+        <div class="search-wrap">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Search block, address, district, user, phone…"
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="clear-search-btn" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+
+        <select id="districtSelect" class="select-control" aria-label="Filter by district"></select>
+
+        <select id="statusSelect" class="select-control" aria-label="Filter by user status">
+          <option value="ALL">All Blocks</option>
+          <option value="has_users">Has Registered Users</option>
+          <option value="empty">Empty (0 Users)</option>
+        </select>
+
+        <select id="sortSelect" class="select-control" aria-label="Sort blocks">
+          <option value="checked_desc">Sort: Most Users</option>
+          <option value="price_desc">Sort: Reserve Price (High → Low)</option>
+          <option value="price_asc">Sort: Reserve Price (Low → High)</option>
+          <option value="name_asc">Sort: Block Name (A → Z)</option>
+        </select>
+
+        <div class="segmented" role="tablist" aria-label="View mode">
+          <button type="button" data-view="blocks" class="active">Blocks</button>
+          <button type="button" data-view="categories">By Category</button>
+          <button type="button" data-view="users_summary">Users Summary</button>
+          <button type="button" data-view="users">All Entries</button>
+        </div>
+      </div>
+
+      <div id="categoryChips" class="category-chips" aria-label="Mineral category filters"></div>
+    </section>
+
+    <div class="results-meta">
+      <span id="resultsSummary" class="tabular"></span>
+    </div>
+
+    <div id="contentArea"></div>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footerMeta"></span>
+    <span>Click any card for popup • Use “Page ↗” for standalone link</span>
+  </footer>
+
+  <!-- Popup Modal for Block Registered Users -->
+  <div id="blockModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="modalEyebrow" class="modal-eyebrow"></div>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <p id="modalSubtitle" class="modal-subtitle"></p>
+        </div>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close popup">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalStatBoxes"></div>
+        <div class="modal-toolbar">
+          <input
+            id="modalSearchInput"
+            class="modal-search"
+            type="search"
+            placeholder="Filter users in this block…"
+            autocomplete="off"
+          />
+          <div class="modal-toolbar-links">
+            <a id="modalPageLink" class="btn btn-primary-soft btn-sm" href="#">Separate Page ↗</a>
+            <a id="modalLiveLink" class="btn btn-outline btn-sm" href="#" target="_blank" rel="noopener noreferrer">Live Portal ↗</a>
+          </div>
+        </div>
+        <div id="modalUsersArea"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Modal for User's Registered Blocks -->
+  <div id="userModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="userModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="userModalEyebrow" class="modal-eyebrow"></div>
+          <h2 id="userModalTitle" class="modal-title"></h2>
+          <p id="userModalSubtitle" class="modal-subtitle"></p>
+        </div>
+        <button id="userModalCloseBtn" class="modal-close" type="button" aria-label="Close user popup">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="userModalStats" class="user-modal-stats"></div>
+        <div class="modal-toolbar">
+          <input
+            id="userModalSearchInput"
+            class="modal-search"
+            type="search"
+            placeholder="Filter this user's blocks…"
+            autocomplete="off"
+          />
+          <div class="modal-toolbar-links">
+            <button id="userModalCopyPhoneBtn" class="btn btn-primary-soft btn-sm" type="button">Copy Phone</button>
+          </div>
+        </div>
+        <div id="userModalBlocksArea"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/registered_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1109 @@
+(function () {
+  "use strict";
+
+  const registry = window.AUCTION_REGISTRY;
+  if (!registry || !Array.isArray(registry.auctions)) {
+    const root = document.getElementById("contentArea");
+    if (root) {
+      root.textContent = "Data file data/registered_data.js could not be loaded. Run scripts/build_data.py first.";
+    }
+    return;
+  }
+
+  const state = {
+    view: "blocks", // "blocks" | "categories" | "users_summary" | "users"
+    search: "",
+    category: "ALL",
+    district: "ALL",
+    status: "ALL",
+    sort: "checked_desc",
+    multiBlockOnly: false,
+    collapsedCategories: new Set(),
+    activeModalAuction: null,
+    activeUserSummary: null,
+    lastFocusedElement: null,
+  };
+
+  // Compute unique user directory with exact list of blocks registered in
+  const userDirectoryMap = new Map();
+  registry.auctions.forEach((auction) => {
+    (auction.users || []).forEach((user) => {
+      const uid = user.user_id || user.registered_user;
+      if (!uid) return;
+      if (!userDirectoryMap.has(uid)) {
+        userDirectoryMap.set(uid, {
+          user_id: user.user_id || "",
+          registered_user: user.registered_user || "",
+          firm_name: user.firm_name || "",
+          phone: user.phone || "",
+          cnic: user.cnic || "",
+          user_address: user.user_address || "",
+          blocks: [],
+          categoriesSet: new Set(),
+          total_reserved_price: 0,
+        });
+      }
+      const entry = userDirectoryMap.get(uid);
+      if (!entry.firm_name && user.firm_name) entry.firm_name = user.firm_name;
+      if (!entry.phone && user.phone) entry.phone = user.phone;
+      if (!entry.cnic && user.cnic) entry.cnic = user.cnic;
+      if (!entry.user_address && user.user_address) entry.user_address = user.user_address;
+      entry.blocks.push({ auction, bid_status: user.bid_status || "No Bid Yet" });
+      if (auction.category) entry.categoriesSet.add(auction.category);
+      entry.total_reserved_price += Number(auction.reserved_price || 0);
+    });
+  });
+
+  const userDirectory = Array.from(userDirectoryMap.values())
+    .map((u) => ({
+      ...u,
+      block_count: u.blocks.length,
+      categories: Array.from(u.categoriesSet).sort(),
+    }))
+    .sort((a, b) => b.block_count - a.block_count || a.registered_user.localeCompare(b.registered_user));
+
+  const userBlockCounts = new Map();
+  userDirectory.forEach((u) => {
+    if (u.user_id) userBlockCounts.set(u.user_id, u.block_count);
+  });
+
+  const el = {
+    progressBanner: document.getElementById("progressBanner"),
+    progressText: document.getElementById("progressText"),
+    progressFill: document.getElementById("progressFill"),
+    progressPct: document.getElementById("progressPct"),
+    kpiGrid: document.getElementById("kpiGrid"),
+    searchInput: document.getElementById("searchInput"),
+    clearSearchBtn: document.getElementById("clearSearchBtn"),
+    districtSelect: document.getElementById("districtSelect"),
+    statusSelect: document.getElementById("statusSelect"),
+    sortSelect: document.getElementById("sortSelect"),
+    categoryChips: document.getElementById("categoryChips"),
+    resultsSummary: document.getElementById("resultsSummary"),
+    contentArea: document.getElementById("contentArea"),
+    exportCsvBtn: document.getElementById("exportCsvBtn"),
+    exportJsonBtn: document.getElementById("exportJsonBtn"),
+    footerMeta: document.getElementById("footerMeta"),
+    viewButtons: Array.from(document.querySelectorAll("[data-view]")),
+    blockModal: document.getElementById("blockModal"),
+    modalEyebrow: document.getElementById("modalEyebrow"),
+    modalTitle: document.getElementById("modalTitle"),
+    modalSubtitle: document.getElementById("modalSubtitle"),
+    modalCloseBtn: document.getElementById("modalCloseBtn"),
+    modalStatBoxes: document.getElementById("modalStatBoxes"),
+    modalSearchInput: document.getElementById("modalSearchInput"),
+    modalPageLink: document.getElementById("modalPageLink"),
+    modalLiveLink: document.getElementById("modalLiveLink"),
+    modalUsersArea: document.getElementById("modalUsersArea"),
+    userModal: document.getElementById("userModal"),
+    userModalEyebrow: document.getElementById("userModalEyebrow"),
+    userModalTitle: document.getElementById("userModalTitle"),
+    userModalSubtitle: document.getElementById("userModalSubtitle"),
+    userModalCloseBtn: document.getElementById("userModalCloseBtn"),
+    userModalStats: document.getElementById("userModalStats"),
+    userModalSearchInput: document.getElementById("userModalSearchInput"),
+    userModalCopyPhoneBtn: document.getElementById("userModalCopyPhoneBtn"),
+    userModalBlocksArea: document.getElementById("userModalBlocksArea"),
+  };
+
+  function makeEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function safeHttpsUrl(url) {
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === "https:") return parsed.toString();
+    } catch (_err) {
+      return null;
+    }
+    return null;
+  }
+
+  function formatPhoneHref(phone) {
+    const digits = String(phone || "").replace(/[^0-9+]/g, "");
+    if (!digits) return null;
+    if (digits.length === 10 && digits.startsWith("3")) {
+      return `tel:0${digits}`;
+    }
+    return `tel:${digits}`;
+  }
+
+  function formatNumber(num) {
+    if (num === null || num === undefined || Number.isNaN(num)) return "—";
+    return Number(num).toLocaleString("en-PK");
+  }
+
+  function csvCell(value) {
+    let text = value === null || value === undefined ? "" : String(value);
+    if (/^[=+\-@\t\r]/.test(text)) {
+      text = "'" + text;
+    }
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+
+  function blockPageHref(auction) {
+    return `blocks/${encodeURIComponent(String(auction.auction_item_id))}.html`;
+  }
+
+  function copyText(text, btn) {
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => flashCopied(btn)).catch(() => {});
+    }
+  }
+
+  function flashCopied(btn) {
+    if (!btn) return;
+    const orig = btn.textContent;
+    btn.textContent = "Copied";
+    setTimeout(() => {
+      btn.textContent = orig;
+    }, 1200);
+  }
+
+  function renderHeaderStats() {
+    const s = registry.summary;
+    const pct = s.total_auctions > 0 ? Math.round((s.checked_auctions / s.total_auctions) * 100) : 0;
+
+    el.progressFill.style.width = `${pct}%`;
+    el.progressPct.textContent = `${s.checked_auctions} / ${s.total_auctions} (${pct}%)`;
+    el.progressText.textContent = "";
+    el.progressText.appendChild(makeEl("strong", "", `All ${s.total_auctions} blocks saved with separate pages.`));
+    el.progressText.appendChild(
+      document.createTextNode(
+        ` ${s.with_users} have registered users, ${s.empty_auctions} are empty. Click any card for a quick popup.`
+      )
+    );
+    el.progressBanner.classList.add("complete");
+
+    const cards = [
+      { label: "Total Blocks", value: s.total_auctions, sub: `${registry.categories.length} categories`, cls: "primary" },
+      { label: "With Users", value: s.with_users, sub: "Click to view popup", cls: "accent" },
+      { label: "Empty Blocks", value: s.empty_auctions, sub: "0 users found", cls: "amber" },
+      { label: "Total Registrations", value: s.total_registrations, sub: `${s.unique_users} unique users`, cls: "accent" },
+      { label: "Districts", value: registry.districts.length, sub: "Across Punjab", cls: "" },
+    ];
+
+    el.kpiGrid.textContent = "";
+    cards.forEach((c) => {
+      const card = makeEl("div", `kpi-card ${c.cls}`);
+      card.appendChild(makeEl("div", "kpi-label", c.label));
+      card.appendChild(makeEl("div", "kpi-value tabular", formatNumber(c.value)));
+      card.appendChild(makeEl("div", "kpi-sub", c.sub));
+      el.kpiGrid.appendChild(card);
+    });
+
+    el.footerMeta.textContent = `Updated: ${s.generated_at} • 70 separate mobile-responsive pages in blocks/`;
+  }
+
+  function renderFilterOptions() {
+    el.districtSelect.textContent = "";
+    const allOpt = makeEl("option", "", "All Districts");
+    allOpt.value = "ALL";
+    el.districtSelect.appendChild(allOpt);
+    registry.districts.forEach((d) => {
+      const opt = makeEl("option", "", d);
+      opt.value = d;
+      el.districtSelect.appendChild(opt);
+    });
+
+    el.categoryChips.textContent = "";
+    el.categoryChips.appendChild(buildChip("ALL", "All Categories", registry.summary.total_auctions));
+    registry.categories.forEach((cat) => {
+      el.categoryChips.appendChild(buildChip(cat.name, cat.name, cat.total_blocks));
+    });
+  }
+
+  function buildChip(value, label, count) {
+    const btn = makeEl("button", state.category === value ? "chip active" : "chip");
+    btn.type = "button";
+    btn.dataset.category = value;
+    btn.appendChild(document.createTextNode(label));
+    btn.appendChild(makeEl("span", "chip-count tabular", count));
+    btn.addEventListener("click", () => {
+      state.category = value;
+      el.categoryChips.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.category === state.category);
+      });
+      render();
+    });
+    return btn;
+  }
+
+  function auctionMatchesQuery(auction, q) {
+    if (!q) return true;
+    const fields = [
+      auction.block_name,
+      auction.address,
+      auction.district,
+      auction.category,
+      auction.raw_mineral,
+      auction.uidd,
+      String(auction.auction_item_id),
+    ];
+    if (fields.some((f) => f && f.toLowerCase().includes(q))) return true;
+    return (auction.users || []).some((u) =>
+      [u.user_id, u.registered_user, u.firm_name, u.firm_details, u.phone, u.cnic, u.user_address, u.bid_status].some(
+        (f) => f && f.toLowerCase().includes(q)
+      )
+    );
+  }
+
+  function userMatchesQuery(user, auction, q) {
+    if (!q) return true;
+    const hay = [
+      user.user_id,
+      user.registered_user,
+      user.firm_name,
+      user.firm_details,
+      user.phone,
+      user.cnic,
+      user.user_address,
+      user.bid_status,
+      auction.block_name,
+      auction.address,
+      auction.district,
+      auction.category,
+      auction.uidd,
+    ];
+    return hay.some((f) => f && f.toLowerCase().includes(q));
+  }
+
+  function sortAuctions(list) {
+    const copy = list.slice();
+    copy.sort((a, b) => {
+      switch (state.sort) {
+        case "price_desc":
+          return (b.reserved_price || 0) - (a.reserved_price || 0);
+        case "price_asc":
+          return (a.reserved_price || 0) - (b.reserved_price || 0);
+        case "name_asc":
+          return (a.block_name || "").localeCompare(b.block_name || "");
+        case "checked_desc":
+        default: {
+          const uDiff = (b.registered_count || 0) - (a.registered_count || 0);
+          if (uDiff !== 0) return uDiff;
+          return (a.block_name || "").localeCompare(b.block_name || "");
+        }
+      }
+    });
+    return copy;
+  }
+
+  function getFilteredAuctions() {
+    const q = state.search.trim().toLowerCase();
+    const filtered = registry.auctions.filter((auction) => {
+      if (state.category !== "ALL" && auction.category !== state.category) return false;
+      if (state.district !== "ALL" && auction.district !== state.district) return false;
+      if (state.status !== "ALL" && auction.scrape_status !== state.status) return false;
+      return auctionMatchesQuery(auction, q);
+    });
+    return sortAuctions(filtered);
+  }
+
+  function getFilteredUserRows(auctions) {
+    const q = state.search.trim().toLowerCase();
+    const rows = [];
+    auctions.forEach((auction) => {
+      (auction.users || []).forEach((user) => {
+        if (userMatchesQuery(user, auction, q)) {
+          rows.push({ auction, user });
+        }
+      });
+    });
+    return rows;
+  }
+
+  function buildStatusBadge(auction) {
+    if (auction.scrape_status === "has_users") {
+      return makeEl("span", "badge badge-users tabular", `${auction.registered_count} ${auction.registered_count === 1 ? "User" : "Users"}`);
+    }
+    return makeEl("span", "badge badge-empty", "Empty (0)");
+  }
+
+  function buildBidStatusBadge(statusText) {
+    const text = statusText || "No Bid Yet";
+    const isNoBid = text.toLowerCase().includes("no bid");
+    return makeEl("span", isNoBid ? "badge badge-bid-none" : "badge badge-bid-active", text);
+  }
+
+  function buildStatBoxes(auction) {
+    const boxes = makeEl("div", "stat-boxes");
+    const box = makeEl("div", "stat-box stat-box-reserve");
+    box.appendChild(makeEl("div", "stat-box-label", "Reserved Price (Rs.)"));
+    box.appendChild(makeEl("div", "stat-box-value tabular", auction.reserved_price ? `Rs. ${formatNumber(auction.reserved_price)}` : "—"));
+    boxes.appendChild(box);
+    return boxes;
+  }
+
+  function buildBlockCard(auction) {
+    const statusClass = auction.scrape_status === "has_users" ? "has-users" : "is-empty";
+    const card = makeEl("article", `block-card ${statusClass}`);
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `View registered users for ${auction.block_name || auction.auction_item_id}`);
+
+    const top = makeEl("div", "block-card-top");
+    top.appendChild(makeEl("span", "badge badge-category", auction.category));
+    top.appendChild(buildStatusBadge(auction));
+    card.appendChild(top);
+
+    card.appendChild(makeEl("h3", "block-title", auction.block_name || auction.auction_name || `Block #${auction.auction_item_id}`));
+    card.appendChild(
+      makeEl(
+        "p",
+        "block-address",
+        [auction.address || "No address listed", auction.district ? `(${auction.district})` : ""].filter(Boolean).join(" ")
+      )
+    );
+    card.appendChild(makeEl("div", "block-submeta tabular", `Auction ID: ${auction.uidd || "—"}`));
+
+    card.appendChild(buildStatBoxes(auction));
+
+    const footer = makeEl("div", "block-card-footer");
+    footer.appendChild(
+      makeEl("span", "card-cta-hint", auction.users.length ? "Click to view users popup" : "Click for details")
+    );
+
+    const actions = makeEl("div", "card-footer-actions");
+    const pageLink = makeEl("a", "btn btn-outline btn-sm", "Page ↗");
+    pageLink.href = blockPageHref(auction);
+    pageLink.title = "Open separate mobile-responsive page";
+    pageLink.addEventListener("click", (e) => e.stopPropagation());
+    actions.appendChild(pageLink);
+    footer.appendChild(actions);
+
+    card.appendChild(footer);
+
+    card.addEventListener("click", () => openBlockModal(auction, card));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openBlockModal(auction, card);
+      }
+    });
+
+    return card;
+  }
+
+  function renderModalUsers(auction, queryText) {
+    const q = (queryText || "").trim().toLowerCase();
+    const users = (auction.users || []).filter((u) => {
+      if (!q) return true;
+      return [u.registered_user, u.firm_name, u.phone, u.user_address, u.user_id, u.cnic, u.bid_status].some(
+        (f) => f && f.toLowerCase().includes(q)
+      );
+    });
+
+    el.modalUsersArea.textContent = "";
+    if (!(auction.users || []).length) {
+      const empty = makeEl("div", "empty-state-card");
+      empty.appendChild(makeEl("div", "empty-state-title", "No Registered / Receipt Upload Users (0)"));
+      empty.appendChild(makeEl("div", "empty-state-sub", "This block was checked on the portal and has no registered users yet."));
+      el.modalUsersArea.appendChild(empty);
+      return;
+    }
+
+    if (!users.length) {
+      el.modalUsersArea.appendChild(makeEl("div", "no-results", "No users in this block match your search."));
+      return;
+    }
+
+    const wrap = makeEl("div", "compact-table-wrap");
+    const table = makeEl("table");
+    const thead = makeEl("thead");
+    const headRow = makeEl("tr");
+    ["#", "User ID", "Registered User", "Phone", "Address", "Firm Name", "CNIC", "Status"].forEach((col) => {
+      headRow.appendChild(makeEl("th", "", col));
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = makeEl("tbody");
+    users.forEach((user, idx) => {
+      const tr = makeEl("tr");
+      tr.appendChild(makeEl("td", "tabular muted-cell", user.index || idx + 1));
+
+      const idTd = makeEl("td", "mono tabular");
+      const idBtn = makeEl("button", "user-link-btn mono", user.user_id || "—");
+      idBtn.type = "button";
+      idBtn.title = "Show every block this user registered for";
+      idBtn.addEventListener("click", () => {
+        closeBlockModal();
+        openUserModal(user.user_id, idBtn);
+      });
+      idTd.appendChild(idBtn);
+      tr.appendChild(idTd);
+
+      const nameTd = makeEl("td", "strong-cell");
+      nameTd.appendChild(makeEl("span", "", user.registered_user || "—"));
+      const count = userBlockCounts.get(user.user_id) || 0;
+      if (count >= 2) {
+        nameTd.appendChild(document.createTextNode(" "));
+        nameTd.appendChild(makeEl("span", "badge badge-repeat tabular", `${count}b`));
+      }
+      tr.appendChild(nameTd);
+
+      const phoneTd = makeEl("td", "mono tabular");
+      const telHref = formatPhoneHref(user.phone);
+      if (telHref) {
+        const telLink = makeEl("a", "phone-link mono tabular", user.phone);
+        telLink.href = telHref;
+        phoneTd.appendChild(telLink);
+        const copyBtn = makeEl("button", "copy-mini-btn", "Copy");
+        copyBtn.type = "button";
+        copyBtn.addEventListener("click", () => copyText(user.phone, copyBtn));
+        phoneTd.appendChild(copyBtn);
+      } else {
+        phoneTd.textContent = "—";
+      }
+      tr.appendChild(phoneTd);
+
+      tr.appendChild(makeEl("td", "", user.user_address || "—"));
+      tr.appendChild(makeEl("td", user.firm_name ? "" : "muted-cell", user.firm_name || "—"));
+      tr.appendChild(makeEl("td", "mono tabular muted-cell", user.cnic || "—"));
+
+      const statusTd = makeEl("td");
+      statusTd.appendChild(buildBidStatusBadge(user.bid_status));
+      tr.appendChild(statusTd);
+
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    el.modalUsersArea.appendChild(wrap);
+  }
+
+  function openBlockModal(auction, triggerEl) {
+    state.activeModalAuction = auction;
+    state.lastFocusedElement = triggerEl || document.activeElement;
+
+    el.modalEyebrow.textContent = `${auction.category} • ${auction.district || ""} • ${auction.uidd || ""}`;
+    el.modalTitle.textContent = `${auction.block_name || auction.auction_name || "Block"} (${auction.users.length} ${auction.users.length === 1 ? "User" : "Users"})`;
+    el.modalSubtitle.textContent = auction.address || "No address listed";
+
+    el.modalStatBoxes.textContent = "";
+    el.modalStatBoxes.appendChild(buildStatBoxes(auction));
+
+    el.modalPageLink.href = blockPageHref(auction);
+    const liveUrl = safeHttpsUrl(auction.url);
+    if (liveUrl) {
+      el.modalLiveLink.href = liveUrl;
+      el.modalLiveLink.hidden = false;
+    } else {
+      el.modalLiveLink.hidden = true;
+    }
+
+    el.modalSearchInput.value = "";
+    el.modalSearchInput.hidden = (auction.users || []).length <= 1;
+    renderModalUsers(auction, "");
+
+    el.blockModal.hidden = false;
+    document.body.classList.add("modal-open");
+    el.modalCloseBtn.focus();
+  }
+
+  function closeBlockModal() {
+    el.blockModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    state.activeModalAuction = null;
+    if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
+      state.lastFocusedElement.focus();
+    }
+  }
+
+  function filterByUserId(userId) {
+    if (!userId) return;
+    state.search = userId;
+    el.searchInput.value = userId;
+    el.clearSearchBtn.hidden = false;
+    state.view = "users";
+    syncViewButtons();
+    render();
+  }
+
+  function renderBlocksView(auctions) {
+    const grid = makeEl("div", "blocks-list");
+    auctions.forEach((auction) => grid.appendChild(buildBlockCard(auction)));
+    el.contentArea.appendChild(grid);
+  }
+
+  function renderCategoriesView(auctions) {
+    const groups = new Map();
+    auctions.forEach((a) => {
+      if (!groups.has(a.category)) groups.set(a.category, []);
+      groups.get(a.category).push(a);
+    });
+
+    Array.from(groups.entries()).forEach(([catName, items]) => {
+      const groupEl = makeEl("section", "category-group");
+      const withUsers = items.filter((a) => a.scrape_status === "has_users").length;
+      const totalUsers = items.reduce((sum, a) => sum + (a.users ? a.users.length : 0), 0);
+      const isCollapsed = state.collapsedCategories.has(catName);
+
+      const header = makeEl("div", "category-group-header");
+      const title = makeEl("div", "category-group-title");
+      title.appendChild(makeEl("span", "", isCollapsed ? "▸" : "▾"));
+      title.appendChild(makeEl("span", "", catName));
+      header.appendChild(title);
+
+      const stats = makeEl("div", "category-group-stats tabular");
+      stats.appendChild(makeEl("span", "badge badge-category", `${items.length} ${items.length === 1 ? "block" : "blocks"}`));
+      if (withUsers > 0) {
+        stats.appendChild(makeEl("span", "badge badge-users", `${totalUsers} total users`));
+      }
+      header.appendChild(stats);
+
+      const body = makeEl("div", "blocks-list");
+      if (isCollapsed) body.style.display = "none";
+      items.forEach((auction) => body.appendChild(buildBlockCard(auction)));
+
+      header.addEventListener("click", () => {
+        if (state.collapsedCategories.has(catName)) {
+          state.collapsedCategories.delete(catName);
+        } else {
+          state.collapsedCategories.add(catName);
+        }
+        render();
+      });
+
+      groupEl.appendChild(header);
+      groupEl.appendChild(body);
+      el.contentArea.appendChild(groupEl);
+    });
+  }
+
+  function renderUsersView(auctions) {
+    const rows = getFilteredUserRows(auctions);
+    if (!rows.length) {
+      el.contentArea.appendChild(makeEl("div", "no-results", "No registered user records match the current filters."));
+      return;
+    }
+
+    const wrap = makeEl("div", "compact-table-wrap");
+    const table = makeEl("table");
+    const thead = makeEl("thead");
+    const headRow = makeEl("tr");
+    ["User ID", "Registered User", "Phone Number", "User Address", "Firm Name", "Block Name", "Address", "Category", "Actions"].forEach(
+      (col) => headRow.appendChild(makeEl("th", "", col))
+    );
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = makeEl("tbody");
+    rows.forEach(({ auction, user }) => {
+      const tr = makeEl("tr");
+
+      const idTd = makeEl("td", "mono tabular");
+      const idBtn = makeEl("button", "user-link-btn mono", user.user_id || "—");
+      idBtn.type = "button";
+      idBtn.addEventListener("click", () => openUserModal(user.user_id, idBtn));
+      idTd.appendChild(idBtn);
+      tr.appendChild(idTd);
+
+      const nameTd = makeEl("td");
+      const nameWrap = makeEl("div", "user-name-cell");
+      nameWrap.appendChild(makeEl("span", "", user.registered_user || "—"));
+      const count = userBlockCounts.get(user.user_id) || 0;
+      if (count >= 2) {
+        nameWrap.appendChild(makeEl("span", "badge badge-repeat tabular", `${count} blocks`));
+      }
+      nameTd.appendChild(nameWrap);
+      tr.appendChild(nameTd);
+
+      const phoneTd = makeEl("td", "mono tabular");
+      const telHref = formatPhoneHref(user.phone);
+      if (telHref) {
+        const a = makeEl("a", "phone-link", user.phone);
+        a.href = telHref;
+        phoneTd.appendChild(a);
+      } else {
+        phoneTd.textContent = "—";
+      }
+      tr.appendChild(phoneTd);
+
+      tr.appendChild(makeEl("td", "muted-cell", user.user_address || "—"));
+      tr.appendChild(makeEl("td", user.firm_name ? "" : "muted-cell", user.firm_name || "—"));
+
+      const blockTd = makeEl("td");
+      const blockBtn = makeEl("button", "user-link-btn", auction.block_name || "—");
+      blockBtn.type = "button";
+      blockBtn.addEventListener("click", () => openBlockModal(auction, blockBtn));
+      blockTd.appendChild(blockBtn);
+      tr.appendChild(blockTd);
+
+      tr.appendChild(makeEl("td", "muted-cell", auction.address || "—"));
+
+      const catTd = makeEl("td");
+      catTd.appendChild(makeEl("span", "badge badge-category", auction.category));
+      tr.appendChild(catTd);
+
+      const actTd = makeEl("td");
+      const link = makeEl("a", "btn btn-outline btn-sm", "Page ↗");
+      link.href = blockPageHref(auction);
+      actTd.appendChild(link);
+      tr.appendChild(actTd);
+
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    el.contentArea.appendChild(wrap);
+  }
+
+  function openUserModal(userId, triggerEl) {
+    const userSummary = userDirectoryMap.get(userId);
+    if (!userSummary) return;
+    const summaryObj = userDirectory.find((u) => u.user_id === userId);
+    if (!summaryObj) return;
+
+    state.activeUserSummary = summaryObj;
+    state.lastFocusedElement = triggerEl || document.activeElement;
+
+    el.userModalEyebrow.textContent = `User ID: ${summaryObj.user_id || "—"} • ${summaryObj.user_address || "No Address"}`;
+    el.userModalTitle.textContent = summaryObj.registered_user || "User";
+    el.userModalSubtitle.textContent = [
+      summaryObj.firm_name || "",
+      summaryObj.phone ? `Phone: ${summaryObj.phone}` : "",
+      summaryObj.cnic ? `CNIC: ${summaryObj.cnic}` : "",
+    ]
+      .filter(Boolean)
+      .join(" • ");
+
+    el.userModalStats.textContent = "";
+    const b1 = makeEl("div", "user-stat-box accent");
+    b1.appendChild(makeEl("div", "user-stat-label", "Registered Blocks"));
+    b1.appendChild(makeEl("div", "user-stat-value tabular", `${summaryObj.block_count} ${summaryObj.block_count === 1 ? "Block" : "Blocks"}`));
+    el.userModalStats.appendChild(b1);
+
+    const b2 = makeEl("div", "user-stat-box");
+    b2.appendChild(makeEl("div", "user-stat-label", "Total Reserve Value"));
+    b2.appendChild(makeEl("div", "user-stat-value tabular", `Rs. ${formatNumber(summaryObj.total_reserved_price)}`));
+    el.userModalStats.appendChild(b2);
+
+    el.userModalCopyPhoneBtn.hidden = !summaryObj.phone;
+    el.userModalSearchInput.value = "";
+    el.userModalSearchInput.hidden = summaryObj.block_count <= 1;
+    renderUserModalBlocks(summaryObj, "");
+
+    el.userModal.hidden = false;
+    document.body.classList.add("modal-open");
+    el.userModalCloseBtn.focus();
+  }
+
+  function renderUserModalBlocks(summaryObj, queryText) {
+    const q = (queryText || "").trim().toLowerCase();
+    const list = summaryObj.blocks.filter(({ auction }) => {
+      if (!q) return true;
+      return [auction.block_name, auction.address, auction.district, auction.category, auction.uidd].some(
+        (f) => f && f.toLowerCase().includes(q)
+      );
+    });
+
+    el.userModalBlocksArea.textContent = "";
+    if (!list.length) {
+      el.userModalBlocksArea.appendChild(makeEl("div", "no-results", "No blocks match your search."));
+      return;
+    }
+
+    const wrap = makeEl("div", "compact-table-wrap");
+    const table = makeEl("table");
+    const thead = makeEl("thead");
+    const headRow = makeEl("tr");
+    ["#", "Block Name", "Address", "District", "Category", "Reserved Price", "Page"].forEach((col) => {
+      headRow.appendChild(makeEl("th", "", col));
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = makeEl("tbody");
+    list.forEach(({ auction }, idx) => {
+      const tr = makeEl("tr");
+      tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
+
+      const blockTd = makeEl("td", "strong-cell");
+      const blockBtn = makeEl("button", "user-link-btn", auction.block_name || "—");
+      blockBtn.type = "button";
+      blockBtn.addEventListener("click", () => {
+        closeUserModal();
+        openBlockModal(auction, blockBtn);
+      });
+      blockTd.appendChild(blockBtn);
+      tr.appendChild(blockTd);
+
+      tr.appendChild(makeEl("td", "", auction.address || "—"));
+      tr.appendChild(makeEl("td", "muted-cell", auction.district || "—"));
+
+      const catTd = makeEl("td");
+      catTd.appendChild(makeEl("span", "badge badge-category", auction.category));
+      tr.appendChild(catTd);
+
+      tr.appendChild(makeEl("td", "mono tabular", auction.reserved_price ? `Rs. ${formatNumber(auction.reserved_price)}` : "—"));
+
+      const pageTd = makeEl("td");
+      const link = makeEl("a", "btn btn-outline btn-sm", "Page ↗");
+      link.href = blockPageHref(auction);
+      pageTd.appendChild(link);
+      tr.appendChild(pageTd);
+
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    el.userModalBlocksArea.appendChild(wrap);
+  }
+
+  function closeUserModal() {
+    el.userModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    state.activeUserSummary = null;
+    if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
+      state.lastFocusedElement.focus();
+    }
+  }
+
+  function getFilteredUserDirectory() {
+    const q = state.search.trim().toLowerCase();
+    return userDirectory.filter((u) => {
+      if (state.multiBlockOnly && u.block_count < 2) return false;
+      if (state.category !== "ALL" && !u.categories.includes(state.category)) return false;
+      if (state.district !== "ALL" && !u.blocks.some((b) => b.auction.district === state.district)) return false;
+      if (!q) return true;
+      if ([u.user_id, u.registered_user, u.firm_name, u.phone, u.cnic, u.user_address].some((f) => f && f.toLowerCase().includes(q))) {
+        return true;
+      }
+      return u.blocks.some(({ auction }) =>
+        [auction.block_name, auction.address, auction.district, auction.category].some((f) => f && f.toLowerCase().includes(q))
+      );
+    });
+  }
+
+  function renderUsersSummaryView() {
+    const list = getFilteredUserDirectory();
+    const multiCount = userDirectory.filter((u) => u.block_count >= 2).length;
+
+    const toolbar = makeEl("div", "user-summary-toolbar");
+    toolbar.appendChild(
+      makeEl(
+        "div",
+        "user-summary-stats tabular",
+        `${userDirectory.length} unique users • ${multiCount} registered in 2+ blocks • Click any user to see all their blocks`
+      )
+    );
+    const toggleBtn = makeEl(
+      "button",
+      state.multiBlockOnly ? "btn btn-primary-soft btn-sm" : "btn btn-outline btn-sm",
+      state.multiBlockOnly ? "Showing Multi-Block Only (2+) ✓" : "Filter: Multi-Block Only (2+)"
+    );
+    toggleBtn.type = "button";
+    toggleBtn.addEventListener("click", () => {
+      state.multiBlockOnly = !state.multiBlockOnly;
+      render();
+    });
+    toolbar.appendChild(toggleBtn);
+    el.contentArea.appendChild(toolbar);
+
+    if (!list.length) {
+      el.contentArea.appendChild(makeEl("div", "no-results", "No users match the current filters."));
+      return;
+    }
+
+    const wrap = makeEl("div", "compact-table-wrap");
+    const table = makeEl("table");
+    const thead = makeEl("thead");
+    const headRow = makeEl("tr");
+    ["#", "User ID", "Registered User", "Blocks", "Phone", "Address", "Firm Name", "Block Names", "Detail"].forEach((col) => {
+      headRow.appendChild(makeEl("th", "", col));
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = makeEl("tbody");
+    list.forEach((u, idx) => {
+      const tr = makeEl("tr", "user-summary-row");
+      tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
+
+      const idTd = makeEl("td", "mono tabular");
+      const idBtn = makeEl("button", "user-link-btn mono", u.user_id || "—");
+      idBtn.type = "button";
+      idBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openUserModal(u.user_id, idBtn);
+      });
+      idTd.appendChild(idBtn);
+      tr.appendChild(idTd);
+
+      tr.appendChild(makeEl("td", "strong-cell", u.registered_user || "—"));
+
+      const countTd = makeEl("td", "tabular");
+      countTd.appendChild(
+        makeEl("span", u.block_count >= 2 ? "badge badge-repeat tabular" : "badge badge-pending tabular", `${u.block_count} ${u.block_count === 1 ? "Block" : "Blocks"}`)
+      );
+      tr.appendChild(countTd);
+
+      const phoneTd = makeEl("td", "mono tabular");
+      const telHref = formatPhoneHref(u.phone);
+      if (telHref) {
+        const a = makeEl("a", "phone-link", u.phone);
+        a.href = telHref;
+        a.addEventListener("click", (e) => e.stopPropagation());
+        phoneTd.appendChild(a);
+        const copyBtn = makeEl("button", "copy-mini-btn", "Copy");
+        copyBtn.type = "button";
+        copyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyText(u.phone, copyBtn);
+        });
+        phoneTd.appendChild(copyBtn);
+      } else {
+        phoneTd.textContent = "—";
+      }
+      tr.appendChild(phoneTd);
+
+      tr.appendChild(makeEl("td", "", u.user_address || "—"));
+      tr.appendChild(makeEl("td", u.firm_name ? "" : "muted-cell", u.firm_name || "—"));
+
+      const namesPreview = u.blocks.map((b) => b.auction.block_name).join(", ");
+      tr.appendChild(makeEl("td", "muted-cell", namesPreview));
+
+      const actTd = makeEl("td");
+      const viewBtn = makeEl("button", "btn btn-primary-soft btn-sm", "View Blocks");
+      viewBtn.type = "button";
+      viewBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openUserModal(u.user_id, viewBtn);
+      });
+      actTd.appendChild(viewBtn);
+      tr.appendChild(actTd);
+
+      tr.addEventListener("click", () => openUserModal(u.user_id, tr));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    el.contentArea.appendChild(wrap);
+  }
+
+  function render() {
+    const auctions = getFilteredAuctions();
+    const userRows = getFilteredUserRows(auctions);
+
+    if (state.view === "users_summary") {
+      const filteredUsers = getFilteredUserDirectory();
+      el.resultsSummary.textContent = `Showing ${filteredUsers.length} of ${userDirectory.length} unique users`;
+    } else if (state.view === "users") {
+      el.resultsSummary.textContent = `Showing ${userRows.length} registered entries across ${new Set(userRows.map((r) => r.auction.auction_item_id)).size} blocks`;
+    } else {
+      el.resultsSummary.textContent = `Showing ${auctions.length} of ${registry.summary.total_auctions} blocks (${userRows.length} registered users)`;
+    }
+
+    el.contentArea.textContent = "";
+    if (state.view === "users_summary") {
+      renderUsersSummaryView();
+      return;
+    }
+
+    if (!auctions.length) {
+      el.contentArea.appendChild(makeEl("div", "no-results", "No blocks match your current filters."));
+      return;
+    }
+
+    if (state.view === "blocks") {
+      renderBlocksView(auctions);
+    } else if (state.view === "categories") {
+      renderCategoriesView(auctions);
+    } else {
+      renderUsersView(auctions);
+    }
+  }
+
+  function syncViewButtons() {
+    el.viewButtons.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.view === state.view);
+    });
+  }
+
+  function downloadFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportCsv() {
+    const auctions = getFilteredAuctions();
+    const headers = [
+      "Category",
+      "Block Name",
+      "Address",
+      "District",
+      "Auction ID",
+      "Reserved Price (Rs.)",
+      "Maximum Bid (Rs.)",
+      "No. of Bids",
+      "Status",
+      "User ID",
+      "Registered User",
+      "Phone Number",
+      "User Address",
+      "Firm Name",
+      "CNIC",
+      "Bid Status",
+      "Separate Page",
+    ];
+    const lines = [headers.map(csvCell).join(",")];
+    auctions.forEach((a) => {
+      const pagePath = blockPageHref(a);
+      if (a.users && a.users.length) {
+        a.users.forEach((u) => {
+          lines.push(
+            [
+              a.category,
+              a.block_name,
+              a.address,
+              a.district,
+              a.uidd,
+              a.reserved_price ?? "",
+              a.max_bid ?? 0,
+              a.no_of_bids ?? 0,
+              a.scrape_status,
+              u.user_id,
+              u.registered_user,
+              u.phone,
+              u.user_address,
+              u.firm_name,
+              u.cnic,
+              u.bid_status,
+              pagePath,
+            ]
+              .map(csvCell)
+              .join(",")
+          );
+        });
+      } else {
+        lines.push(
+          [
+            a.category,
+            a.block_name,
+            a.address,
+            a.district,
+            a.uidd,
+            a.reserved_price ?? "",
+            a.max_bid ?? 0,
+            a.no_of_bids ?? 0,
+            a.scrape_status,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            pagePath,
+          ]
+            .map(csvCell)
+            .join(",")
+        );
+      }
+    });
+    downloadFile("punjab-eauction-registered-users.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+  }
+
+  function exportJson() {
+    const auctions = getFilteredAuctions();
+    downloadFile(
+      "punjab-eauction-registered-users.json",
+      JSON.stringify({ exported_at: new Date().toISOString(), total_blocks: auctions.length, auctions }, null, 2),
+      "application/json;charset=utf-8"
+    );
+  }
+
+  // Events
+  el.searchInput.addEventListener("input", () => {
+    state.search = el.searchInput.value;
+    el.clearSearchBtn.hidden = !state.search;
+    render();
+  });
+
+  el.clearSearchBtn.addEventListener("click", () => {
+    state.search = "";
+    el.searchInput.value = "";
+    el.clearSearchBtn.hidden = true;
+    render();
+  });
+
+  el.districtSelect.addEventListener("change", () => {
+    state.district = el.districtSelect.value;
+    render();
+  });
+
+  el.statusSelect.addEventListener("change", () => {
+    state.status = el.statusSelect.value;
+    render();
+  });
+
+  el.sortSelect.addEventListener("change", () => {
+    state.sort = el.sortSelect.value;
+    render();
+  });
+
+  el.viewButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.view = btn.dataset.view;
+      syncViewButtons();
+      render();
+    });
+  });
+
+  el.exportCsvBtn.addEventListener("click", exportCsv);
+  el.exportJsonBtn.addEventListener("click", exportJson);
+
+  // Modal events
+  el.modalCloseBtn.addEventListener("click", closeBlockModal);
+  el.blockModal.addEventListener("click", (e) => {
+    if (e.target === el.blockModal) closeBlockModal();
+  });
+  el.modalSearchInput.addEventListener("input", () => {
+    if (state.activeModalAuction) {
+      renderModalUsers(state.activeModalAuction, el.modalSearchInput.value);
+    }
+  });
+
+  // User modal events
+  el.userModalCloseBtn.addEventListener("click", closeUserModal);
+  el.userModal.addEventListener("click", (e) => {
+    if (e.target === el.userModal) closeUserModal();
+  });
+  el.userModalSearchInput.addEventListener("input", () => {
+    if (state.activeUserSummary) {
+      renderUserModalBlocks(state.activeUserSummary, el.userModalSearchInput.value);
+    }
+  });
+  el.userModalCopyPhoneBtn.addEventListener("click", () => {
+    if (state.activeUserSummary && state.activeUserSummary.phone) {
+      copyText(state.activeUserSummary.phone, el.userModalCopyPhoneBtn);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!el.userModal.hidden) closeUserModal();
+      else if (!el.blockModal.hidden) closeBlockModal();
+    }
+  });
+
+  // Init
+  renderHeaderStats();
+  renderFilterOptions();
+  syncViewButtons();
+  render();
+})();

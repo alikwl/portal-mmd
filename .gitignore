@@ -1,0 +1,7 @@
+# NEVER commit raw API dump containing account credentials/hashes
+70 links.json
+*.bak
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
