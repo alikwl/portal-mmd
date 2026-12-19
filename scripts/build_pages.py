@@ -78,7 +78,7 @@ def render_block_page(auction: dict[str, Any]) -> str:
     )
     new_users_count = sum(1 for u in users if u.get("is_new"))
     updated_badge = (
-        f'<span class="badge badge-updated tabular">+{new_users_count} (updated)</span>'
+        f'<span class="badge badge-updated tabular">+{new_users_count} (NEW)</span>'
         if new_users_count > 0
         else ""
     )
@@ -114,7 +114,7 @@ def render_block_page(auction: dict[str, Any]) -> str:
             bid_cls = "badge-bid-none" if "no bid" in bid_status.lower() else "badge-bid-active"
             is_new = bool(u.get("is_new"))
             row_cls = ' class="row-updated"' if is_new else ""
-            name_html = f'<span class="name-updated">{name} (updated)</span>' if is_new else name
+            name_html = f'<span class="name-updated">{name} (NEW)</span>' if is_new else name
 
             rows_html.append(
                 f"""<tr{row_cls}>
