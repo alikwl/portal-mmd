@@ -15,6 +15,7 @@
     search: "",
     category: "ALL",
     district: "ALL",
+    date: "ALL",
     status: "ALL",
     sort: "checked_desc",
     multiBlockOnly: false,
@@ -83,6 +84,7 @@
     searchInput: document.getElementById("searchInput"),
     clearSearchBtn: document.getElementById("clearSearchBtn"),
     districtSelect: document.getElementById("districtSelect"),
+    dateSelect: document.getElementById("dateSelect"),
     statusSelect: document.getElementById("statusSelect"),
     sortSelect: document.getElementById("sortSelect"),
     categoryChips: document.getElementById("categoryChips"),
@@ -137,6 +139,34 @@
       return `tel:0${digits}`;
     }
     return `tel:${digits}`;
+  }
+
+  function auctionDateKey(auction) {
+    const dt = String(auction.start_date_time || "");
+    return dt ? dt.slice(0, 10) : "";
+  }
+
+  function formatDateLabel(dateKey) {
+    if (!dateKey) return "No Date";
+    const parts = dateKey.split("-");
+    if (parts.length !== 3) return dateKey;
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const m = parseInt(parts[1], 10) - 1;
+    const d = parseInt(parts[2], 10);
+    return `${d} ${months[m] || parts[1]} ${parts[0]}`;
+  }
+
+  function formatDateTimeShort(dtStr) {
+    if (!dtStr) return "—";
+    const [datePart, timePart] = String(dtStr).split(" ");
+    const dateLabel = formatDateLabel(datePart);
+    if (!timePart) return dateLabel;
+    const [hhRaw, mm = "00"] = timePart.split(":");
+    const hh = parseInt(hhRaw, 10);
+    if (Number.isNaN(hh)) return dateLabel;
+    const ampm = hh >= 12 ? "PM" : "AM";
+    const h12 = hh % 12 || 12;
+    return `${dateLabel}, ${h12}:${mm} ${ampm}`;
   }
 
   function formatNumber(num) {
@@ -210,7 +240,7 @@
       el.kpiGrid.appendChild(card);
     });
 
-    el.footerMeta.textContent = `Updated: ${s.generated_at} • 70 separate mobile-responsive pages in blocks/`;
+    el.footerMeta.textContent = `Updated: ${s.generated_at} • ${s.total_auctions} separate mobile-responsive pages in blocks/`;
   }
 
   function renderFilterOptions() {
@@ -223,6 +253,23 @@
       opt.value = d;
       el.districtSelect.appendChild(opt);
     });
+
+    const dateCounts = new Map();
+    registry.auctions.forEach((a) => {
+      const dk = auctionDateKey(a);
+      if (dk) dateCounts.set(dk, (dateCounts.get(dk) || 0) + 1);
+    });
+    el.dateSelect.textContent = "";
+    const allDatesOpt = makeEl("option", "", "All Dates");
+    allDatesOpt.value = "ALL";
+    el.dateSelect.appendChild(allDatesOpt);
+    Array.from(dateCounts.keys())
+      .sort()
+      .forEach((dk) => {
+        const opt = makeEl("option", "", `${formatDateLabel(dk)} (${dateCounts.get(dk)})`);
+        opt.value = dk;
+        el.dateSelect.appendChild(opt);
+      });
 
     el.categoryChips.textContent = "";
     el.categoryChips.appendChild(buildChip("ALL", "All Categories", registry.summary.total_auctions));
@@ -290,6 +337,10 @@
     const copy = list.slice();
     copy.sort((a, b) => {
       switch (state.sort) {
+        case "date_asc":
+          return (a.start_date_time || "9999").localeCompare(b.start_date_time || "9999") || (b.registered_count || 0) - (a.registered_count || 0);
+        case "date_desc":
+          return (b.start_date_time || "").localeCompare(a.start_date_time || "") || (b.registered_count || 0) - (a.registered_count || 0);
         case "price_desc":
           return (b.reserved_price || 0) - (a.reserved_price || 0);
         case "price_asc":
@@ -312,6 +363,7 @@
     const filtered = registry.auctions.filter((auction) => {
       if (state.category !== "ALL" && auction.category !== state.category) return false;
       if (state.district !== "ALL" && auction.district !== state.district) return false;
+      if (state.date !== "ALL" && auctionDateKey(auction) !== state.date) return false;
       if (state.status === "updated" && !(auction.new_users_count > 0)) return false;
       if (state.status !== "ALL" && state.status !== "updated" && auction.scrape_status !== state.status) return false;
       return auctionMatchesQuery(auction, q);
@@ -384,7 +436,13 @@
         [auction.address || "No address listed", auction.district ? `(${auction.district})` : ""].filter(Boolean).join(" ")
       )
     );
-    card.appendChild(makeEl("div", "block-submeta tabular", `Auction ID: ${auction.uidd || "—"}`));
+    card.appendChild(
+      makeEl(
+        "div",
+        "block-submeta tabular",
+        `Auction ID: ${auction.uidd || "—"} • Bid Date: ${formatDateLabel(auctionDateKey(auction))}`
+      )
+    );
 
     card.appendChild(buildStatBoxes(auction));
 
@@ -509,7 +567,7 @@
 
     el.modalEyebrow.textContent = `${auction.category} • ${auction.district || ""} • ${auction.uidd || ""}`;
     el.modalTitle.textContent = `${auction.block_name || auction.auction_name || "Block"} (${auction.users.length} ${auction.users.length === 1 ? "User" : "Users"})`;
-    el.modalSubtitle.textContent = auction.address || "No address listed";
+    el.modalSubtitle.textContent = `${auction.address || "No address listed"} • Bidding: ${formatDateTimeShort(auction.start_date_time)}`;
 
     el.modalStatBoxes.textContent = "";
     el.modalStatBoxes.appendChild(buildStatBoxes(auction));
@@ -745,7 +803,7 @@
     const table = makeEl("table");
     const thead = makeEl("thead");
     const headRow = makeEl("tr");
-    ["#", "Block Name", "Address", "District", "Category", "Reserved Price", "Page"].forEach((col) => {
+    ["#", "Block Name", "Bid Date", "Address", "District", "Category", "Reserved Price", "Page"].forEach((col) => {
       headRow.appendChild(makeEl("th", "", col));
     });
     thead.appendChild(headRow);
@@ -766,6 +824,7 @@
       blockTd.appendChild(blockBtn);
       tr.appendChild(blockTd);
 
+      tr.appendChild(makeEl("td", "mono tabular", formatDateLabel(auctionDateKey(auction))));
       tr.appendChild(makeEl("td", "", auction.address || "—"));
       tr.appendChild(makeEl("td", "muted-cell", auction.district || "—"));
 
@@ -803,6 +862,7 @@
       if (state.multiBlockOnly && u.block_count < 2) return false;
       if (state.category !== "ALL" && !u.categories.includes(state.category)) return false;
       if (state.district !== "ALL" && !u.blocks.some((b) => b.auction.district === state.district)) return false;
+      if (state.date !== "ALL" && !u.blocks.some((b) => auctionDateKey(b.auction) === state.date)) return false;
       if (!q) return true;
       if ([u.user_id, u.registered_user, u.firm_name, u.phone, u.cnic, u.user_address].some((f) => f && f.toLowerCase().includes(q))) {
         return true;
@@ -1082,6 +1142,11 @@
 
   el.districtSelect.addEventListener("change", () => {
     state.district = el.districtSelect.value;
+    render();
+  });
+
+  el.dateSelect.addEventListener("change", () => {
+    state.date = el.dateSelect.value;
     render();
   });
 

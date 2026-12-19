@@ -61,6 +61,8 @@ def render_block_page(auction: dict[str, Any]) -> str:
     category = auction.get("category") or "Uncategorized"
     raw_mineral = auction.get("raw_mineral") or ""
     uidd = auction.get("uidd") or "—"
+    start_dt = str(auction.get("start_date_time") or "").strip()
+    date_display = start_dt[:10] if start_dt else "—"
     reserved_price = _fmt_num(auction.get("reserved_price"))
     users = auction.get("users") or []
     matched_text = auction.get("matched_text") or ""
@@ -168,10 +170,10 @@ def render_block_page(auction: dict[str, Any]) -> str:
       <div>
         <div class="brand-eyebrow">{_esc(category)} • {_esc(district)}</div>
         <h1>{_esc(block_name)}</h1>
-        <p class="header-subtitle">{_esc(address)} • Auction ID: {_esc(uidd)}</p>
+        <p class="header-subtitle">{_esc(address)} • Auction ID: {_esc(uidd)} • Bidding Date: {_esc(date_display)}</p>
       </div>
       <div class="header-actions">
-        <a class="btn btn-header" href="../index.html">← All 70 Blocks</a>
+        <a class="btn btn-header" href="../index.html">← All Blocks</a>
         {live_link_html}
       </div>
     </div>
@@ -195,6 +197,10 @@ def render_block_page(auction: dict[str, Any]) -> str:
         <div>
           <div class="field-label">Address</div>
           <div class="field-value">{_esc(address)}</div>
+        </div>
+        <div>
+          <div class="field-label">Bidding Date</div>
+          <div class="field-value tabular">{_esc(start_dt or "—")}</div>
         </div>
       </div>
 

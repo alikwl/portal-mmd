@@ -22,7 +22,7 @@ from typing import Any
 
 BASE_URL = "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/"
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE_JSON = ROOT / "70 links.json"
+SOURCE_JSON_FILES = [ROOT / "100links.json", ROOT / "62 links.json", ROOT / "70 links.json"]
 DATA_DIR = ROOT / "data"
 MASTER_JSON = DATA_DIR / "auctions_master.json"
 SCRAPED_JSON = DATA_DIR / "registered_users.json"
@@ -63,6 +63,26 @@ def normalize_category(raw_mineral: str | None) -> str:
         return "Sandstone / Basalt / Diorite / Tuff"
     if key == "sandstone":
         return "Sandstone"
+    if key == "limestone":
+        return "Limestone"
+    if key == "rocksalt":
+        return "Rock Salt"
+    if key == "coal":
+        return "Coal"
+    if key == "ironore":
+        return "Iron Ore"
+    if key == "bentonite":
+        return "Bentonite"
+    if key == "gypsum":
+        return "Gypsum"
+    if key == "silicasand":
+        return "Silica Sand"
+    if key == "bauxite":
+        return "Bauxite"
+    if key in {"laterite", "latrite"}:
+        return "Laterite"
+    if key == "fireclay":
+        return "Fireclay"
     return raw
 
 
@@ -360,11 +380,21 @@ def write_json(path: Path, payload: Any) -> None:
 
 
 def main() -> None:
-    if not SOURCE_JSON.exists():
-        raise FileNotFoundError(f"Source JSON not found: {SOURCE_JSON}")
+    existing_sources = [p for p in SOURCE_JSON_FILES if p.exists()]
+    if not existing_sources:
+        raise FileNotFoundError(
+            "No source JSON files found (expected 100links.json / 62 links.json / 70 links.json)."
+        )
 
-    source_data = json.loads(SOURCE_JSON.read_text(encoding="utf-8"))
-    master = extract_master_auctions(source_data)
+    master_by_id: dict[int, dict[str, Any]] = {}
+    for src in existing_sources:
+        source_data = json.loads(src.read_text(encoding="utf-8"))
+        for item in extract_master_auctions(source_data):
+            master_by_id[int(item["auction_item_id"])] = item
+    master = sorted(
+        master_by_id.values(),
+        key=lambda item: (item["category"], item["district"], item["block_name"]),
+    )
     write_json(MASTER_JSON, {"total": len(master), "auctions": master})
 
     if SCRAPED_JSON.exists():

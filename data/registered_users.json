@@ -4549,6 +4549,1533 @@
       "no_of_bids": 0,
       "bidding_list": [],
       "users": []
+    },
+    "4184": {
+      "auction_item_id": 4184,
+      "uidd": "9802-2026-3665",
+      "block_name": "PL-KHB-ROCK SALT KUND (2)",
+      "address": "KUND",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4185": {
+      "auction_item_id": 4185,
+      "uidd": "9802-2026-3667",
+      "block_name": "PL-KHB-ROCK SALT Kund (1)",
+      "address": "Kund",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4186": {
+      "auction_item_id": 4186,
+      "uidd": "9802-2026-3661",
+      "block_name": "PL-KHB-ROCK SALT KATHA MASRAL (5)",
+      "address": "KATHA MASRAL",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4187": {
+      "auction_item_id": 4187,
+      "uidd": "9802-2026-3663",
+      "block_name": "PL-KHB-ROCK SALT KATHA MASRAL (3)",
+      "address": "KATHA MASRAL",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4188": {
+      "auction_item_id": 4188,
+      "uidd": "9802-2026-3651",
+      "block_name": "PL-KHB-ROCK SALT JABBI (5)",
+      "address": "JABBI",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4189": {
+      "auction_item_id": 4189,
+      "uidd": "9802-2026-3654",
+      "block_name": "PL-KHB-ROCK SALT JABBI (4)",
+      "address": "JABBI",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4190": {
+      "auction_item_id": 4190,
+      "uidd": "9802-2026-3656",
+      "block_name": "PL-KHB-ROCK SALT JABBI (2)",
+      "address": "JABBI",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4191": {
+      "auction_item_id": 4191,
+      "uidd": "9802-2026-3658",
+      "block_name": "PL-KHB-ROCK SALT JABBI (1)",
+      "address": "JABBI",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4192": {
+      "auction_item_id": 4192,
+      "uidd": "9802-2026-3647",
+      "block_name": "PL-KHB-Rock Salt Amb",
+      "address": "AMB",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4193": {
+      "auction_item_id": 4193,
+      "uidd": "9802-2026-3649",
+      "block_name": "PL-KHB-ROCK SALT (12)",
+      "address": "SARAI",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4194": {
+      "auction_item_id": 4194,
+      "uidd": "9802-2026-3676",
+      "block_name": "ML-KHB-Silica Sand Sakriala New Block",
+      "address": "Sakriala",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4195": {
+      "auction_item_id": 4195,
+      "uidd": "9802-2026-3673",
+      "block_name": "ML-KHB-Rock Salt Golewali",
+      "address": "Golewali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4196": {
+      "auction_item_id": 4196,
+      "uidd": "9802-2026-3670",
+      "block_name": "ML-KHB-Rock Salt Dullewali-2 (Revised)",
+      "address": "Dullewali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4199": {
+      "auction_item_id": 4199,
+      "uidd": "1784-2026-3634",
+      "block_name": "ML-MLI-Limestone- Railway Querry-1 Rev",
+      "address": "near village Swans District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4200": {
+      "auction_item_id": 4200,
+      "uidd": "1784-2026-3639",
+      "block_name": "ML-MLI-Limestone-Zairi-2",
+      "address": "Zairi District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4201": {
+      "auction_item_id": 4201,
+      "uidd": "1784-2026-3635",
+      "block_name": "ML-MLI-LIMESTONE-THATHI-(2A+2B)",
+      "address": "Near Thathi, District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4202": {
+      "auction_item_id": 4202,
+      "uidd": "1784-2026-3642",
+      "block_name": "ML-MLI-Silicasand-155",
+      "address": "near village Karaya District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4203": {
+      "auction_item_id": 4203,
+      "uidd": "1784-2026-3640",
+      "block_name": "Ml-MLI-iron ore-41",
+      "address": "near village Pai Khel District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4204": {
+      "auction_item_id": 4204,
+      "uidd": "1784-2026-3641",
+      "block_name": "ML-MLI-Fireclay-111",
+      "address": "near village Tola Mangali District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4205": {
+      "auction_item_id": 4205,
+      "uidd": "1784-2026-3637",
+      "block_name": "ML-MLI-LIMESTONE-MARMANDI (5)",
+      "address": "Near Marmandi, District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4206": {
+      "auction_item_id": 4206,
+      "uidd": "1784-2026-3636",
+      "block_name": "ML-MLI-LIMESTONE-DAUD KHEL-3",
+      "address": "Near Daud Khel, Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4207": {
+      "auction_item_id": 4207,
+      "uidd": "1784-2026-3638",
+      "block_name": "ML-MLI-LIMESTONE-PAI KHEL-2",
+      "address": "Near Pai Khel, District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4208": {
+      "auction_item_id": 4208,
+      "uidd": "1784-2026-3655",
+      "block_name": "PL-MLI-ROCK SALT-9",
+      "address": "near village pirah District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4209": {
+      "auction_item_id": 4209,
+      "uidd": "1784-2026-3671",
+      "block_name": "PL-MLI-ROCK SALT-18",
+      "address": "near village Chidrue Ditrict Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4210": {
+      "auction_item_id": 4210,
+      "uidd": "1784-2026-3669",
+      "block_name": "PL-MLI-ROCK SALT-17",
+      "address": "near village Shahwali District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4211": {
+      "auction_item_id": 4211,
+      "uidd": "1784-2026-3668",
+      "block_name": "PL-MLI-ROCK SALT-16",
+      "address": "near village Chidrue District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4212": {
+      "auction_item_id": 4212,
+      "uidd": "1784-2026-3664",
+      "block_name": "PL-MLI-ROCK SALT-14",
+      "address": "near village Shahwali District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4213": {
+      "auction_item_id": 4213,
+      "uidd": "1784-2026-3666",
+      "block_name": "PL-MLI-ROCK SALT-15",
+      "address": "near village Swans District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4214": {
+      "auction_item_id": 4214,
+      "uidd": "1784-2026-3657",
+      "block_name": "PL-MLI-ROCK SALT-10",
+      "address": "near village Buri Khel District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4215": {
+      "auction_item_id": 4215,
+      "uidd": "1784-2026-3662",
+      "block_name": "PL-MLI-ROCK SALT-13",
+      "address": "near village Buri Khel (Salt Pani) District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4216": {
+      "auction_item_id": 4216,
+      "uidd": "1784-2026-3659",
+      "block_name": "PL-MLI-ROCK SALT-11",
+      "address": "near village Chidrue District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4217": {
+      "auction_item_id": 4217,
+      "uidd": "1784-2026-3648",
+      "block_name": "PL-MLI-Rock Salt Trutta (New Block_",
+      "address": "near Village Trutta District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4218": {
+      "auction_item_id": 4218,
+      "uidd": "9802-2026-3680",
+      "block_name": "ML-KHB-Limestone Shakar Kot (1) Revised",
+      "address": "Shakar Kot",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4220": {
+      "auction_item_id": 4220,
+      "uidd": "9802-2026-3678",
+      "block_name": "ML-KHB-Limestone-Pail (12-A) Revised",
+      "address": "Pail",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4221": {
+      "auction_item_id": 4221,
+      "uidd": "9802-2026-3683",
+      "block_name": "ML-KHB-Limestone Padhrar (4) Revised",
+      "address": "Padhrar",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4222": {
+      "auction_item_id": 4222,
+      "uidd": "9802-2026-3685",
+      "block_name": "ML-KHB-Limestone Malwal (2-B) Revised",
+      "address": "Malwal",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4226": {
+      "auction_item_id": 4226,
+      "uidd": "9802-2026-3677",
+      "block_name": "ML-KHB-Aggregate-Limestone Chukki New Block",
+      "address": "Chukki",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4228": {
+      "auction_item_id": 4228,
+      "uidd": "1784-2026-3660",
+      "block_name": "PL-MLI-ROCK SALT-12",
+      "address": "near village Buri Khel District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4229": {
+      "auction_item_id": 4229,
+      "uidd": "1784-2026-3643",
+      "block_name": "ML-MLI-Laterite Zaman Khel-2",
+      "address": "near village Zaman Khel District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4230": {
+      "auction_item_id": 4230,
+      "uidd": "1784-2026-3653",
+      "block_name": "ML-MLI-Iron Ore-Kuch-C",
+      "address": "near village Kuch District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4231": {
+      "auction_item_id": 4231,
+      "uidd": "1784-2026-3652",
+      "block_name": "ML-MLI-Iron Ore-Kuch-B",
+      "address": "near village Kuch District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4232": {
+      "auction_item_id": 4232,
+      "uidd": "1784-2026-3650",
+      "block_name": "ML-MLI-Iron Ore-Kuch-A",
+      "address": "near village Kuch District Mianwlai",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4233": {
+      "auction_item_id": 4233,
+      "uidd": "1784-2026-3645",
+      "block_name": "ML-MLI-Gypsum-35",
+      "address": "near village Chidrue District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4236": {
+      "auction_item_id": 4236,
+      "uidd": "9815-2026-3687",
+      "block_name": "ML-CKL-II-Rock Salt-Wahali Zer",
+      "address": "Near Wahali Zer",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4237": {
+      "auction_item_id": 4237,
+      "uidd": "9815-2026-3689",
+      "block_name": "ML-CKL-II-Bauxite-07",
+      "address": "Near Wahali, District Chakwal",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4238": {
+      "auction_item_id": 4238,
+      "uidd": "9815-2026-3688",
+      "block_name": "PL-CKL-II-Arra-01",
+      "address": "Near Arra, District Chakwal",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4251": {
+      "auction_item_id": 4251,
+      "uidd": "9817-2026-3704",
+      "block_name": "ML DGK GYPSUM KOURA SORI",
+      "address": "DG KHAN",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4252": {
+      "auction_item_id": 4252,
+      "uidd": "9817-2026-3702",
+      "block_name": "PL.DGK.COAL.SAKHI SARWAR-1",
+      "address": "Sakhi Sarwar",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4253": {
+      "auction_item_id": 4253,
+      "uidd": "9817-2026-3701",
+      "block_name": "PL.DGK.COAL.BAIROOT",
+      "address": "Bairoot",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4254": {
+      "auction_item_id": 4254,
+      "uidd": "9817-2026-3700",
+      "block_name": "PL.DGK.COAL.BASTI JANGLANI",
+      "address": "DGK",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4255": {
+      "auction_item_id": 4255,
+      "uidd": "9817-2026-3703",
+      "block_name": "PL.DGK.COAL.BASTI GHULAM HUSSAIN-8",
+      "address": "Basti Ghulam Hussain",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4257": {
+      "auction_item_id": 4257,
+      "uidd": "1784-2026-3686",
+      "block_name": "PL-MLI-Rock Salt-20",
+      "address": "near village kalri District Mianwali",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4265": {
+      "auction_item_id": 4265,
+      "uidd": "1743-2026-3715",
+      "block_name": "Hassanabdal-9A",
+      "address": "Hassanabdal",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4266": {
+      "auction_item_id": 4266,
+      "uidd": "1743-2026-3717",
+      "block_name": "Dhok Umra-A",
+      "address": "Dhok Umra",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4270": {
+      "auction_item_id": 4270,
+      "uidd": "1743-2026-3720",
+      "block_name": "Pather Garh-(12+13+22+23)",
+      "address": "Pather Garh",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4271": {
+      "auction_item_id": 4271,
+      "uidd": "1743-2026-3726",
+      "block_name": "Pathargarh-5",
+      "address": "Pathargarh",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4272": {
+      "auction_item_id": 4272,
+      "uidd": "1743-2026-3725",
+      "block_name": "Pathargarh-4-C (R)",
+      "address": "Pathargarh",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4273": {
+      "auction_item_id": 4273,
+      "uidd": "1743-2026-3724",
+      "block_name": "Pathargarh-4-B (R)",
+      "address": "Pathargarh",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4275": {
+      "auction_item_id": 4275,
+      "uidd": "1743-2026-3728",
+      "block_name": "Pather Garh-(12+22+23)",
+      "address": "Pather Garh",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4278": {
+      "auction_item_id": 4278,
+      "uidd": "1743-2026-3729",
+      "block_name": "Mirza-1",
+      "address": "Mirza",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4302": {
+      "auction_item_id": 4302,
+      "uidd": "1770-2026-3759",
+      "block_name": "PL-JLM-Rock Salt Khewra (2)",
+      "address": "Khewra",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4303": {
+      "auction_item_id": 4303,
+      "uidd": "1770-2026-3758",
+      "block_name": "PL-JLM-Rock Salt Khewra (1)",
+      "address": "Khewra",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4304": {
+      "auction_item_id": 4304,
+      "uidd": "1770-2026-3757",
+      "block_name": "ML-JLM-Rock Salt Khura (B)",
+      "address": "Khura",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4305": {
+      "auction_item_id": 4305,
+      "uidd": "1770-2026-3756",
+      "block_name": "ML-JLM-Rock Salt Khura (A)",
+      "address": "Khura",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4306": {
+      "auction_item_id": 4306,
+      "uidd": "1770-2026-3760",
+      "block_name": "ML-JLM-Bentonite (31)",
+      "address": "Tainpura",
+      "scraped_at": "2026-12-19T16:44:22+05:00",
+      "matched_text": "Empty",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4197": {
+      "auction_item_id": 4197,
+      "uidd": "9802-2026-3675",
+      "block_name": "ML-KHB-Bentonite Dullewali New Block",
+      "address": "Dullewali",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 4 / 4",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192447",
+          "registered_user": "Muhammad Yousaf Khan",
+          "firm_details": "3465503675 | 3830284493529 | Chakwal",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 2,
+          "user_id": "193056",
+          "registered_user": "Hayat Ullah Khan",
+          "firm_details": "3453800052 |  | Khushab",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 3,
+          "user_id": "192431",
+          "registered_user": "Amir Zameer malik",
+          "firm_details": "3009657948 |  | Mianwali",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 4,
+          "user_id": "193044",
+          "registered_user": "Haq Nawaz",
+          "firm_details": "3144033227 |  | Khushab",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4198": {
+      "auction_item_id": 4198,
+      "uidd": "9802-2026-3674",
+      "block_name": "ML-KHB-Bentonite Daryun New Block",
+      "address": "Daryun",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 4 / 4",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192447",
+          "registered_user": "Muhammad Yousaf Khan",
+          "firm_details": "3465503675 | 3830284493529 | Chakwal",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 2,
+          "user_id": "193056",
+          "registered_user": "Hayat Ullah Khan",
+          "firm_details": "3453800052 |  | Khushab",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 3,
+          "user_id": "192431",
+          "registered_user": "Amir Zameer malik",
+          "firm_details": "3009657948 |  | Mianwali",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 4,
+          "user_id": "193044",
+          "registered_user": "Haq Nawaz",
+          "firm_details": "3144033227 |  | Khushab",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4219": {
+      "auction_item_id": 4219,
+      "uidd": "9802-2026-3679",
+      "block_name": "ML-KHB-Limestone Pail (23-A) Revised",
+      "address": "Pail",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193015",
+          "registered_user": "Aleena Fatima",
+          "firm_details": "Halite Corporation Private Limited | 3348838961 |  | Khushab",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4223": {
+      "auction_item_id": 4223,
+      "uidd": "9802-2026-3682",
+      "block_name": "ML-KHB-Limestone Katha Masral (1-A) Revised",
+      "address": "Katha Masral",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193015",
+          "registered_user": "Aleena Fatima",
+          "firm_details": "Halite Corporation Private Limited | 3348838961 |  | Khushab",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4224": {
+      "auction_item_id": 4224,
+      "uidd": "9802-2026-3684",
+      "block_name": "ML-KHB-Limestone Fatehpur Mera (3-B) Revised",
+      "address": "Fatehpur Mera",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 2 / 2",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193056",
+          "registered_user": "Hayat Ullah Khan",
+          "firm_details": "3453800052 |  | Khushab",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 2,
+          "user_id": "193015",
+          "registered_user": "Aleena Fatima",
+          "firm_details": "Halite Corporation Private Limited | 3348838961 |  | Khushab",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4225": {
+      "auction_item_id": 4225,
+      "uidd": "9802-2026-3681",
+      "block_name": "ML-KHB-Limestone Ahmadal (1-A) Revised",
+      "address": "Ahmadal",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193056",
+          "registered_user": "Hayat Ullah Khan",
+          "firm_details": "3453800052 |  | Khushab",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4234": {
+      "auction_item_id": 4234,
+      "uidd": "1784-2026-3644",
+      "block_name": "ML-MLI- Bentonite-Muhammad Shah-1 new block",
+      "address": "near village Muhammad Shah District Mianwali",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193106",
+          "registered_user": "Muhammad Lais Khan",
+          "firm_details": "3016356048 |  | Mianwali",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4235": {
+      "auction_item_id": 4235,
+      "uidd": "1784-2026-3646",
+      "block_name": "PL-MLI-Rock Salt-Shino Gand (New Block)",
+      "address": "near village shino ghund District Mianwali",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 2 / 2",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192643",
+          "registered_user": "Nadeem Shahzad",
+          "firm_details": "3006906379 |  | Mianwali",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 2,
+          "user_id": "193690",
+          "registered_user": "Sayed Mehmood Ali Hassan",
+          "firm_details": "3474892392 |  | Mianwali",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4239": {
+      "auction_item_id": 4239,
+      "uidd": "1612-2026-3690",
+      "block_name": "Dhok Gulab-04",
+      "address": "Tehsil Taxila District Rawalpindi",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 4 / 4",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192299",
+          "registered_user": "Ahtisham Iqbal Mir",
+          "firm_details": "3005672566 |  | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 2,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 3,
+          "user_id": "192447",
+          "registered_user": "Muhammad Yousaf Khan",
+          "firm_details": "3465503675 | 3830284493529 | Chakwal",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 4,
+          "user_id": "192300",
+          "registered_user": "Mr. Zabita Khan , Mr Asif ul Rehman , Mr. Mazhar Khan , Mr. Sher Rehman , Mr. Muhammad Ibrar Khan . Mr. Muhammad Sahil Khan",
+          "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4240": {
+      "auction_item_id": 4240,
+      "uidd": "1612-2026-3692",
+      "block_name": "Dhok Gulab-6",
+      "address": "Tehsil Taxila District Rawalpindi",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 4 / 4",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192447",
+          "registered_user": "Muhammad Yousaf Khan",
+          "firm_details": "3465503675 | 3830284493529 | Chakwal",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 2,
+          "user_id": "192299",
+          "registered_user": "Ahtisham Iqbal Mir",
+          "firm_details": "3005672566 |  | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 3,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 4,
+          "user_id": "192300",
+          "registered_user": "Mr. Zabita Khan , Mr Asif ul Rehman , Mr. Mazhar Khan , Mr. Sher Rehman , Mr. Muhammad Ibrar Khan . Mr. Muhammad Sahil Khan",
+          "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4241": {
+      "auction_item_id": 4241,
+      "uidd": "1612-2026-3691",
+      "block_name": "Dhok Gulab-5",
+      "address": "Tehsil Taxila District Rawalpindi",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 4 / 4",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192299",
+          "registered_user": "Ahtisham Iqbal Mir",
+          "firm_details": "3005672566 |  | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 2,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 3,
+          "user_id": "192447",
+          "registered_user": "Muhammad Yousaf Khan",
+          "firm_details": "3465503675 | 3830284493529 | Chakwal",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        },
+        {
+          "index": 4,
+          "user_id": "193698",
+          "registered_user": "Nasser Ahmed Khan",
+          "firm_details": "3025970124 |  | Rawalpindi",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4242": {
+      "auction_item_id": 4242,
+      "uidd": "9817-2026-3693",
+      "block_name": "ML.DGK.LIMESTONE.ZINDAPIR-2",
+      "address": "Zindapir",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192173",
+          "registered_user": "Mohsin Atta Khan Khosa",
+          "firm_details": "Koh e Suleman Stone Crushing | 3006789097 | 3210274827175 | Dera Ghazi Khan",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4243": {
+      "auction_item_id": 4243,
+      "uidd": "9817-2026-3694",
+      "block_name": "ML.DGK.LIMESTONE.ZINDAPIR-1B",
+      "address": "Zindapir",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192173",
+          "registered_user": "Mohsin Atta Khan Khosa",
+          "firm_details": "Koh e Suleman Stone Crushing | 3006789097 | 3210274827175 | Dera Ghazi Khan",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4244": {
+      "auction_item_id": 4244,
+      "uidd": "1612-2026-3706",
+      "block_name": "Bahuti Pind -2A",
+      "address": "Tehsil Taxila District Rawalpindi",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192447",
+          "registered_user": "Muhammad Yousaf Khan",
+          "firm_details": "3465503675 | 3830284493529 | Chakwal",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4245": {
+      "auction_item_id": 4245,
+      "uidd": "9817-2026-3695",
+      "block_name": "ML.DGK.LIMESTONE.ZINDAPIR-1A",
+      "address": "Zindapir",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192173",
+          "registered_user": "Mohsin Atta Khan Khosa",
+          "firm_details": "Koh e Suleman Stone Crushing | 3006789097 | 3210274827175 | Dera Ghazi Khan",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4246": {
+      "auction_item_id": 4246,
+      "uidd": "9817-2026-3699",
+      "block_name": "ML.DGK.LIMESTONE.SYADRI CHUR",
+      "address": "Syadri Chur",
+      "scraped_at": "2026-12-19T16:48:52+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192173",
+          "registered_user": "Mohsin Atta Khan Khosa",
+          "firm_details": "Koh e Suleman Stone Crushing | 3006789097 | 3210274827175 | Dera Ghazi Khan",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4247": {
+      "auction_item_id": 4247,
+      "uidd": "9817-2026-3698",
+      "block_name": "ML.DGK.Limestone.Kachi Kothi-1C",
+      "address": "Kachi Kothi",
+      "scraped_at": "2026-12-19T16:52:05+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192173",
+          "registered_user": "Mohsin Atta Khan Khosa",
+          "firm_details": "Koh e Suleman Stone Crushing | 3006789097 | 3210274827175 | Dera Ghazi Khan",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4248": {
+      "auction_item_id": 4248,
+      "uidd": "9817-2026-3696",
+      "block_name": "ML.DGK.LIMESTONE.DHADHCHI-6B",
+      "address": "Dhadhachi",
+      "scraped_at": "2026-12-19T16:52:05+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192173",
+          "registered_user": "Mohsin Atta Khan Khosa",
+          "firm_details": "Koh e Suleman Stone Crushing | 3006789097 | 3210274827175 | Dera Ghazi Khan",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4249": {
+      "auction_item_id": 4249,
+      "uidd": "9817-2026-3697",
+      "block_name": "ML.DGK.LIMESTONE.DHADHACHI-6A",
+      "address": "Dhadhachi",
+      "scraped_at": "2026-12-19T16:52:05+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192173",
+          "registered_user": "Mohsin Atta Khan Khosa",
+          "firm_details": "Koh e Suleman Stone Crushing | 3006789097 | 3210274827175 | Dera Ghazi Khan",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4250": {
+      "auction_item_id": 4250,
+      "uidd": "9817-2026-3705",
+      "block_name": "ML DGK IRON ORE RODA",
+      "address": "Roda",
+      "scraped_at": "2026-12-19T16:52:05+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192456",
+          "registered_user": "Muhammad Saleem",
+          "firm_details": "3006325842 |  | Multan",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4256": {
+      "auction_item_id": 4256,
+      "uidd": "1612-2026-3708",
+      "block_name": "Bahuti Pind-2D",
+      "address": "Tehsil Taxila District Rawalpindi",
+      "scraped_at": "2026-12-19T16:52:05+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192447",
+          "registered_user": "Muhammad Yousaf Khan",
+          "firm_details": "3465503675 | 3830284493529 | Chakwal",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4267": {
+      "auction_item_id": 4267,
+      "uidd": "1743-2026-3719",
+      "block_name": "Bura-6+Sanjwal-7",
+      "address": "Bura",
+      "scraped_at": "2026-12-19T16:52:05+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4268": {
+      "auction_item_id": 4268,
+      "uidd": "1743-2026-3718",
+      "block_name": "Bura-6",
+      "address": "Bura",
+      "scraped_at": "2026-12-19T16:52:05+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4269": {
+      "auction_item_id": 4269,
+      "uidd": "1743-2026-3721",
+      "block_name": "Sanjwal-8(R)",
+      "address": "Sanjwal",
+      "scraped_at": "2026-12-19T16:52:05+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4274": {
+      "auction_item_id": 4274,
+      "uidd": "1743-2026-3723",
+      "block_name": "Pathargarh-4A (R)",
+      "address": "Pathargarh",
+      "scraped_at": "2026-12-19T16:52:05+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193087",
+          "registered_user": "Malak",
+          "firm_details": "Malak Saad Minerals (SMC-Private) Limited | 3359000034 | 1730191475417 | Mianwali",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4276": {
+      "auction_item_id": 4276,
+      "uidd": "1743-2026-3727",
+      "block_name": "Pathargarh-(12+22)",
+      "address": "Pather Garh",
+      "scraped_at": "2026-12-19T16:52:05+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193644",
+          "registered_user": "mahammad abubaker khan mahammad abubaker khan",
+          "firm_details": "3049944335 | 3740676219451 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
+    },
+    "4277": {
+      "auction_item_id": 4277,
+      "uidd": "1743-2026-3730",
+      "block_name": "Mirza+Bura-4",
+      "address": "Mirza+Bura",
+      "scraped_at": "2026-12-19T16:52:05+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
+        }
+      ]
     }
   }
 }

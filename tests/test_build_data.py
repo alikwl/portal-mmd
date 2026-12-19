@@ -35,6 +35,16 @@ class TestBuildData(unittest.TestCase):
             "Sandstone / Basalt / Diorite / Tuff",
         )
         self.assertEqual(build_data.normalize_category("Sandstone"), "Sandstone")
+        self.assertEqual(build_data.normalize_category("Limestone"), "Limestone")
+        self.assertEqual(build_data.normalize_category("Lime-Stone"), "Limestone")
+        self.assertEqual(build_data.normalize_category("LimeStone"), "Limestone")
+        self.assertEqual(build_data.normalize_category("Rock-Salt"), "Rock Salt")
+        self.assertEqual(build_data.normalize_category("rock salt"), "Rock Salt")
+        self.assertEqual(build_data.normalize_category("COAL"), "Coal")
+        self.assertEqual(build_data.normalize_category("Iron-Ore"), "Iron Ore")
+        self.assertEqual(build_data.normalize_category("latrite"), "Laterite")
+        self.assertEqual(build_data.normalize_category("Fireclay."), "Fireclay")
+        self.assertEqual(build_data.normalize_category("Silica Sand."), "Silica Sand")
         self.assertEqual(build_data.normalize_category(""), "Uncategorized")
         self.assertEqual(build_data.normalize_category(None), "Uncategorized")
 

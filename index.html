@@ -28,7 +28,7 @@
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
           <div id="progressFill" class="progress-fill" style="width: 0%"></div>
         </div>
-        <span id="progressPct" class="progress-pct tabular">0 / 70 (0%)</span>
+        <span id="progressPct" class="progress-pct tabular">0 / 0 (0%)</span>
       </div>
     </section>
 
@@ -49,6 +49,8 @@
 
         <select id="districtSelect" class="select-control" aria-label="Filter by district"></select>
 
+        <select id="dateSelect" class="select-control" aria-label="Filter by bidding date"></select>
+
         <select id="statusSelect" class="select-control" aria-label="Filter by user status">
           <option value="ALL">All Blocks</option>
           <option value="updated">New Additions (NEW)</option>
@@ -58,6 +60,8 @@
 
         <select id="sortSelect" class="select-control" aria-label="Sort blocks">
           <option value="checked_desc">Sort: Most Users</option>
+          <option value="date_asc">Sort: Bidding Date (Soonest → Latest)</option>
+          <option value="date_desc">Sort: Bidding Date (Latest → Soonest)</option>
           <option value="price_desc">Sort: Reserve Price (High → Low)</option>
           <option value="price_asc">Sort: Reserve Price (Low → High)</option>
           <option value="name_asc">Sort: Block Name (A → Z)</option>
