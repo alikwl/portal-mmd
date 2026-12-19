@@ -5,11 +5,11 @@
     "with_users": 65,
     "empty_auctions": 5,
     "pending_auctions": 0,
-    "total_registrations": 402,
-    "total_new_users": 3,
-    "updated_blocks": 3,
-    "unique_users": 110,
-    "generated_at": "2026-12-19T09:08:33+05:00"
+    "total_registrations": 403,
+    "total_new_users": 4,
+    "updated_blocks": 4,
+    "unique_users": 111,
+    "generated_at": "2026-12-19T10:43:01+05:00"
   },
   "categories": {
     "Ordinary Sand / Bhasar": {
@@ -19,7 +19,7 @@
       "with_users": 27,
       "empty_blocks": 0,
       "pending_blocks": 0,
-      "total_registrations": 245,
+      "total_registrations": 246,
       "blocks": [
         {
           "auction_item_id": 4326,
@@ -1923,8 +1923,8 @@
           "area_acre": 12664.088,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM0OA%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 7 / 7",
-          "registered_count": 7,
+          "matched_text": "Matched: 8 / 8",
+          "registered_count": 8,
           "users": [
             {
               "index": 1,
@@ -2016,6 +2016,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 8,
+              "user_id": "192385",
+              "registered_user": "Muhammad shafique",
+              "firm_details": "3004106563 | 3530232729223 | Okara",
+              "firm_name": "",
+              "phone": "3004106563",
+              "cnic": "3530232729223",
+              "user_address": "Okara",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-19T10:43:01+05:00"
             }
           ]
         },
