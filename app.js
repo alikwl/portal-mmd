@@ -48,7 +48,12 @@
       if (!entry.phone && user.phone) entry.phone = user.phone;
       if (!entry.cnic && user.cnic) entry.cnic = user.cnic;
       if (!entry.user_address && user.user_address) entry.user_address = user.user_address;
-      entry.blocks.push({ auction, bid_status: user.bid_status || "No Bid Yet" });
+      entry.blocks.push({
+        auction,
+        bid_status: user.bid_status || "No Bid Yet",
+        is_new: Boolean(user.is_new),
+        added_at: user.added_at || null,
+      });
       if (auction.category) entry.categoriesSet.add(auction.category);
       entry.total_reserved_price += Number(auction.reserved_price || 0);
     });
@@ -58,6 +63,8 @@
     .map((u) => ({
       ...u,
       block_count: u.blocks.length,
+      new_block_count: u.blocks.filter((b) => b.is_new).length,
+      has_new: u.blocks.some((b) => b.is_new),
       categories: Array.from(u.categoriesSet).sort(),
     }))
     .sort((a, b) => b.block_count - a.block_count || a.registered_user.localeCompare(b.registered_user));
@@ -175,9 +182,15 @@
     el.progressText.appendChild(makeEl("strong", "", `All ${s.total_auctions} blocks saved with separate pages.`));
     el.progressText.appendChild(
       document.createTextNode(
-        ` ${s.with_users} have registered users, ${s.empty_auctions} are empty. Click any card for a quick popup.`
+        ` ${s.with_users} have registered users, ${s.empty_auctions} are empty.`
       )
     );
+    if (s.total_new_users > 0) {
+      el.progressText.appendChild(document.createTextNode(" "));
+      el.progressText.appendChild(
+        makeEl("span", "badge badge-updated tabular", `+${s.total_new_users} new (updated) in ${s.updated_blocks} ${s.updated_blocks === 1 ? "block" : "blocks"}`)
+      );
+    }
     el.progressBanner.classList.add("complete");
 
     const cards = [
@@ -299,7 +312,8 @@
     const filtered = registry.auctions.filter((auction) => {
       if (state.category !== "ALL" && auction.category !== state.category) return false;
       if (state.district !== "ALL" && auction.district !== state.district) return false;
-      if (state.status !== "ALL" && auction.scrape_status !== state.status) return false;
+      if (state.status === "updated" && !(auction.new_users_count > 0)) return false;
+      if (state.status !== "ALL" && state.status !== "updated" && auction.scrape_status !== state.status) return false;
       return auctionMatchesQuery(auction, q);
     });
     return sortAuctions(filtered);
@@ -341,7 +355,12 @@
   }
 
   function buildBlockCard(auction) {
-    const statusClass = auction.scrape_status === "has_users" ? "has-users" : "is-empty";
+    const hasUpdated = (auction.new_users_count || 0) > 0;
+    const statusClass = hasUpdated
+      ? "has-updated"
+      : auction.scrape_status === "has_users"
+      ? "has-users"
+      : "is-empty";
     const card = makeEl("article", `block-card ${statusClass}`);
     card.tabIndex = 0;
     card.setAttribute("role", "button");
@@ -349,7 +368,12 @@
 
     const top = makeEl("div", "block-card-top");
     top.appendChild(makeEl("span", "badge badge-category", auction.category));
-    top.appendChild(buildStatusBadge(auction));
+    const rightBadges = makeEl("div", "card-footer-actions");
+    if (hasUpdated) {
+      rightBadges.appendChild(makeEl("span", "badge badge-updated tabular", `+${auction.new_users_count} (updated)`));
+    }
+    rightBadges.appendChild(buildStatusBadge(auction));
+    top.appendChild(rightBadges);
     card.appendChild(top);
 
     card.appendChild(makeEl("h3", "block-title", auction.block_name || auction.auction_name || `Block #${auction.auction_item_id}`));
@@ -425,7 +449,7 @@
 
     const tbody = makeEl("tbody");
     users.forEach((user, idx) => {
-      const tr = makeEl("tr");
+      const tr = makeEl("tr", user.is_new ? "row-updated" : "");
       tr.appendChild(makeEl("td", "tabular muted-cell", user.index || idx + 1));
 
       const idTd = makeEl("td", "mono tabular");
@@ -440,7 +464,8 @@
       tr.appendChild(idTd);
 
       const nameTd = makeEl("td", "strong-cell");
-      nameTd.appendChild(makeEl("span", "", user.registered_user || "—"));
+      const displayName = user.is_new ? `${user.registered_user || "—"} (updated)` : user.registered_user || "—";
+      nameTd.appendChild(makeEl("span", user.is_new ? "name-updated" : "", displayName));
       const count = userBlockCounts.get(user.user_id) || 0;
       if (count >= 2) {
         nameTd.appendChild(document.createTextNode(" "));
@@ -596,7 +621,7 @@
 
     const tbody = makeEl("tbody");
     rows.forEach(({ auction, user }) => {
-      const tr = makeEl("tr");
+      const tr = makeEl("tr", user.is_new ? "row-updated" : "");
 
       const idTd = makeEl("td", "mono tabular");
       const idBtn = makeEl("button", "user-link-btn mono", user.user_id || "—");
@@ -607,7 +632,13 @@
 
       const nameTd = makeEl("td");
       const nameWrap = makeEl("div", "user-name-cell");
-      nameWrap.appendChild(makeEl("span", "", user.registered_user || "—"));
+      nameWrap.appendChild(
+        makeEl(
+          "span",
+          user.is_new ? "name-updated" : "",
+          user.is_new ? `${user.registered_user || "—"} (updated)` : user.registered_user || "—"
+        )
+      );
       const count = userBlockCounts.get(user.user_id) || 0;
       if (count >= 2) {
         nameWrap.appendChild(makeEl("span", "badge badge-repeat tabular", `${count} blocks`));
@@ -721,12 +752,12 @@
     table.appendChild(thead);
 
     const tbody = makeEl("tbody");
-    list.forEach(({ auction }, idx) => {
-      const tr = makeEl("tr");
+    list.forEach(({ auction, is_new }, idx) => {
+      const tr = makeEl("tr", is_new ? "row-updated" : "");
       tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
 
       const blockTd = makeEl("td", "strong-cell");
-      const blockBtn = makeEl("button", "user-link-btn", auction.block_name || "—");
+      const blockBtn = makeEl("button", is_new ? "user-link-btn name-updated" : "user-link-btn", is_new ? `${auction.block_name || "—"} (updated)` : auction.block_name || "—");
       blockBtn.type = "button";
       blockBtn.addEventListener("click", () => {
         closeUserModal();
@@ -824,7 +855,7 @@
 
     const tbody = makeEl("tbody");
     list.forEach((u, idx) => {
-      const tr = makeEl("tr", "user-summary-row");
+      const tr = makeEl("tr", u.has_new ? "user-summary-row row-updated" : "user-summary-row");
       tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
 
       const idTd = makeEl("td", "mono tabular");
@@ -837,7 +868,15 @@
       idTd.appendChild(idBtn);
       tr.appendChild(idTd);
 
-      tr.appendChild(makeEl("td", "strong-cell", u.registered_user || "—"));
+      const uNameTd = makeEl("td", "strong-cell");
+      uNameTd.appendChild(
+        makeEl(
+          "span",
+          u.has_new ? "name-updated" : "",
+          u.has_new ? `${u.registered_user || "—"} (updated)` : u.registered_user || "—"
+        )
+      );
+      tr.appendChild(uNameTd);
 
       const countTd = makeEl("td", "tabular");
       countTd.appendChild(

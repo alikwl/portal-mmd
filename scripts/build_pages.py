@@ -76,6 +76,12 @@ def render_block_page(auction: dict[str, Any]) -> str:
         if users
         else '<span class="badge badge-empty">Empty (0)</span>'
     )
+    new_users_count = sum(1 for u in users if u.get("is_new"))
+    updated_badge = (
+        f'<span class="badge badge-updated tabular">+{new_users_count} (updated)</span>'
+        if new_users_count > 0
+        else ""
+    )
     matched_badge = (
         f'<span class="badge badge-matched tabular">{_esc(matched_text)}</span>'
         if matched_text and users
@@ -106,12 +112,15 @@ def render_block_page(auction: dict[str, Any]) -> str:
             cnic = _esc(u.get("cnic") or "—")
             bid_status = str(u.get("bid_status") or "No Bid Yet")
             bid_cls = "badge-bid-none" if "no bid" in bid_status.lower() else "badge-bid-active"
+            is_new = bool(u.get("is_new"))
+            row_cls = ' class="row-updated"' if is_new else ""
+            name_html = f'<span class="name-updated">{name} (updated)</span>' if is_new else name
 
             rows_html.append(
-                f"""<tr>
+                f"""<tr{row_cls}>
   <td class="tabular muted-cell">{row_idx}</td>
   <td class="mono tabular">{user_id}</td>
-  <td class="strong-cell">{name}</td>
+  <td class="strong-cell">{name_html}</td>
   <td>{phone_html}</td>
   <td>{user_addr}</td>
   <td>{firm}</td>
@@ -174,6 +183,7 @@ def render_block_page(auction: dict[str, Any]) -> str:
         <span class="badge badge-category">{_esc(category)}</span>
         {raw_badge}
         {status_badge}
+        {updated_badge}
         {matched_badge}
       </div>
 

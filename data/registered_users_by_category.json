@@ -6,8 +6,10 @@
     "empty_auctions": 5,
     "pending_auctions": 0,
     "total_registrations": 402,
+    "total_new_users": 3,
+    "updated_blocks": 3,
     "unique_users": 110,
-    "generated_at": "2026-12-19T08:37:05+05:00"
+    "generated_at": "2026-12-19T09:08:33+05:00"
   },
   "categories": {
     "Ordinary Sand / Bhasar": {
@@ -42,7 +44,9 @@
               "phone": "3008738782",
               "cnic": "3810209210599",
               "user_address": "Pakpattan Sharif",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -53,7 +57,9 @@
               "phone": "3056464974",
               "cnic": "3530220142507",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -64,7 +70,9 @@
               "phone": "3006808846",
               "cnic": "3120239940689",
               "user_address": "Bahawalpur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -75,7 +83,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -86,7 +96,9 @@
               "phone": "3027355656",
               "cnic": "3630372525943",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -97,7 +109,9 @@
               "phone": "3006333664",
               "cnic": "3630254324297",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -108,7 +122,9 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -119,7 +135,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -130,7 +148,9 @@
               "phone": "3006726733",
               "cnic": "3130499595055",
               "user_address": "Rahim Yar Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -141,7 +161,9 @@
               "phone": "3007897843",
               "cnic": "3610316343341",
               "user_address": "Bahawalpur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -152,7 +174,9 @@
               "phone": "3009674460",
               "cnic": "3130480239243",
               "user_address": "Bahawalpur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 12,
@@ -163,7 +187,9 @@
               "phone": "3037892895",
               "cnic": "3510359636869",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 13,
@@ -174,7 +200,9 @@
               "phone": "3468667338",
               "cnic": "3840178946587",
               "user_address": "Sargodha",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 14,
@@ -185,7 +213,9 @@
               "phone": "3064981188",
               "cnic": "3660152900911",
               "user_address": "Vehari",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 15,
@@ -196,7 +226,9 @@
               "phone": "3008543368",
               "cnic": "3710117765171",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 16,
@@ -207,7 +239,9 @@
               "phone": "3214009751",
               "cnic": "3520222832545",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 17,
@@ -218,7 +252,9 @@
               "phone": "3267622721",
               "cnic": "3120275400479",
               "user_address": "Bahawalpur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 18,
@@ -229,7 +265,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -256,7 +294,9 @@
               "phone": "3006481612",
               "cnic": "3460168110389",
               "user_address": "Gujranwala",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -267,7 +307,9 @@
               "phone": "3324400925",
               "cnic": "3660159042021",
               "user_address": "Vehari",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -278,7 +320,9 @@
               "phone": "3008621285",
               "cnic": "3420186143567",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -289,7 +333,9 @@
               "phone": "3214009751",
               "cnic": "3520222832545",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -300,7 +346,9 @@
               "phone": "3005462555",
               "cnic": "3420212371237",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -311,7 +359,9 @@
               "phone": "3005059870",
               "cnic": "6110111935391",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -338,7 +388,9 @@
               "phone": "3456738700",
               "cnic": "3460331608495",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -349,7 +401,9 @@
               "phone": "3324400925",
               "cnic": "3660159042021",
               "user_address": "Vehari",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -360,7 +414,9 @@
               "phone": "3465260088",
               "cnic": "3440334486129",
               "user_address": "Gujranwala",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -371,7 +427,9 @@
               "phone": "3009124662",
               "cnic": "3740594364469",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -398,7 +456,9 @@
               "phone": "3456738700",
               "cnic": "3460331608495",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -409,7 +469,9 @@
               "phone": "3324400925",
               "cnic": "3660159042021",
               "user_address": "Vehari",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -420,7 +482,9 @@
               "phone": "3465260088",
               "cnic": "3440334486129",
               "user_address": "Gujranwala",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -431,7 +495,9 @@
               "phone": "3005059870",
               "cnic": "6110111935391",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -458,7 +524,9 @@
               "phone": "3006481612",
               "cnic": "3460168110389",
               "user_address": "Gujranwala",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -469,7 +537,9 @@
               "phone": "3324400925",
               "cnic": "3660159042021",
               "user_address": "Vehari",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -480,7 +550,9 @@
               "phone": "3008621285",
               "cnic": "3420186143567",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -491,7 +563,9 @@
               "phone": "3009124662",
               "cnic": "3740594364469",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -518,7 +592,9 @@
               "phone": "3004282199",
               "cnic": "3550101807109",
               "user_address": "Nankana Sahib",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -529,7 +605,9 @@
               "phone": "3224355774",
               "cnic": "3520267978115",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -540,7 +618,9 @@
               "phone": "3047840010",
               "cnic": "3640224798933",
               "user_address": "Sahiwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -551,7 +631,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -562,7 +644,9 @@
               "phone": "3006147999",
               "cnic": "3650231938699",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -573,7 +657,9 @@
               "phone": "3004891618",
               "cnic": "3540260608091",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -584,7 +670,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -595,7 +683,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -606,7 +696,9 @@
               "phone": "3244444020",
               "cnic": "9150601192353",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -617,7 +709,9 @@
               "phone": "3007750219",
               "cnic": "3840157256949",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -628,7 +722,9 @@
               "phone": "3468667338",
               "cnic": "3840178946587",
               "user_address": "Sargodha",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 12,
@@ -639,7 +735,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 13,
@@ -650,7 +748,9 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 14,
@@ -661,7 +761,9 @@
               "phone": "3216891752",
               "cnic": "3610322607833",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -688,7 +790,9 @@
               "phone": "3208449905",
               "cnic": "3520274030149",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -699,7 +803,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -710,7 +816,9 @@
               "phone": "3224355774",
               "cnic": "3520267978115",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -721,7 +829,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -732,7 +842,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -743,7 +855,9 @@
               "phone": "3216891752",
               "cnic": "3610322607833",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -754,7 +868,9 @@
               "phone": "3009426607",
               "cnic": "3510265410803",
               "user_address": "Kasur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -765,7 +881,9 @@
               "phone": "3005505448",
               "cnic": "3740581657809",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -792,7 +910,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -803,7 +923,9 @@
               "phone": "3484074688",
               "cnic": "3460338214669",
               "user_address": "Sheikhupura",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -814,7 +936,9 @@
               "phone": "3008449905",
               "cnic": "3520203886433",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -825,7 +949,9 @@
               "phone": "3224355774",
               "cnic": "3520267978115",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -836,7 +962,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -847,7 +975,9 @@
               "phone": "3009426607",
               "cnic": "3510265410803",
               "user_address": "Kasur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -858,7 +988,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -869,7 +1001,9 @@
               "phone": "3086892752",
               "cnic": "3610382687773",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -880,7 +1014,9 @@
               "phone": "3005505448",
               "cnic": "3740581657809",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -907,7 +1043,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -918,7 +1056,9 @@
               "phone": "3208449905",
               "cnic": "3520274030149",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -929,7 +1069,9 @@
               "phone": "3224355774",
               "cnic": "3520267978115",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -940,7 +1082,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -951,7 +1095,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -962,7 +1108,9 @@
               "phone": "3086892752",
               "cnic": "3610382687773",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -973,7 +1121,9 @@
               "phone": "3009426607",
               "cnic": "3510265410803",
               "user_address": "Kasur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -1000,7 +1150,9 @@
               "phone": "3004282199",
               "cnic": "3550101807109",
               "user_address": "Nankana Sahib",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -1011,7 +1163,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -1022,7 +1176,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -1033,7 +1189,9 @@
               "phone": "3090993355",
               "cnic": "3460307814741",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -1044,7 +1202,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -1071,7 +1231,9 @@
               "phone": "3484074688",
               "cnic": "3460338214669",
               "user_address": "Sheikhupura",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -1082,7 +1244,9 @@
               "phone": "3008449905",
               "cnic": "3520203886433",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -1093,7 +1257,9 @@
               "phone": "3224355774",
               "cnic": "3520267978115",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -1104,7 +1270,9 @@
               "phone": "3324400925",
               "cnic": "3660159042021",
               "user_address": "Vehari",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -1115,7 +1283,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -1126,7 +1296,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -1137,7 +1309,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -1148,7 +1322,9 @@
               "phone": "3224274962",
               "cnic": "3520248405977",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -1175,7 +1351,9 @@
               "phone": "3484074688",
               "cnic": "3460338214669",
               "user_address": "Sheikhupura",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -1186,7 +1364,9 @@
               "phone": "3004282199",
               "cnic": "3550101807109",
               "user_address": "Nankana Sahib",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -1197,7 +1377,9 @@
               "phone": "3324400925",
               "cnic": "3660159042021",
               "user_address": "Vehari",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -1208,7 +1390,9 @@
               "phone": "3244444020",
               "cnic": "9150601192353",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -1219,7 +1403,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -1230,7 +1416,9 @@
               "phone": "3004372480",
               "cnic": "3640264492967",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -1241,7 +1429,9 @@
               "phone": "3004299594",
               "cnic": "3520214097391",
               "user_address": "Sheikhupura",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -1252,7 +1442,9 @@
               "phone": "3005505448",
               "cnic": "3740581657809",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -1279,7 +1471,9 @@
               "phone": "3484074688",
               "cnic": "3460338214669",
               "user_address": "Sheikhupura",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -1290,7 +1484,9 @@
               "phone": "3008449905",
               "cnic": "3520203886433",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -1301,7 +1497,9 @@
               "phone": "3224355774",
               "cnic": "3520267978115",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -1312,7 +1510,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -1323,7 +1523,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -1334,7 +1536,9 @@
               "phone": "3224274962",
               "cnic": "3520248405977",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -1345,7 +1549,9 @@
               "phone": "3005505448",
               "cnic": "3740581657809",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -1372,7 +1578,9 @@
               "phone": "3484074688",
               "cnic": "3460338214669",
               "user_address": "Sheikhupura",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -1383,7 +1591,9 @@
               "phone": "3224355774",
               "cnic": "3520267978115",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -1394,7 +1604,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -1405,7 +1617,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -1416,7 +1630,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -1427,7 +1643,9 @@
               "phone": "3216891752",
               "cnic": "3610322607833",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -1438,7 +1656,9 @@
               "phone": "3224274962",
               "cnic": "3520248405977",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -1465,7 +1685,9 @@
               "phone": "3056464974",
               "cnic": "3530220142507",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -1476,7 +1698,9 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -1487,7 +1711,9 @@
               "phone": "3009674460",
               "cnic": "3130480239243",
               "user_address": "Bahawalpur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -1498,7 +1724,9 @@
               "phone": "3224355774",
               "cnic": "3520267978115",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -1509,7 +1737,9 @@
               "phone": "3047840010",
               "cnic": "3640224798933",
               "user_address": "Sahiwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -1520,7 +1750,9 @@
               "phone": "3006726733",
               "cnic": "3130499595055",
               "user_address": "Rahim Yar Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -1531,7 +1763,9 @@
               "phone": "3355540000",
               "cnic": "3610467765087",
               "user_address": "Jhang",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -1542,7 +1776,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -1553,7 +1789,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -1564,7 +1802,9 @@
               "phone": "3006770998",
               "cnic": "3640291877927",
               "user_address": "Sahiwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -1575,7 +1815,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 12,
@@ -1586,7 +1828,9 @@
               "phone": "3037892895",
               "cnic": "3510359636869",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 13,
@@ -1597,7 +1841,9 @@
               "phone": "3008510275",
               "cnic": "3420370475165",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 14,
@@ -1608,7 +1854,9 @@
               "phone": "3214009751",
               "cnic": "3520222832545",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 15,
@@ -1619,7 +1867,9 @@
               "phone": "3005462555",
               "cnic": "3420212371237",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 16,
@@ -1630,7 +1880,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 17,
@@ -1641,7 +1893,9 @@
               "phone": "3216891752",
               "cnic": "3610322607833",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 18,
@@ -1652,7 +1906,9 @@
               "phone": "3067492629",
               "cnic": "3810221661351",
               "user_address": "Okara",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-19T08:37:05+05:00"
             }
           ]
         },
@@ -1679,7 +1935,9 @@
               "phone": "3056464974",
               "cnic": "3530220142507",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -1690,7 +1948,9 @@
               "phone": "3047840010",
               "cnic": "3640224798933",
               "user_address": "Sahiwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -1701,7 +1961,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -1712,7 +1974,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -1723,7 +1987,9 @@
               "phone": "3090993355",
               "cnic": "3460307814741",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -1734,7 +2000,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -1745,7 +2013,9 @@
               "phone": "3216891752",
               "cnic": "3610322607833",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -1772,7 +2042,9 @@
               "phone": "3484074688",
               "cnic": "3460338214669",
               "user_address": "Sheikhupura",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -1783,7 +2055,9 @@
               "phone": "3090993355",
               "cnic": "3460307814741",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -1794,7 +2068,9 @@
               "phone": "3009046338",
               "cnic": "3520201482931",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -1805,7 +2081,9 @@
               "phone": "3008890338",
               "cnic": "3520277370636",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -1816,7 +2094,9 @@
               "phone": "3008446466",
               "cnic": "3520272169519",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -1827,7 +2107,9 @@
               "phone": "3244444020",
               "cnic": "9150601192353",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -1838,7 +2120,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -1849,7 +2133,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -1860,7 +2146,9 @@
               "phone": "3008510275",
               "cnic": "3420370475165",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -1871,7 +2159,9 @@
               "phone": "3008591122",
               "cnic": "1730177917591",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -1882,7 +2172,9 @@
               "phone": "3219444944",
               "cnic": "3320228747599",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 12,
@@ -1893,7 +2185,9 @@
               "phone": "3008624545",
               "cnic": "3420134514665",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 13,
@@ -1904,7 +2198,9 @@
               "phone": "3216891752",
               "cnic": "3610322607833",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -1931,7 +2227,9 @@
               "phone": "3484074688",
               "cnic": "3460338214669",
               "user_address": "Sheikhupura",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -1942,7 +2240,9 @@
               "phone": "3056464974",
               "cnic": "3530220142507",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -1953,7 +2253,9 @@
               "phone": "3004282199",
               "cnic": "3550101807109",
               "user_address": "Nankana Sahib",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -1964,7 +2266,9 @@
               "phone": "3047840010",
               "cnic": "3640224798933",
               "user_address": "Sahiwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -1975,7 +2279,9 @@
               "phone": "3214009751",
               "cnic": "3520222832545",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -1986,7 +2292,9 @@
               "phone": "3008699532",
               "cnic": "3530241044551",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -1997,7 +2305,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -2008,7 +2318,9 @@
               "phone": "3004891618",
               "cnic": "3540260608091",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -2019,7 +2331,9 @@
               "phone": "3008738782",
               "cnic": "3810209210599",
               "user_address": "Pakpattan Sharif",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -2030,7 +2344,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -2041,7 +2357,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 12,
@@ -2052,7 +2370,9 @@
               "phone": "3009124662",
               "cnic": "3740594364469",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 13,
@@ -2063,7 +2383,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 14,
@@ -2074,7 +2396,9 @@
               "phone": "3216891752",
               "cnic": "3610322607833",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -2101,7 +2425,9 @@
               "phone": "3458411784",
               "cnic": "3460321253955",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -2112,7 +2438,9 @@
               "phone": "3324400925",
               "cnic": "3660159042021",
               "user_address": "Vehari",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -2123,7 +2451,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -2134,7 +2464,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -2145,7 +2477,9 @@
               "phone": "3008699532",
               "cnic": "3530241044551",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -2156,7 +2490,9 @@
               "phone": "3005505448",
               "cnic": "3740581657809",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -2167,7 +2503,9 @@
               "phone": "3007750219",
               "cnic": "3840157256949",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -2178,7 +2516,9 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -2189,7 +2529,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -2200,7 +2542,9 @@
               "phone": "3216891752",
               "cnic": "3610322607833",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -2227,7 +2571,9 @@
               "phone": "3359000034",
               "cnic": "1730191475417",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -2238,7 +2584,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -2249,7 +2597,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -2260,7 +2610,9 @@
               "phone": "3008517778",
               "cnic": "3730254942727",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -2271,7 +2623,9 @@
               "phone": "3065394200",
               "cnic": "3820109903691",
               "user_address": "Khushab",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -2282,7 +2636,9 @@
               "phone": "3067145968",
               "cnic": "3820147656031",
               "user_address": "Sargodha",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -2293,7 +2649,9 @@
               "phone": "3407525594",
               "cnic": "3840369928353",
               "user_address": "Sargodha",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -2320,7 +2678,9 @@
               "phone": "3359000034",
               "cnic": "1730191475417",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -2331,7 +2691,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -2342,7 +2704,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -2353,7 +2717,9 @@
               "phone": "3250240000",
               "cnic": "3610468210049",
               "user_address": "Faisalabad",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -2364,7 +2730,9 @@
               "phone": "3008517778",
               "cnic": "3730254942727",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -2375,7 +2743,9 @@
               "phone": "3008591122",
               "cnic": "1730177917591",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -2386,7 +2756,9 @@
               "phone": "3407525594",
               "cnic": "3840369928353",
               "user_address": "Sargodha",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -2397,7 +2769,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -2408,7 +2782,9 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -2419,7 +2795,9 @@
               "phone": "3216891752",
               "cnic": "3610322607833",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -2446,7 +2824,9 @@
               "phone": "3004873636",
               "cnic": "3420188493821",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -2457,7 +2837,9 @@
               "phone": "3004282199",
               "cnic": "3550101807109",
               "user_address": "Nankana Sahib",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -2468,7 +2850,9 @@
               "phone": "3416046901",
               "cnic": "3420206992989",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -2479,7 +2863,9 @@
               "phone": "3006284663",
               "cnic": "3420243393781",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -2490,7 +2876,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -2501,7 +2889,9 @@
               "phone": "3339912345",
               "cnic": "3420139884401",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -2512,7 +2902,9 @@
               "phone": "3216217879",
               "cnic": "3420105317173",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -2539,7 +2931,9 @@
               "phone": "3004873636",
               "cnic": "3420188493821",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -2550,7 +2944,9 @@
               "phone": "3008621285",
               "cnic": "3420186143567",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -2561,7 +2957,9 @@
               "phone": "3004282199",
               "cnic": "3550101807109",
               "user_address": "Nankana Sahib",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -2572,7 +2970,9 @@
               "phone": "3216217879",
               "cnic": "3420105317173",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -2583,7 +2983,9 @@
               "phone": "3235520009",
               "cnic": "3440275072149",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -2594,7 +2996,9 @@
               "phone": "3167131923",
               "cnic": "3420292164815",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -2605,7 +3009,9 @@
               "phone": "3006284663",
               "cnic": "3420243393781",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -2616,7 +3022,9 @@
               "phone": "3009629066",
               "cnic": "3420207414737",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -2627,7 +3035,9 @@
               "phone": "3339912345",
               "cnic": "3420139884401",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -2638,7 +3048,9 @@
               "phone": "3008624545",
               "cnic": "3420134514665",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -2649,7 +3061,9 @@
               "phone": "3006214455",
               "cnic": "3420105366681",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -2676,7 +3090,9 @@
               "phone": "3378621285",
               "cnic": "3420132291857",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -2687,7 +3103,9 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -2698,7 +3116,9 @@
               "phone": "3335834610",
               "cnic": "3730153673375",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -2709,7 +3129,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -2720,7 +3142,9 @@
               "phone": "3009629066",
               "cnic": "3420207414737",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -2731,7 +3155,9 @@
               "phone": "3426333929",
               "cnic": "3420189936787",
               "user_address": "Gujranwala",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -2742,7 +3168,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -2753,7 +3181,9 @@
               "phone": "3008510275",
               "cnic": "3420370475165",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -2764,7 +3194,9 @@
               "phone": "3214009751",
               "cnic": "3520222832545",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -2775,7 +3207,9 @@
               "phone": "3009124662",
               "cnic": "3740594364469",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -2786,7 +3220,9 @@
               "phone": "3007750219",
               "cnic": "3840157256949",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 12,
@@ -2797,7 +3233,9 @@
               "phone": "3167131923",
               "cnic": "3420292164815",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -2824,7 +3262,9 @@
               "phone": "3087907690",
               "cnic": "9010601047205",
               "user_address": "Narowal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -2835,7 +3275,9 @@
               "phone": "3237703106",
               "cnic": "3450115785663",
               "user_address": "Narowal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -2846,7 +3288,9 @@
               "phone": "3004700596",
               "cnic": "3450271793717",
               "user_address": "Narowal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -2857,7 +3301,9 @@
               "phone": "3005505448",
               "cnic": "3740581657809",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -2868,7 +3314,9 @@
               "phone": "3007762308",
               "cnic": "3450239040959",
               "user_address": "Narowal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -2879,7 +3327,9 @@
               "phone": "3005059870",
               "cnic": "6110111935391",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -2906,7 +3356,9 @@
               "phone": "3214009751",
               "cnic": "3520222832545",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -2917,7 +3369,9 @@
               "phone": "3008621285",
               "cnic": "3420186143567",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -2928,7 +3382,9 @@
               "phone": "3216217879",
               "cnic": "3420105317173",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -2939,7 +3395,9 @@
               "phone": "3235520009",
               "cnic": "3440275072149",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -2950,7 +3408,9 @@
               "phone": "3008624545",
               "cnic": "3420134514665",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -2961,7 +3421,9 @@
               "phone": "3244444020",
               "cnic": "9150601192353",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -2972,7 +3434,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -2983,7 +3447,9 @@
               "phone": "3005505448",
               "cnic": "3740581657809",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -2994,7 +3460,9 @@
               "phone": "3465260088",
               "cnic": "3440334486129",
               "user_address": "Gujranwala",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -3005,7 +3473,9 @@
               "phone": "3008618480",
               "cnic": "3460110837145",
               "user_address": "Sialkot",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -3032,7 +3502,9 @@
               "phone": "3008621285",
               "cnic": "3420186143567",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -3043,7 +3515,9 @@
               "phone": "3244444020",
               "cnic": "9150601192353",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -3054,7 +3528,9 @@
               "phone": "3167131923",
               "cnic": "3420292164815",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -3065,7 +3541,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -3076,7 +3554,9 @@
               "phone": "3426333929",
               "cnic": "3420189936787",
               "user_address": "Gujranwala",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -3087,7 +3567,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -3098,7 +3580,9 @@
               "phone": "3008624545",
               "cnic": "3420134514665",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -3109,7 +3593,9 @@
               "phone": "3214009751",
               "cnic": "3520222832545",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -3120,7 +3606,9 @@
               "phone": "3005462555",
               "cnic": "3420212371237",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -3131,7 +3619,9 @@
               "phone": "3465260088",
               "cnic": "3440334486129",
               "user_address": "Gujranwala",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -3142,7 +3632,9 @@
               "phone": "3008618480",
               "cnic": "3460110837145",
               "user_address": "Sialkot",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         }
@@ -3180,7 +3672,9 @@
               "phone": "3008555529",
               "cnic": "3740695298129",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -3191,7 +3685,9 @@
               "phone": "3049944335",
               "cnic": "3740676219451",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -3202,7 +3698,9 @@
               "phone": "3129300032",
               "cnic": "3710212774547",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -3229,7 +3727,9 @@
               "phone": "3008738782",
               "cnic": "3810209210599",
               "user_address": "Pakpattan Sharif",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -3240,7 +3740,9 @@
               "phone": "3006808846",
               "cnic": "3120239940689",
               "user_address": "Bahawalpur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -3251,7 +3753,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -3262,7 +3766,9 @@
               "phone": "3027355656",
               "cnic": "3630372525943",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -3273,7 +3779,9 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -3284,7 +3792,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -3295,7 +3805,9 @@
               "phone": "3007897843",
               "cnic": "3610316343341",
               "user_address": "Bahawalpur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -3306,7 +3818,9 @@
               "phone": "3006333664",
               "cnic": "3630254324297",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -3317,7 +3831,9 @@
               "phone": "3468667338",
               "cnic": "3840178946587",
               "user_address": "Sargodha",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -3328,7 +3844,9 @@
               "phone": "3008118707",
               "cnic": "3660108219269",
               "user_address": "Vehari",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -3339,7 +3857,9 @@
               "phone": "3008543368",
               "cnic": "3710117765171",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 12,
@@ -3350,7 +3870,9 @@
               "phone": "3267622721",
               "cnic": "3120275400479",
               "user_address": "Bahawalpur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 13,
@@ -3361,7 +3883,9 @@
               "phone": "3005462555",
               "cnic": "3420212371237",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 14,
@@ -3372,7 +3896,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 15,
@@ -3383,7 +3909,9 @@
               "phone": "3224274962",
               "cnic": "3520248405977",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 16,
@@ -3394,7 +3922,9 @@
               "phone": "3009674460",
               "cnic": "3130480239243",
               "user_address": "Bahawalpur",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -3421,7 +3951,9 @@
               "phone": "3008390230",
               "cnic": "3610405056411",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -3432,7 +3964,9 @@
               "phone": "3214009751",
               "cnic": "3520222832545",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -3443,7 +3977,9 @@
               "phone": "3009670077",
               "cnic": "3130382214419",
               "user_address": "Rahim Yar Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -3454,7 +3990,9 @@
               "phone": "3056464974",
               "cnic": "3530220142507",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -3465,7 +4003,9 @@
               "phone": "3047840010",
               "cnic": "3640224798933",
               "user_address": "Sahiwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -3476,7 +4016,9 @@
               "phone": "3027355656",
               "cnic": "3630372525943",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -3487,7 +4029,9 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -3498,7 +4042,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -3509,7 +4055,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -3520,7 +4068,9 @@
               "phone": "3006147999",
               "cnic": "3650231938699",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -3531,7 +4081,9 @@
               "phone": "3037892895",
               "cnic": "3510359636869",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 12,
@@ -3542,7 +4094,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -3569,7 +4123,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -3580,7 +4136,9 @@
               "phone": "3056464974",
               "cnic": "3530220142507",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -3591,7 +4149,9 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -3602,7 +4162,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -3613,7 +4175,9 @@
               "phone": "3355540000",
               "cnic": "3610467765087",
               "user_address": "Jhang",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -3624,7 +4188,9 @@
               "phone": "3037892895",
               "cnic": "3510359636869",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -3635,7 +4201,9 @@
               "phone": "3008510275",
               "cnic": "3420370475165",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -3646,7 +4214,9 @@
               "phone": "3009124662",
               "cnic": "3740594364469",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -3657,7 +4227,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -3668,7 +4240,9 @@
               "phone": "3034060592",
               "cnic": "3540466291693",
               "user_address": "Sheikhupura",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -3679,7 +4253,9 @@
               "phone": "3067492629",
               "cnic": "3810221661351",
               "user_address": "Okara",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-19T08:37:05+05:00"
             }
           ]
         },
@@ -3706,7 +4282,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -3717,7 +4295,9 @@
               "phone": "3336464062",
               "cnic": "3210394605971",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -3728,7 +4308,9 @@
               "phone": "3007181615",
               "cnic": "3610316562637",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -3755,7 +4337,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -3766,7 +4350,9 @@
               "phone": "3316611033",
               "cnic": "3210239509379",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -3793,7 +4379,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -3820,7 +4408,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -3831,7 +4421,9 @@
               "phone": "3336464062",
               "cnic": "3210394605971",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -3842,7 +4434,9 @@
               "phone": "3007181615",
               "cnic": "3610316562637",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -3869,7 +4463,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -3896,7 +4492,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -3907,7 +4505,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -3918,7 +4518,9 @@
               "phone": "3007181615",
               "cnic": "3610316562637",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -3929,7 +4531,9 @@
               "phone": "3008738782",
               "cnic": "3810209210599",
               "user_address": "Pakpattan Sharif",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -3940,7 +4544,9 @@
               "phone": "3355540000",
               "cnic": "3610467765087",
               "user_address": "Jhang",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -3951,7 +4557,9 @@
               "phone": "3027701462",
               "cnic": "3220369952511",
               "user_address": "Layyah",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -3962,7 +4570,9 @@
               "phone": "3006883276",
               "cnic": "6110118886287",
               "user_address": "Rawalpindi",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -3973,7 +4583,9 @@
               "phone": "3067492629",
               "cnic": "3810221661351",
               "user_address": "Okara",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4000,7 +4612,9 @@
               "phone": "3335834610",
               "cnic": "3730153673375",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -4011,7 +4625,9 @@
               "phone": "3214009751",
               "cnic": "3520222832545",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -4022,7 +4638,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -4033,7 +4651,9 @@
               "phone": "3005505448",
               "cnic": "3740581657809",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -4044,7 +4664,9 @@
               "phone": "3004617117",
               "cnic": "3520113667331",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -4055,7 +4677,9 @@
               "phone": "3167131923",
               "cnic": "3420292164815",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4082,7 +4706,9 @@
               "phone": "3000047265",
               "cnic": "3830244766175",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -4093,7 +4719,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -4104,7 +4732,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -4115,7 +4745,9 @@
               "phone": "3036002833",
               "cnic": "3830258489049",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -4126,7 +4758,9 @@
               "phone": "3008738782",
               "cnic": "3810209210599",
               "user_address": "Pakpattan Sharif",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4153,7 +4787,9 @@
               "phone": "3013959159",
               "cnic": "3830266483721",
               "user_address": "Sahiwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -4164,7 +4800,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4191,7 +4829,9 @@
               "phone": "3008390230",
               "cnic": "3610405056411",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -4202,7 +4842,9 @@
               "phone": "3214009751",
               "cnic": "3520222832545",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -4213,7 +4855,9 @@
               "phone": "3056464974",
               "cnic": "3530220142507",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -4224,7 +4868,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -4235,7 +4881,9 @@
               "phone": "3027355656",
               "cnic": "3630372525943",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -4246,7 +4894,9 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -4257,7 +4907,9 @@
               "phone": "3355540000",
               "cnic": "3610467765087",
               "user_address": "Jhang",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -4268,7 +4920,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -4279,7 +4933,9 @@
               "phone": "3008510275",
               "cnic": "3420370475165",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -4290,7 +4946,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4317,7 +4975,9 @@
               "phone": "3214009751",
               "cnic": "3520222832545",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -4328,7 +4988,9 @@
               "phone": "3008390230",
               "cnic": "3610405056411",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -4339,7 +5001,9 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -4350,7 +5014,9 @@
               "phone": "3324400925",
               "cnic": "3660159042021",
               "user_address": "Vehari",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -4361,7 +5027,9 @@
               "phone": "3027355656",
               "cnic": "3630372525943",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -4372,7 +5040,9 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -4383,7 +5053,9 @@
               "phone": "3355540000",
               "cnic": "3610467765087",
               "user_address": "Jhang",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -4394,7 +5066,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 9,
@@ -4405,7 +5079,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 10,
@@ -4416,7 +5092,9 @@
               "phone": "3008510275",
               "cnic": "3420370475165",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 11,
@@ -4427,7 +5105,9 @@
               "phone": "3086892752",
               "cnic": "3610382687773",
               "user_address": "Khanewal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 12,
@@ -4438,7 +5118,9 @@
               "phone": "3217324620",
               "cnic": "3630205843473",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 13,
@@ -4449,7 +5131,9 @@
               "phone": "3005059870",
               "cnic": "6110111935391",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 14,
@@ -4460,7 +5144,9 @@
               "phone": "3005505448",
               "cnic": "3740581657809",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 15,
@@ -4471,7 +5157,9 @@
               "phone": "3006793199",
               "cnic": "3610260064743",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 16,
@@ -4482,7 +5170,9 @@
               "phone": "3067492629",
               "cnic": "3810221661351",
               "user_address": "Okara",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-19T08:37:05+05:00"
             }
           ]
         }
@@ -4520,7 +5210,9 @@
               "phone": "3359000034",
               "cnic": "1730191475417",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -4531,7 +5223,9 @@
               "phone": "3008555529",
               "cnic": "3740695298129",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -4542,7 +5236,9 @@
               "phone": "3049944335",
               "cnic": "3740676219451",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -4553,7 +5249,9 @@
               "phone": "3469059064",
               "cnic": "1730118884893",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -4564,7 +5262,9 @@
               "phone": "3129300032",
               "cnic": "3710212774547",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -4575,7 +5275,9 @@
               "phone": "3009561233",
               "cnic": "3710116497759",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -4586,7 +5288,9 @@
               "phone": "3008999525",
               "cnic": "3710147330983",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4613,7 +5317,9 @@
               "phone": "3359000034",
               "cnic": "1730191475417",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -4624,7 +5330,9 @@
               "phone": "3008555529",
               "cnic": "3740695298129",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -4635,7 +5343,9 @@
               "phone": "3049944335",
               "cnic": "3740676219451",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -4646,7 +5356,9 @@
               "phone": "3469059064",
               "cnic": "1730118884893",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -4657,7 +5369,9 @@
               "phone": "3129300032",
               "cnic": "3710212774547",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -4668,7 +5382,9 @@
               "phone": "3329211057",
               "cnic": "1720137713079",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -4679,7 +5395,9 @@
               "phone": "3005926748",
               "cnic": "3710150358149",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -4690,7 +5408,9 @@
               "phone": "3008999525",
               "cnic": "3710147330983",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4717,7 +5437,9 @@
               "phone": "3458411784",
               "cnic": "3460321253955",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4759,7 +5481,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4786,7 +5510,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4813,7 +5539,9 @@
               "phone": "3484074688",
               "cnic": "3460338214669",
               "user_address": "Sheikhupura",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -4824,7 +5552,9 @@
               "phone": "3315345025",
               "cnic": "3210209393287",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4851,7 +5581,9 @@
               "phone": "3006237684",
               "cnic": "3420209399787",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -4862,7 +5594,9 @@
               "phone": "3305249234",
               "cnic": "3730140095361",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -4873,7 +5607,9 @@
               "phone": "3235520009",
               "cnic": "3440275072149",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -4884,7 +5620,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -4895,7 +5633,9 @@
               "phone": "3025558959",
               "cnic": "3410415711945",
               "user_address": "Gujranwala",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -4906,7 +5646,9 @@
               "phone": "3005505448",
               "cnic": "3740581657809",
               "user_address": "Multan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4933,7 +5675,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -4944,7 +5688,9 @@
               "phone": "3305249234",
               "cnic": "3730140095361",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -4955,7 +5701,9 @@
               "phone": "3335834610",
               "cnic": "3730153673375",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -4982,7 +5730,9 @@
               "phone": "3008621285",
               "cnic": "3420186143567",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -4993,7 +5743,9 @@
               "phone": "3175862756",
               "cnic": "3730102751661",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -5004,7 +5756,9 @@
               "phone": "3345824810",
               "cnic": "6110162753695",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 4,
@@ -5015,7 +5769,9 @@
               "phone": "3235520009",
               "cnic": "3440275072149",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 5,
@@ -5026,7 +5782,9 @@
               "phone": "3008624545",
               "cnic": "3420134514665",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 6,
@@ -5037,7 +5795,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 7,
@@ -5048,7 +5808,9 @@
               "phone": "3008517778",
               "cnic": "3730254942727",
               "user_address": "Jhelum",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 8,
@@ -5059,7 +5821,9 @@
               "phone": "3334511444",
               "cnic": "3510314360863",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5086,7 +5850,9 @@
               "phone": "3359000034",
               "cnic": "1730191475417",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -5097,7 +5863,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5124,7 +5892,9 @@
               "phone": "3004282199",
               "cnic": "3550101807109",
               "user_address": "Nankana Sahib",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -5135,7 +5905,9 @@
               "phone": "3088497838",
               "cnic": "6110137915245",
               "user_address": "Gujrat",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -5146,7 +5918,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         }
@@ -5184,7 +5958,9 @@
               "phone": "3008555529",
               "cnic": "3740695298129",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -5195,7 +5971,9 @@
               "phone": "3049944335",
               "cnic": "3740676219451",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 3,
@@ -5206,7 +5984,9 @@
               "phone": "3129300032",
               "cnic": "3710212774547",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5233,7 +6013,9 @@
               "phone": "3336464062",
               "cnic": "3210394605971",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5260,7 +6042,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5287,7 +6071,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5314,7 +6100,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -5325,7 +6113,9 @@
               "phone": "3336464062",
               "cnic": "3210394605971",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5352,7 +6142,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             },
             {
               "index": 2,
@@ -5363,7 +6155,9 @@
               "phone": "3336464062",
               "cnic": "3210394605971",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5390,7 +6184,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5417,7 +6213,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5444,7 +6242,9 @@
               "phone": "3006789097",
               "cnic": "3210274827175",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5486,7 +6286,9 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         }
@@ -5554,7 +6356,9 @@
               "phone": "3090993355",
               "cnic": "3460307814741",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         },
@@ -5607,7 +6411,9 @@
               "phone": "3049944335",
               "cnic": "3740676219451",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet"
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
             }
           ]
         }

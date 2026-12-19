@@ -486,6 +486,37 @@ body {
   color: var(--accent);
 }
 
+/* Updated / Newly Added Highlight (Blue) */
+.badge-updated {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+  font-weight: 700;
+}
+
+.block-card.has-updated {
+  border-top: 3px solid #2563eb;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.12);
+}
+
+.compact-table-wrap tbody tr.row-updated,
+.compact-table-wrap tbody tr.row-updated:nth-child(even) {
+  background: #e8f2ff;
+}
+
+.compact-table-wrap tbody tr.row-updated:hover {
+  background: #dbeafe;
+}
+
+.compact-table-wrap tbody tr.row-updated td:first-child {
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+
+.name-updated {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
 /* Category Section (By Category View) */
 .category-group {
   margin-bottom: 24px;

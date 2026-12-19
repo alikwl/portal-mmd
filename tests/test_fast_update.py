@@ -73,7 +73,10 @@ class TestFastUpdate(unittest.TestCase):
         self.assertEqual(updated["records"]["200"]["max_bid"], 5000000)
         self.assertEqual(updated["records"]["200"]["no_of_bids"], 2)
         self.assertEqual(updated["records"]["200"]["users"][0]["registered_user"], "Ali Khan")
+        self.assertTrue(updated["records"]["200"]["users"][0]["is_new"])
         self.assertEqual(updated["records"]["200"]["users"][1]["registered_user"], "Unmapped User #999")
+        self.assertTrue(updated["records"]["200"]["users"][1]["is_new"])
+        self.assertFalse(updated["records"]["100"]["users"][0]["is_new"])
 
 
 if __name__ == "__main__":

@@ -204,6 +204,8 @@ def enrich_user(raw_user: dict[str, Any]) -> dict[str, Any]:
         "cnic": parsed["cnic"],
         "user_address": parsed["user_address"],
         "bid_status": normalize_whitespace(raw_user.get("bid_status")) or "No Bid Yet",
+        "is_new": bool(raw_user.get("is_new", False)),
+        "added_at": raw_user.get("added_at") or None,
     }
 
 
@@ -215,6 +217,8 @@ def build_outputs(
     combined_auctions: list[dict[str, Any]] = []
     unique_user_ids: set[str] = set()
     total_registrations = 0
+    total_new_users = 0
+    updated_blocks = 0
     checked = 0
     with_users = 0
     empty_auctions = 0
@@ -229,6 +233,7 @@ def build_outputs(
             entry["scraped_at"] = None
             entry["matched_text"] = ""
             entry["registered_count"] = None
+            entry["new_users_count"] = 0
             entry["max_bid"] = None
             entry["no_of_bids"] = None
             entry["bidding_list"] = []
@@ -242,6 +247,11 @@ def build_outputs(
                 if u["user_id"]:
                     unique_user_ids.add(u["user_id"])
             total_registrations += len(users)
+            new_cnt = sum(1 for u in users if u.get("is_new"))
+            total_new_users += new_cnt
+            if new_cnt > 0:
+                updated_blocks += 1
+            entry["new_users_count"] = new_cnt
             if users:
                 entry["scrape_status"] = "has_users"
                 with_users += 1
@@ -265,6 +275,8 @@ def build_outputs(
         "empty_auctions": empty_auctions,
         "pending_auctions": pending_auctions,
         "total_registrations": total_registrations,
+        "total_new_users": total_new_users,
+        "updated_blocks": updated_blocks,
         "unique_users": len(unique_user_ids),
         "generated_at": generated_at,
     }

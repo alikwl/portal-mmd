@@ -97,6 +97,10 @@ def apply_fast_scan(
             str(u.get("user_id") or "").strip(): build_data.normalize_whitespace(u.get("bid_status")) or "No Bid Yet"
             for u in prev_users
         }
+        prev_new_by_uid = {
+            str(u.get("user_id") or "").strip(): (bool(u.get("is_new")), u.get("added_at"))
+            for u in prev_users
+        }
 
         old_total += len(prev_ids)
         new_total += len(fresh_ids)
@@ -113,6 +117,10 @@ def apply_fast_scan(
         matched_count = 0
         for idx, uid in enumerate(fresh_ids, start=1):
             prof = cache.get(uid)
+            if uid in added:
+                is_new, added_at = True, now_iso
+            else:
+                is_new, added_at = prev_new_by_uid.get(uid, (False, None))
             if prof:
                 matched_count += 1
                 users_out.append(
@@ -122,6 +130,8 @@ def apply_fast_scan(
                         "registered_user": prof["registered_user"],
                         "firm_details": prof["firm_details"],
                         "bid_status": prev_status_by_uid.get(uid, "No Bid Yet"),
+                        "is_new": is_new,
+                        "added_at": added_at,
                     }
                 )
             else:
@@ -135,6 +145,8 @@ def apply_fast_scan(
                         "registered_user": f"Unmapped User #{uid}",
                         "firm_details": "",
                         "bid_status": prev_status_by_uid.get(uid, "No Bid Yet"),
+                        "is_new": is_new,
+                        "added_at": added_at,
                     }
                 )
 

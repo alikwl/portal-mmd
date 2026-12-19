@@ -837,77 +837,99 @@
           "user_id": "192710",
           "registered_user": "Soba Khan Malik",
           "firm_details": "3006084237 | 3830250434377 | Mianwali",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 2,
           "user_id": "192862",
           "registered_user": "Muhammad Habib UR Rehman",
           "firm_details": "3056464974 | 3530220142507 | Attock",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 3,
           "user_id": "192217",
           "registered_user": "Muhammad Yaseen",
           "firm_details": "3030141737 | 3540479296225 | Lahore",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 4,
           "user_id": "192447",
           "registered_user": "Muhammad Yousaf Khan",
           "firm_details": "3465503675 | 3830284493529 | Chakwal",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 5,
           "user_id": "192183",
           "registered_user": "Mudassir",
           "firm_details": "M/S Habib Enterprises | 3355540000 | 3610467765087 | Jhang",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 6,
           "user_id": "192274",
           "registered_user": "Abdul Riaz",
           "firm_details": "3037892895 | 3510359636869 | Lahore",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 7,
           "user_id": "193674",
           "registered_user": "Gul Sher",
           "firm_details": "3008510275 | 3420370475165 | Jhelum",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 8,
           "user_id": "193627",
           "registered_user": "Abid Hussain",
           "firm_details": "3009124662 | 3740594364469 | Lahore",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 9,
           "user_id": "193687",
           "registered_user": "Zahid Aman",
           "firm_details": "3217324620 | 3630205843473 | Multan",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 10,
           "user_id": "193697",
           "registered_user": "Hassan Yaseen",
           "firm_details": "3034060592 | 3540466291693 | Sheikhupura",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 11,
           "user_id": "192694",
           "registered_user": "Muhammad Imran Khan",
           "firm_details": "3067492629 | 3810221661351 | Okara",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-19T08:37:05+05:00"
         }
       ]
     },
@@ -1324,112 +1346,144 @@
           "user_id": "193047",
           "registered_user": "Musaddaq Mahmood",
           "firm_details": "Optimity Global (SMC-Pvt) Ltd | 3214009751 | 3520222832545 | Lahore",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 2,
           "user_id": "193141",
           "registered_user": "Malik Shah Nawaz",
           "firm_details": "HN & Sons | 3008390230 | 3610405056411 | Khanewal",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 3,
           "user_id": "192710",
           "registered_user": "Soba Khan Malik",
           "firm_details": "3006084237 | 3830250434377 | Mianwali",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 4,
           "user_id": "193081",
           "registered_user": "Muhammad Zubair Muhammad Zubair",
           "firm_details": "3324400925 | 3660159042021 | Vehari",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 5,
           "user_id": "193156",
           "registered_user": "Muhammad Sajid Ali",
           "firm_details": "3027355656 | 3630372525943 | Multan",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 6,
           "user_id": "192217",
           "registered_user": "Muhammad Yaseen",
           "firm_details": "3030141737 | 3540479296225 | Lahore",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 7,
           "user_id": "192183",
           "registered_user": "Mudassir",
           "firm_details": "M/S Habib Enterprises | 3355540000 | 3610467765087 | Jhang",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 8,
           "user_id": "192447",
           "registered_user": "Muhammad Yousaf Khan",
           "firm_details": "3465503675 | 3830284493529 | Chakwal",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 9,
           "user_id": "192320",
           "registered_user": "Rana Saeed Jameel",
           "firm_details": "3334511444 | 3510314360863 | Lahore",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 10,
           "user_id": "193674",
           "registered_user": "Gul Sher",
           "firm_details": "3008510275 | 3420370475165 | Jhelum",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 11,
           "user_id": "192269",
           "registered_user": "ziaullah",
           "firm_details": "ZIAULLAH | 3086892752 | 3610382687773 | Khanewal",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 12,
           "user_id": "193687",
           "registered_user": "Zahid Aman",
           "firm_details": "3217324620 | 3630205843473 | Multan",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 13,
           "user_id": "192262",
           "registered_user": "Aurangzeb",
           "firm_details": "3005059870 | 6110111935391 | Attock",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 14,
           "user_id": "192415",
           "registered_user": "Ahmad Ali",
           "firm_details": "3005505448 | 3740581657809 | Multan",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 15,
           "user_id": "192521",
           "registered_user": "Rehmat Ullah Khan",
           "firm_details": "3006793199 | 3610260064743 | Multan",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 16,
           "user_id": "192694",
           "registered_user": "Muhammad Imran Khan",
           "firm_details": "3067492629 | 3810221661351 | Okara",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-19T08:37:05+05:00"
         }
       ]
     },
@@ -2144,126 +2198,162 @@
           "user_id": "192862",
           "registered_user": "Muhammad Habib UR Rehman",
           "firm_details": "3056464974 | 3530220142507 | Attock",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 2,
           "user_id": "192217",
           "registered_user": "Muhammad Yaseen",
           "firm_details": "3030141737 | 3540479296225 | Lahore",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 3,
           "user_id": "192399",
           "registered_user": "Ashiq Ali",
           "firm_details": "3009674460 | 3130480239243 | Bahawalpur",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 4,
           "user_id": "193672",
           "registered_user": "Muhammad Umer Rana",
           "firm_details": "3224355774 | 3520267978115 | Lahore",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 5,
           "user_id": "193636",
           "registered_user": "saadat ali saadat ali",
           "firm_details": "3047840010 | 3640224798933 | Sahiwal",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 6,
           "user_id": "192919",
           "registered_user": "Ghulam Mustafa",
           "firm_details": "3006726733 | 3130499595055 | Rahim Yar Khan",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 7,
           "user_id": "192183",
           "registered_user": "Mudassir",
           "firm_details": "M/S Habib Enterprises | 3355540000 | 3610467765087 | Jhang",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 8,
           "user_id": "192447",
           "registered_user": "Muhammad Yousaf Khan",
           "firm_details": "3465503675 | 3830284493529 | Chakwal",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 9,
           "user_id": "192710",
           "registered_user": "Soba Khan Malik",
           "firm_details": "3006084237 | 3830250434377 | Mianwali",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 10,
           "user_id": "193689",
           "registered_user": "Nazim Ali",
           "firm_details": "M/s Nazim and Qasim Private Limited | 3006770998 | 3640291877927 | Sahiwal",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 11,
           "user_id": "192320",
           "registered_user": "Rana Saeed Jameel",
           "firm_details": "3334511444 | 3510314360863 | Lahore",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 12,
           "user_id": "192274",
           "registered_user": "Abdul Riaz",
           "firm_details": "3037892895 | 3510359636869 | Lahore",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 13,
           "user_id": "193674",
           "registered_user": "Gul Sher",
           "firm_details": "3008510275 | 3420370475165 | Jhelum",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 14,
           "user_id": "193047",
           "registered_user": "Musaddaq Mahmood",
           "firm_details": "Optimity Global (SMC-Pvt) Ltd | 3214009751 | 3520222832545 | Lahore",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 15,
           "user_id": "193665",
           "registered_user": "Nadeem Iqbal Nadeem Iqbal",
           "firm_details": "3005462555 | 3420212371237 | Gujrat",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 16,
           "user_id": "193687",
           "registered_user": "Zahid Aman",
           "firm_details": "3217324620 | 3630205843473 | Multan",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 17,
           "user_id": "192283",
           "registered_user": "KARAMAT ULLAH",
           "firm_details": "Bismillah Petrolium Service | 3216891752 | 3610322607833 | Khanewal",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": false,
+          "added_at": null
         },
         {
           "index": 18,
           "user_id": "192694",
           "registered_user": "Muhammad Imran Khan",
           "firm_details": "3067492629 | 3810221661351 | Okara",
-          "bid_status": "No Bid Yet"
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-19T08:37:05+05:00"
         }
       ]
     },
