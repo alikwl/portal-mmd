@@ -1,21 +1,33 @@
 {
-  "updated_at": "2026-12-19T10:43:01+05:00",
+  "updated_at": "2026-12-19T16:34:54+05:00",
   "scanned_blocks": 70,
-  "old_total_registrations": 402,
-  "new_total_registrations": 403,
-  "added_registrations": 1,
+  "old_total_registrations": 403,
+  "new_total_registrations": 405,
+  "added_registrations": 2,
   "removed_registrations": 0,
-  "changed_blocks_count": 1,
+  "changed_blocks_count": 2,
   "changed_blocks": [
     {
-      "auction_item_id": 4348,
-      "block_name": "Qila Shabdeo Singh/Manawala Zone",
-      "address": "Qila Shabdeo Singh/Manawala, District Sheikhupura",
-      "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM0OA%3D%3D",
-      "old_count": 7,
-      "new_count": 8,
+      "auction_item_id": 4337,
+      "block_name": "KHADRIALA FATEH PUR ZONE (REVISED)",
+      "address": "SARAIE ALAM GIR",
+      "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMzNw%3D%3D",
+      "old_count": 12,
+      "new_count": 13,
       "added_user_ids": [
-        "192385"
+        "192229"
+      ],
+      "removed_user_ids": []
+    },
+    {
+      "auction_item_id": 4351,
+      "block_name": "Ordinary sand Dera Sardar Ali Malkwal zone",
+      "address": "Malkwal,",
+      "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM1MQ%3D%3D",
+      "old_count": 6,
+      "new_count": 7,
+      "added_user_ids": [
+        "193681"
       ],
       "removed_user_ids": []
     }

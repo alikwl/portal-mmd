@@ -5,11 +5,11 @@
     "with_users": 65,
     "empty_auctions": 5,
     "pending_auctions": 0,
-    "total_registrations": 403,
-    "total_new_users": 4,
-    "updated_blocks": 4,
+    "total_registrations": 405,
+    "total_new_users": 6,
+    "updated_blocks": 6,
     "unique_users": 111,
-    "generated_at": "2026-12-19T10:43:01+05:00"
+    "generated_at": "2026-12-19T16:34:54+05:00"
   },
   "categories": {
     "Ordinary Sand / Bhasar": {
@@ -19,7 +19,7 @@
       "with_users": 27,
       "empty_blocks": 0,
       "pending_blocks": 0,
-      "total_registrations": 246,
+      "total_registrations": 247,
       "blocks": [
         {
           "auction_item_id": 4326,
@@ -3091,8 +3091,8 @@
           "area_acre": 10496.28,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMzNw%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 12 / 12",
-          "registered_count": 12,
+          "matched_text": "Matched: 13 / 13",
+          "registered_count": 13,
           "users": [
             {
               "index": 1,
@@ -3249,6 +3249,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 13,
+              "user_id": "192229",
+              "registered_user": "Muhammad Asif",
+              "firm_details": "3008618480 | 3460110837145 | Sialkot",
+              "firm_name": "",
+              "phone": "3008618480",
+              "cnic": "3460110837145",
+              "user_address": "Sialkot",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-19T16:34:54+05:00"
             }
           ]
         },
@@ -3660,7 +3673,7 @@
       "with_users": 15,
       "empty_blocks": 0,
       "pending_blocks": 0,
-      "total_registrations": 99,
+      "total_registrations": 100,
       "blocks": [
         {
           "auction_item_id": 4316,
@@ -4613,8 +4626,8 @@
           "area_acre": 12049.33,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM1MQ%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 6 / 6",
-          "registered_count": 6,
+          "matched_text": "Matched: 7 / 7",
+          "registered_count": 7,
           "users": [
             {
               "index": 1,
@@ -4693,6 +4706,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 7,
+              "user_id": "193681",
+              "registered_user": "Choudhry Muhammad Umer Choudhry Muhammad Umer",
+              "firm_details": "3244444020 | 9150601192353 | Lahore",
+              "firm_name": "",
+              "phone": "3244444020",
+              "cnic": "9150601192353",
+              "user_address": "Lahore",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-19T16:34:54+05:00"
             }
           ]
         },
