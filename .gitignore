@@ -1,5 +1,6 @@
 # NEVER commit raw API dump containing account credentials/hashes
 70 links.json
+fresh_70_scan*.json
 *.bak
 __pycache__/
 *.pyc

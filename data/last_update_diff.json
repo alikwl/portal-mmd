@@ -1,0 +1,50 @@
+{
+  "updated_at": "2026-12-19T08:37:05+05:00",
+  "scanned_blocks": 70,
+  "old_total_registrations": 399,
+  "new_total_registrations": 402,
+  "added_registrations": 3,
+  "removed_registrations": 0,
+  "changed_blocks_count": 3,
+  "changed_blocks": [
+    {
+      "auction_item_id": 4320,
+      "block_name": "Pakpattan City Zone-2",
+      "address": "District Pakpattan",
+      "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMyMA%3D%3D",
+      "old_count": 17,
+      "new_count": 18,
+      "added_user_ids": [
+        "192694"
+      ],
+      "removed_user_ids": []
+    },
+    {
+      "auction_item_id": 4321,
+      "block_name": "Gawance sufi mor zone",
+      "address": "Near Gwance Sufi Mor District Jhang",
+      "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMyMQ%3D%3D",
+      "old_count": 10,
+      "new_count": 11,
+      "added_user_ids": [
+        "192694"
+      ],
+      "removed_user_ids": []
+    },
+    {
+      "auction_item_id": 4330,
+      "block_name": "Ord.Sand.PullBaggar/Sarai Sidhu Zone",
+      "address": "Near Sarai Sidhu Tehsil Kabirwala District Khenewal",
+      "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMzMA%3D%3D",
+      "old_count": 15,
+      "new_count": 16,
+      "added_user_ids": [
+        "192694"
+      ],
+      "removed_user_ids": []
+    }
+  ],
+  "unmapped_user_ids": [],
+  "unmapped_count": 0,
+  "minimal_decode_urls": []
+}
