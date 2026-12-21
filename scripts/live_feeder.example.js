@@ -136,9 +136,15 @@
     for (let i = 0; i < TARGET_IDS.length; i += CONCURRENCY) {
       if (!running) return;
       const chunk = TARGET_IDS.slice(i, i + CONCURRENCY);
-      const settled = await Promise.allSettled(chunk.map((id) => fetchOne(id, authHeader)));
+      const settled = await Promise.all(
+        chunk.map((id) =>
+          fetchOne(id, authHeader)
+            .then((value) => ({ ok: true, value }))
+            .catch((reason) => ({ ok: false, reason }))
+        )
+      );
       for (const s of settled) {
-        if (s.status === "fulfilled") fetched.push(s.value);
+        if (s.ok) fetched.push(s.value);
         else if (s.reason && s.reason.code === 401) unauth = true;
       }
       if (unauth) break;
