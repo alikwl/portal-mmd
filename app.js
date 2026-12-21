@@ -19,6 +19,7 @@
     status: "ALL",
     sort: "checked_desc",
     multiBlockOnly: false,
+    biddersOnly: false,
     collapsedCategories: new Set(),
     activeModalAuction: null,
     activeUserSummary: null,
@@ -134,6 +135,7 @@
     userModalSubtitle: document.getElementById("userModalSubtitle"),
     userModalCloseBtn: document.getElementById("userModalCloseBtn"),
     userModalStats: document.getElementById("userModalStats"),
+    userModalBidsArea: document.getElementById("userModalBidsArea"),
     userModalSearchInput: document.getElementById("userModalSearchInput"),
     userModalCopyPhoneBtn: document.getElementById("userModalCopyPhoneBtn"),
     userModalBlocksArea: document.getElementById("userModalBlocksArea"),
@@ -278,6 +280,74 @@
     return bar;
   }
 
+  function resolveBidderName(bid) {
+    if (bid && bid.user_id) {
+      const cached = userDirectoryMap.get(String(bid.user_id));
+      if (cached && cached.registered_user) return cached.registered_user;
+    }
+    return (bid && bid.bidder) || "Unknown Bidder";
+  }
+
+  function formatBidTimeShort(timeStr) {
+    if (!timeStr) return "—";
+    const s = String(timeStr).trim();
+    const parts = s.split(" ");
+    const datePart = parts[0] || "";
+    const timePart = parts[1] || "";
+    if (!timePart) return formatDateLabel(datePart);
+    const [hhRaw, mm = "00", ss = "00"] = timePart.split(":");
+    const hh = parseInt(hhRaw, 10);
+    if (Number.isNaN(hh)) return s;
+    const ampm = hh >= 12 ? "PM" : "AM";
+    const h12 = hh % 12 || 12;
+    const todayKey = getTodayKeyPKT();
+    const timeNice = `${h12}:${mm}:${ss} ${ampm}`;
+    return datePart === todayKey ? timeNice : `${formatDateLabel(datePart)}, ${timeNice}`;
+  }
+
+  function getAllLiveBidsFlattened() {
+    const auctionById = new Map();
+    registry.auctions.forEach((a) => auctionById.set(Number(a.auction_item_id), a));
+
+    const events = [];
+    liveBidsMap.forEach((live, id) => {
+      const auction = auctionById.get(Number(id));
+      if (!auction) return;
+      const bids = Array.isArray(live.bids_json) ? live.bids_json : [];
+      const topAmount = Math.max(Number(live.max_bid || 0), bids.reduce((m, b) => Math.max(m, Number(b.amount || 0)), 0));
+      bids.forEach((b, idx) => {
+        const amt = Number(b.amount || 0);
+        const isLeading = idx === 0 || (topAmount > 0 && amt === topAmount && (b.rank === 1 || idx === 0));
+        events.push({
+          auction,
+          user_id: b.user_id ? String(b.user_id) : "",
+          bidder_name: resolveBidderName(b),
+          amount: amt,
+          time: String(b.time || ""),
+          rank: Number(b.rank || idx + 1),
+          is_leading: isLeading,
+          is_new_flash: state.flashedIds.has(Number(id)),
+        });
+      });
+    });
+
+    events.sort((a, b) => (b.time || "").localeCompare(a.time || "") || b.amount - a.amount);
+    return events;
+  }
+
+  function getBidsByUser(userId) {
+    const uid = String(userId || "");
+    if (!uid) return [];
+    return getAllLiveBidsFlattened().filter((ev) => ev.user_id === uid);
+  }
+
+  function updateLiveFeedTabLabel() {
+    const btn = el.viewButtons.find((b) => b.dataset.view === "live_feed");
+    if (!btn) return;
+    const total = getAllLiveBidsFlattened().length;
+    btn.textContent = total > 0 ? `Live Feed (${total})` : "Live Feed";
+  }
+
   function renderModalLiveBids(auction) {
     if (!el.modalLiveBidsArea) return;
     el.modalLiveBidsArea.textContent = "";
@@ -306,11 +376,24 @@
       bids.forEach((b, i) => {
         const tr = makeEl("tr", i === 0 ? "row-updated" : "");
         tr.appendChild(makeEl("td", "tabular muted-cell", b.rank || i + 1));
-        const cached = b.user_id ? userDirectoryMap.get(String(b.user_id)) : null;
-        const bidderName = cached && cached.registered_user ? `${cached.registered_user} (#${b.user_id})` : (b.bidder || "—");
-        tr.appendChild(makeEl("td", i === 0 ? "strong-cell name-updated" : "strong-cell", bidderName));
+
+        const bidderTd = makeEl("td", i === 0 ? "strong-cell name-updated" : "strong-cell");
+        const resolved = resolveBidderName(b);
+        if (b.user_id && userDirectoryMap.has(String(b.user_id))) {
+          const btn = makeEl("button", i === 0 ? "user-link-btn name-updated" : "user-link-btn", resolved);
+          btn.type = "button";
+          btn.addEventListener("click", () => {
+            closeBlockModal();
+            openUserModal(String(b.user_id), btn);
+          });
+          bidderTd.appendChild(btn);
+        } else {
+          bidderTd.textContent = resolved;
+        }
+        tr.appendChild(bidderTd);
+
         tr.appendChild(makeEl("td", "mono tabular strong-cell", `Rs. ${formatNumber(b.amount)}`));
-        tr.appendChild(makeEl("td", "mono tabular muted-cell", b.time || "—"));
+        tr.appendChild(makeEl("td", "mono tabular muted-cell", formatBidTimeShort(b.time)));
         tbody.appendChild(tr);
       });
       table.appendChild(tbody);
@@ -365,8 +448,10 @@
       }
       (data || []).forEach((row) => applyLiveRow(row, false));
       updateLivePill("online");
+      updateLiveFeedTabLabel();
       render();
       if (state.activeModalAuction) renderModalLiveBids(state.activeModalAuction);
+      if (state.activeUserSummary) renderUserModalBids(state.activeUserSummary);
 
       if (realtimeChannel) {
         client.removeChannel(realtimeChannel);
@@ -380,9 +465,13 @@
             applyLiveRow(payload.new, true);
           }
           updateLivePill("online");
+          updateLiveFeedTabLabel();
           render();
           if (state.activeModalAuction && payload.new && Number(payload.new.auction_item_id) === Number(state.activeModalAuction.auction_item_id)) {
             renderModalLiveBids(state.activeModalAuction);
+          }
+          if (state.activeUserSummary) {
+            renderUserModalBids(state.activeUserSummary);
           }
         })
         .subscribe((status) => {
@@ -991,6 +1080,57 @@
     el.contentArea.appendChild(wrap);
   }
 
+  function renderUserModalBids(summaryObj) {
+    if (!el.userModalBidsArea) return;
+    el.userModalBidsArea.textContent = "";
+    const userBids = getBidsByUser(summaryObj.user_id);
+
+    const heading = makeEl("h3", "user-bids-heading", `All Live Bids Placed by ${summaryObj.registered_user || "User"} (${userBids.length})`);
+    el.userModalBidsArea.appendChild(heading);
+
+    if (!userBids.length) {
+      el.userModalBidsArea.appendChild(makeEl("div", "empty-note", "No live bids placed by this user yet."));
+      return;
+    }
+
+    const wrap = makeEl("div", "compact-table-wrap");
+    const table = makeEl("table");
+    const thead = makeEl("thead");
+    const hr = makeEl("tr");
+    ["#", "Block Name", "Bid Amount (Rs.)", "Time", "Status", "Address"].forEach((c) => hr.appendChild(makeEl("th", "", c)));
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    const tbody = makeEl("tbody");
+    userBids.forEach((ev, idx) => {
+      const tr = makeEl("tr", ev.is_leading ? "row-updated" : "");
+      tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
+
+      const blockTd = makeEl("td", "strong-cell");
+      const blockBtn = makeEl("button", ev.is_leading ? "user-link-btn name-updated" : "user-link-btn", ev.auction.block_name || "—");
+      blockBtn.type = "button";
+      blockBtn.addEventListener("click", () => {
+        closeUserModal();
+        openBlockModal(ev.auction, blockBtn);
+      });
+      blockTd.appendChild(blockBtn);
+      tr.appendChild(blockTd);
+
+      tr.appendChild(makeEl("td", "mono tabular strong-cell", `Rs. ${formatNumber(ev.amount)}`));
+      tr.appendChild(makeEl("td", "mono tabular muted-cell", formatBidTimeShort(ev.time)));
+
+      const statusTd = makeEl("td");
+      statusTd.appendChild(makeEl("span", ev.is_leading ? "badge badge-leading" : "badge badge-outbid", ev.is_leading ? "LEADING" : `Outbid (#${ev.rank})`));
+      tr.appendChild(statusTd);
+
+      tr.appendChild(makeEl("td", "muted-cell", ev.auction.address || "—"));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    el.userModalBidsArea.appendChild(wrap);
+  }
+
   function openUserModal(userId, triggerEl) {
     const userSummary = userDirectoryMap.get(userId);
     if (!userSummary) return;
@@ -1010,16 +1150,26 @@
       .filter(Boolean)
       .join(" • ");
 
+    const userBids = getBidsByUser(summaryObj.user_id);
+    const leadingCount = userBids.filter((b) => b.is_leading).length;
+
     el.userModalStats.textContent = "";
-    const b1 = makeEl("div", "user-stat-box accent");
+    const b1 = makeEl("div", "user-stat-box");
     b1.appendChild(makeEl("div", "user-stat-label", "Registered Blocks"));
-    b1.appendChild(makeEl("div", "user-stat-value tabular", `${summaryObj.block_count} ${summaryObj.block_count === 1 ? "Block" : "Blocks"}`));
+    b1.appendChild(makeEl("div", "user-stat-value tabular", `${summaryObj.block_count}`));
     el.userModalStats.appendChild(b1);
 
+    const bBids = makeEl("div", "user-stat-box accent");
+    bBids.appendChild(makeEl("div", "user-stat-label", "Live Bids Placed"));
+    bBids.appendChild(makeEl("div", "user-stat-value tabular", leadingCount > 0 ? `${userBids.length} (${leadingCount} Lead)` : `${userBids.length}`));
+    el.userModalStats.appendChild(bBids);
+
     const b2 = makeEl("div", "user-stat-box");
-    b2.appendChild(makeEl("div", "user-stat-label", "Total Reserve Value"));
+    b2.appendChild(makeEl("div", "user-stat-label", "Total Reserve"));
     b2.appendChild(makeEl("div", "user-stat-value tabular", `Rs. ${formatNumber(summaryObj.total_reserved_price)}`));
     el.userModalStats.appendChild(b2);
+
+    renderUserModalBids(summaryObj);
 
     el.userModalCopyPhoneBtn.hidden = !summaryObj.phone;
     el.userModalSearchInput.value = "";
@@ -1103,10 +1253,108 @@
     }
   }
 
+  function getFilteredLiveBids() {
+    const q = state.search.trim().toLowerCase();
+    return getAllLiveBidsFlattened().filter((ev) => {
+      if (state.category !== "ALL" && ev.auction.category !== state.category) return false;
+      if (state.district !== "ALL" && ev.auction.district !== state.district) return false;
+      if (state.date !== "ALL" && auctionDateKey(ev.auction) !== state.date) return false;
+      if (!q) return true;
+      return [
+        ev.bidder_name,
+        ev.user_id,
+        ev.auction.block_name,
+        ev.auction.address,
+        ev.auction.district,
+        ev.auction.category,
+        ev.time,
+      ].some((f) => f && f.toLowerCase().includes(q));
+    });
+  }
+
+  function renderLiveFeedView() {
+    const bids = getFilteredLiveBids();
+    const activeBlocks = new Set(bids.map((b) => b.auction.auction_item_id)).size;
+
+    const banner = makeEl("div", "feed-banner");
+    banner.appendChild(
+      makeEl(
+        "span",
+        "tabular",
+        bids.length
+          ? `${bids.length} live ${bids.length === 1 ? "bid" : "bids"} across ${activeBlocks} active ${activeBlocks === 1 ? "block" : "blocks"} (newest first)`
+          : "Waiting for live bids — new bids will appear here automatically in real time."
+      )
+    );
+    el.contentArea.appendChild(banner);
+
+    if (!bids.length) {
+      el.contentArea.appendChild(makeEl("div", "no-results", "No live bids match your current filters yet."));
+      return;
+    }
+
+    const wrap = makeEl("div", "compact-table-wrap");
+    const table = makeEl("table");
+    const thead = makeEl("thead");
+    const hr = makeEl("tr");
+    ["#", "Time", "User Name (Bidder)", "Block Name", "Bid Amount (Rs.)", "Status", "Address / District", "Category"].forEach((col) => {
+      hr.appendChild(makeEl("th", "", col));
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    const tbody = makeEl("tbody");
+    bids.forEach((ev, idx) => {
+      const tr = makeEl("tr", ev.is_leading ? "row-updated" : "");
+      tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
+      tr.appendChild(makeEl("td", "mono tabular strong-cell", formatBidTimeShort(ev.time)));
+
+      const userTd = makeEl("td", "strong-cell");
+      if (ev.user_id && userDirectoryMap.has(ev.user_id)) {
+        const uBtn = makeEl("button", ev.is_leading ? "user-link-btn name-updated" : "user-link-btn", ev.bidder_name);
+        uBtn.type = "button";
+        uBtn.addEventListener("click", () => openUserModal(ev.user_id, uBtn));
+        userTd.appendChild(uBtn);
+      } else {
+        userTd.textContent = ev.bidder_name;
+      }
+      tr.appendChild(userTd);
+
+      const blockTd = makeEl("td", "strong-cell");
+      const bBtn = makeEl("button", "user-link-btn", ev.auction.block_name || "—");
+      bBtn.type = "button";
+      bBtn.addEventListener("click", () => openBlockModal(ev.auction, bBtn));
+      blockTd.appendChild(bBtn);
+      tr.appendChild(blockTd);
+
+      tr.appendChild(makeEl("td", "mono tabular strong-cell", `Rs. ${formatNumber(ev.amount)}`));
+
+      const stTd = makeEl("td");
+      stTd.appendChild(
+        makeEl("span", ev.is_leading ? "badge badge-leading" : "badge badge-outbid", ev.is_leading ? "LEADING" : `Outbid (#${ev.rank})`)
+      );
+      tr.appendChild(stTd);
+
+      tr.appendChild(
+        makeEl("td", "muted-cell", [ev.auction.address, ev.auction.district].filter(Boolean).join(" • ") || "—")
+      );
+
+      const catTd = makeEl("td");
+      catTd.appendChild(makeEl("span", "badge badge-category", ev.auction.category));
+      tr.appendChild(catTd);
+
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    el.contentArea.appendChild(wrap);
+  }
+
   function getFilteredUserDirectory() {
     const q = state.search.trim().toLowerCase();
     return userDirectory.filter((u) => {
       if (state.multiBlockOnly && u.block_count < 2) return false;
+      if (state.biddersOnly && getBidsByUser(u.user_id).length === 0) return false;
       if (state.category !== "ALL" && !u.categories.includes(state.category)) return false;
       if (state.district !== "ALL" && !u.blocks.some((b) => b.auction.district === state.district)) return false;
       if (state.date !== "ALL" && !u.blocks.some((b) => auctionDateKey(b.auction) === state.date)) return false;
@@ -1121,28 +1369,48 @@
   }
 
   function renderUsersSummaryView() {
-    const list = getFilteredUserDirectory();
+    const list = getFilteredUserDirectory().slice().sort((a, b) => {
+      const bA = getBidsByUser(a.user_id).length;
+      const bB = getBidsByUser(b.user_id).length;
+      if (state.biddersOnly && bB !== bA) return bB - bA;
+      return b.block_count - a.block_count || a.registered_user.localeCompare(b.registered_user);
+    });
     const multiCount = userDirectory.filter((u) => u.block_count >= 2).length;
+    const activeBidders = userDirectory.filter((u) => getBidsByUser(u.user_id).length > 0).length;
 
     const toolbar = makeEl("div", "user-summary-toolbar");
     toolbar.appendChild(
       makeEl(
         "div",
         "user-summary-stats tabular",
-        `${userDirectory.length} unique users • ${multiCount} registered in 2+ blocks • Click any user to see all their blocks`
+        `${userDirectory.length} unique users • ${activeBidders} actively bidding • ${multiCount} in 2+ blocks • Click any user to see their bids & blocks`
       )
     );
+    const filters = makeEl("div", "user-summary-filters");
+    const bidToggle = makeEl(
+      "button",
+      state.biddersOnly ? "btn btn-today btn-sm active" : "btn btn-outline btn-sm",
+      state.biddersOnly ? `Live Bidders (${activeBidders}) ✓` : `Filter: Live Bidders (${activeBidders})`
+    );
+    bidToggle.type = "button";
+    bidToggle.addEventListener("click", () => {
+      state.biddersOnly = !state.biddersOnly;
+      render();
+    });
+    filters.appendChild(bidToggle);
+
     const toggleBtn = makeEl(
       "button",
       state.multiBlockOnly ? "btn btn-primary-soft btn-sm" : "btn btn-outline btn-sm",
-      state.multiBlockOnly ? "Showing Multi-Block Only (2+) ✓" : "Filter: Multi-Block Only (2+)"
+      state.multiBlockOnly ? "Multi-Block Only (2+) ✓" : "Filter: Multi-Block (2+)"
     );
     toggleBtn.type = "button";
     toggleBtn.addEventListener("click", () => {
       state.multiBlockOnly = !state.multiBlockOnly;
       render();
     });
-    toolbar.appendChild(toggleBtn);
+    filters.appendChild(toggleBtn);
+    toolbar.appendChild(filters);
     el.contentArea.appendChild(toolbar);
 
     if (!list.length) {
@@ -1154,7 +1422,7 @@
     const table = makeEl("table");
     const thead = makeEl("thead");
     const headRow = makeEl("tr");
-    ["#", "User ID", "Registered User", "Blocks", "Phone", "Address", "Firm Name", "Block Names", "Detail"].forEach((col) => {
+    ["#", "User ID", "Registered User", "Live Bids", "Blocks", "Phone", "Address", "Firm Name", "Bid / Block Names", "Detail"].forEach((col) => {
       headRow.appendChild(makeEl("th", "", col));
     });
     thead.appendChild(headRow);
@@ -1162,7 +1430,9 @@
 
     const tbody = makeEl("tbody");
     list.forEach((u, idx) => {
-      const tr = makeEl("tr", u.has_new ? "user-summary-row row-updated" : "user-summary-row");
+      const uBids = getBidsByUser(u.user_id);
+      const uLeading = uBids.filter((b) => b.is_leading).length;
+      const tr = makeEl("tr", u.has_new || uLeading > 0 ? "user-summary-row row-updated" : "user-summary-row");
       tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
 
       const idTd = makeEl("td", "mono tabular");
@@ -1184,6 +1454,20 @@
         )
       );
       tr.appendChild(uNameTd);
+
+      const bidsTd = makeEl("td", "tabular");
+      if (uBids.length > 0) {
+        bidsTd.appendChild(
+          makeEl(
+            "span",
+            uLeading > 0 ? "badge badge-leading tabular" : "badge badge-outbid tabular",
+            uLeading > 0 ? `${uBids.length} (${uLeading} Lead)` : `${uBids.length} Bids`
+          )
+        );
+      } else {
+        bidsTd.appendChild(makeEl("span", "muted-cell", "—"));
+      }
+      tr.appendChild(bidsTd);
 
       const countTd = makeEl("td", "tabular");
       countTd.appendChild(
@@ -1213,11 +1497,13 @@
       tr.appendChild(makeEl("td", "", u.user_address || "—"));
       tr.appendChild(makeEl("td", u.firm_name ? "" : "muted-cell", u.firm_name || "—"));
 
-      const namesPreview = u.blocks.map((b) => b.auction.block_name).join(", ");
-      tr.appendChild(makeEl("td", "muted-cell", namesPreview));
+      const namesPreview = uBids.length > 0
+        ? Array.from(new Set(uBids.map((b) => b.auction.block_name))).join(", ")
+        : u.blocks.map((b) => b.auction.block_name).join(", ");
+      tr.appendChild(makeEl("td", uBids.length > 0 ? "strong-cell" : "muted-cell", namesPreview));
 
       const actTd = makeEl("td");
-      const viewBtn = makeEl("button", "btn btn-primary-soft btn-sm", "View Blocks");
+      const viewBtn = makeEl("button", "btn btn-primary-soft btn-sm", "View Details");
       viewBtn.type = "button";
       viewBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -1238,7 +1524,10 @@
     const auctions = getFilteredAuctions();
     const userRows = getFilteredUserRows(auctions);
 
-    if (state.view === "users_summary") {
+    if (state.view === "live_feed") {
+      const feedBids = getFilteredLiveBids();
+      el.resultsSummary.textContent = `Showing ${feedBids.length} live bids`;
+    } else if (state.view === "users_summary") {
       const filteredUsers = getFilteredUserDirectory();
       el.resultsSummary.textContent = `Showing ${filteredUsers.length} of ${userDirectory.length} unique users`;
     } else if (state.view === "users") {
@@ -1248,6 +1537,10 @@
     }
 
     el.contentArea.textContent = "";
+    if (state.view === "live_feed") {
+      renderLiveFeedView();
+      return;
+    }
     if (state.view === "users_summary") {
       renderUsersSummaryView();
       return;
@@ -1567,6 +1860,7 @@
         }
       }
       liveBidsMap.clear();
+      updateLiveFeedTabLabel();
       el.loginUsername.value = "";
       el.loginPassword.value = "";
       showLoginGate("");

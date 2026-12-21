@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Punjab Mines E-Auction — Live Portal</title>
-  <link rel="stylesheet" href="styles.css?v=20261221c" />
+  <link rel="stylesheet" href="styles.css?v=20261221d" />
 </head>
 <body>
   <!-- Login Gate -->
@@ -120,6 +120,7 @@
         </select>
 
         <div class="segmented" role="tablist" aria-label="View mode">
+          <button type="button" data-view="live_feed">Live Feed</button>
           <button type="button" data-view="blocks" class="active">Blocks</button>
           <button type="button" data-view="categories">By Category</button>
           <button type="button" data-view="users_summary">Users Summary</button>
@@ -187,6 +188,7 @@
       </div>
       <div class="modal-body">
         <div id="userModalStats" class="user-modal-stats"></div>
+        <div id="userModalBidsArea"></div>
         <div class="modal-toolbar">
           <input
             id="userModalSearchInput"
@@ -206,8 +208,8 @@
   </div><!-- /#appShell -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="data/live_config.js?v=20261221c"></script>
-  <script src="data/registered_data.js?v=20261221c"></script>
-  <script src="app.js?v=20261221c"></script>
+  <script src="data/live_config.js?v=20261221d"></script>
+  <script src="data/registered_data.js?v=20261221d"></script>
+  <script src="app.js?v=20261221d"></script>
 </body>
 </html>
