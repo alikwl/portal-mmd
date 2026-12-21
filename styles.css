@@ -392,6 +392,59 @@ body {
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
 }
 
+.btn-running {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  color: #422006;
+  border-color: #ca8a04;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(234, 179, 8, 0.35);
+}
+
+.btn-running:hover {
+  background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+  border-color: #a16207;
+  color: #ffffff;
+}
+
+.btn-running.active {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  border-color: #92400e;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.48);
+}
+
+.running-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #78350f;
+  flex-shrink: 0;
+  animation: runningPulse 1.4s infinite;
+}
+
+.btn-running:hover .running-dot,
+.btn-running.active .running-dot {
+  background: #fef08a;
+}
+
+@keyframes runningPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.9);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(254, 240, 138, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(254, 240, 138, 0);
+  }
+}
+
+.running-banner {
+  background: #fefce8;
+  border-color: #fde047;
+  color: #854d0e;
+}
+
 .btn-live-feed {
   background: #2563eb;
   color: #ffffff;
@@ -1921,6 +1974,7 @@ tbody tr:hover {
   }
 
   .controls-row .btn-today,
+  .controls-row .btn-running,
   .controls-row .btn-live-feed,
   .controls-row .btn-closed-bids,
   .controls-row .btn-cats-toggle,
@@ -1930,7 +1984,6 @@ tbody tr:hover {
     min-width: 0;
   }
 
-  .controls-row .btn-closed-bids,
   .controls-row .btn-cats-toggle {
     grid-column: 1 / -1;
   }

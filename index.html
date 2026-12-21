@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Punjab Mines E-Auction — Live Portal</title>
-  <link rel="stylesheet" href="styles.css?v=20261221l" />
+  <link rel="stylesheet" href="styles.css?v=20261221n" />
 </head>
 <body>
   <!-- Login Gate -->
@@ -98,6 +98,11 @@
 
         <button id="todayOnlyBtn" class="btn btn-today" type="button" aria-pressed="false">Today Only</button>
 
+        <button id="runningNowBtn" class="btn btn-running" type="button" aria-pressed="false">
+          <span class="running-dot" aria-hidden="true"></span>
+          <span id="runningNowBtnText">Running Now</span>
+        </button>
+
         <button id="liveFeedBtn" class="btn btn-live-feed" type="button" data-view="live_feed" aria-pressed="false">
           <span class="live-feed-dot" aria-hidden="true"></span>
           <span id="liveFeedBtnText">Live Feed</span>
@@ -112,6 +117,7 @@
 
         <select id="statusSelect" class="select-control" aria-label="Filter by user status">
           <option value="ALL">All Blocks</option>
+          <option value="running">Running Now (Active)</option>
           <option value="live_bids">Live Bids Only</option>
           <option value="updated">New Additions (NEW)</option>
           <option value="has_users">Has Registered Users</option>
@@ -221,8 +227,8 @@
   </div><!-- /#appShell -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="data/live_config.js?v=20261221l"></script>
-  <script src="data/registered_data.js?v=20261221l"></script>
-  <script src="app.js?v=20261221l"></script>
+  <script src="data/live_config.js?v=20261221n"></script>
+  <script src="data/registered_data.js?v=20261221n"></script>
+  <script src="app.js?v=20261221n"></script>
 </body>
 </html>

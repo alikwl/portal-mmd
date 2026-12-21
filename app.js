@@ -99,6 +99,8 @@
     clearSearchBtn: document.getElementById("clearSearchBtn"),
     districtSelect: document.getElementById("districtSelect"),
     todayOnlyBtn: document.getElementById("todayOnlyBtn"),
+    runningNowBtn: document.getElementById("runningNowBtn"),
+    runningNowBtnText: document.getElementById("runningNowBtnText"),
     liveFeedBtn: document.getElementById("liveFeedBtn"),
     liveFeedBtnText: document.getElementById("liveFeedBtnText"),
     closedBidsBtn: document.getElementById("closedBidsBtn"),
@@ -426,6 +428,40 @@
     return count;
   }
 
+  function isAuctionRunning(auction, nowMs) {
+    const now = nowMs || Date.now();
+    if (isAuctionClosed(auction, now)) return false;
+    const live = getLive(auction);
+    if (live && live.auction_status === "live") return true;
+    if (getMaxBid(auction) > 0 || getBidCount(auction) > 0) return true;
+    const startMs = parsePKTDateTime(auction.start_date_time);
+    const endMs = parsePKTDateTime(getEffectiveEndTimeStr(auction));
+    if (startMs !== null && endMs !== null) {
+      return now >= startMs && now <= endMs;
+    }
+    return false;
+  }
+
+  function countRunningAuctions() {
+    const nowMs = Date.now();
+    let count = 0;
+    registry.auctions.forEach((auction) => {
+      if (isAuctionRunning(auction, nowMs)) count += 1;
+    });
+    return count;
+  }
+
+  function syncRunningButton() {
+    if (!el.runningNowBtn) return;
+    const runningCount = countRunningAuctions();
+    const active = state.status === "running" && state.view === "blocks";
+    el.runningNowBtn.classList.toggle("active", active);
+    el.runningNowBtn.setAttribute("aria-pressed", active ? "true" : "false");
+    if (el.runningNowBtnText) {
+      el.runningNowBtnText.textContent = runningCount > 0 ? `Running Now (${runningCount})` : "Running Now";
+    }
+  }
+
   function updateLiveFeedTabLabel() {
     const total = getAllLiveBidsFlattened().length;
     if (el.liveFeedBtnText) {
@@ -435,17 +471,21 @@
       const closedCount = getClosedBidsEntries({ includeEmpty: false }).length;
       el.closedBidsBtnText.textContent = closedCount > 0 ? `Closed Bids (${closedCount})` : "Closed Bids";
     }
+    syncRunningButton();
   }
 
   function startClosedCountdownWatcher() {
     if (closedRefreshTimer) clearInterval(closedRefreshTimer);
     let lastClosedCount = getClosedBidsEntries({ includeEmpty: false }).length;
+    let lastRunningCount = countRunningAuctions();
     closedRefreshTimer = setInterval(() => {
       const nowClosedCount = getClosedBidsEntries({ includeEmpty: false }).length;
-      if (nowClosedCount !== lastClosedCount) {
+      const nowRunningCount = countRunningAuctions();
+      if (nowClosedCount !== lastClosedCount || nowRunningCount !== lastRunningCount) {
         lastClosedCount = nowClosedCount;
+        lastRunningCount = nowRunningCount;
         updateLiveFeedTabLabel();
-        if (state.view === "closed_bids") render();
+        if (state.view === "closed_bids" || state.status === "running") render();
       }
     }, 15000);
   }
@@ -813,13 +853,23 @@
 
   function getFilteredAuctions() {
     const q = state.search.trim().toLowerCase();
+    const nowMs = Date.now();
     const filtered = registry.auctions.filter((auction) => {
       if (state.category !== "ALL" && auction.category !== state.category) return false;
       if (state.district !== "ALL" && auction.district !== state.district) return false;
       if (state.date !== "ALL" && auctionDateKey(auction) !== state.date) return false;
+      if (state.status === "running" && !isAuctionRunning(auction, nowMs)) return false;
       if (state.status === "live_bids" && !(getMaxBid(auction) > 0 || getBidCount(auction) > 0)) return false;
       if (state.status === "updated" && !(auction.new_users_count > 0)) return false;
-      if (state.status !== "ALL" && state.status !== "updated" && auction.scrape_status !== state.status) return false;
+      if (
+        state.status !== "ALL" &&
+        state.status !== "updated" &&
+        state.status !== "running" &&
+        state.status !== "live_bids" &&
+        auction.scrape_status !== state.status
+      ) {
+        return false;
+      }
       return auctionMatchesQuery(auction, q);
     });
     return sortAuctions(filtered);
@@ -1074,6 +1124,18 @@
   }
 
   function renderBlocksView(auctions) {
+    if (state.status === "running") {
+      const totalRunning = countRunningAuctions();
+      const banner = makeEl("div", "feed-banner running-banner");
+      banner.appendChild(
+        makeEl(
+          "span",
+          "tabular",
+          `${totalRunning} currently running ${totalRunning === 1 ? "block" : "blocks"} — live bids update automatically (blocks move to Closed Bids when ended)`
+        )
+      );
+      el.contentArea.appendChild(banner);
+    }
     const grid = makeEl("div", "blocks-list");
     auctions.forEach((auction) => grid.appendChild(buildBlockCard(auction)));
     el.contentArea.appendChild(grid);
@@ -1931,6 +1993,7 @@
     }
 
     syncCategoriesToggle();
+    syncRunningButton();
     el.contentArea.textContent = "";
     if (state.view === "closed_bids") {
       renderClosedBidsView();
@@ -1946,7 +2009,15 @@
     }
 
     if (!auctions.length) {
-      el.contentArea.appendChild(makeEl("div", "no-results", "No blocks match your current filters."));
+      el.contentArea.appendChild(
+        makeEl(
+          "div",
+          "no-results",
+          state.status === "running"
+            ? "Abhi koi block running nahi hai — saari active blocks close ho chuki hain ya abhi start nahi hui."
+            : "No blocks match your current filters."
+        )
+      );
       return;
     }
 
@@ -2091,14 +2162,38 @@
   if (el.todayOnlyBtn) {
     el.todayOnlyBtn.addEventListener("click", () => {
       const todayKey = getTodayKeyPKT();
-      const alreadyTodayBlocks = state.date === todayKey && state.view === "blocks";
+      const alreadyTodayBlocks = state.date === todayKey && state.view === "blocks" && state.status !== "running";
       state.date = alreadyTodayBlocks ? "ALL" : todayKey;
+      if (state.status === "running") {
+        state.status = "ALL";
+        el.statusSelect.value = "ALL";
+      }
       state.view = "blocks";
       el.dateSelect.value = state.date === "ALL" || Array.from(el.dateSelect.options).some((o) => o.value === state.date)
         ? state.date
         : "ALL";
       syncViewButtons();
       syncTodayButton();
+      syncRunningButton();
+      render();
+    });
+  }
+
+  if (el.runningNowBtn) {
+    el.runningNowBtn.addEventListener("click", () => {
+      const alreadyRunning = state.status === "running" && state.view === "blocks";
+      state.status = alreadyRunning ? "ALL" : "running";
+      if (!alreadyRunning) {
+        state.date = "ALL";
+        el.dateSelect.value = "ALL";
+        state.sort = "live_bid_desc";
+        el.sortSelect.value = "live_bid_desc";
+      }
+      el.statusSelect.value = state.status;
+      state.view = "blocks";
+      syncViewButtons();
+      syncTodayButton();
+      syncRunningButton();
       render();
     });
   }
@@ -2111,6 +2206,7 @@
 
   el.statusSelect.addEventListener("change", () => {
     state.status = el.statusSelect.value;
+    syncRunningButton();
     render();
   });
 
