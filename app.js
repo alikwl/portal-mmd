@@ -1538,6 +1538,9 @@
       el.resultsSummary.textContent = `Showing ${auctions.length} of ${registry.summary.total_auctions} blocks (${userRows.length} registered users)`;
     }
 
+    if (el.categoryChips) {
+      el.categoryChips.hidden = state.view === "live_feed";
+    }
     el.contentArea.textContent = "";
     if (state.view === "live_feed") {
       renderLiveFeedView();
@@ -1694,10 +1697,13 @@
   if (el.todayOnlyBtn) {
     el.todayOnlyBtn.addEventListener("click", () => {
       const todayKey = getTodayKeyPKT();
-      state.date = state.date === todayKey ? "ALL" : todayKey;
+      const alreadyTodayBlocks = state.date === todayKey && state.view === "blocks";
+      state.date = alreadyTodayBlocks ? "ALL" : todayKey;
+      state.view = "blocks";
       el.dateSelect.value = state.date === "ALL" || Array.from(el.dateSelect.options).some((o) => o.value === state.date)
         ? state.date
         : "ALL";
+      syncViewButtons();
       syncTodayButton();
       render();
     });
