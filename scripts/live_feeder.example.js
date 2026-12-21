@@ -13,9 +13,9 @@
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jo5jAMqOHRpnJqNTV0fnPQ_eqqtrGU4";
   const FEEDER_KEY = "YOUR_FEEDER_KEY"; // Replace with private feeder key
   const TARGET_DATE = "2026-12-21"; // Options: "2026-12-21" | "2026-12-22" | "2026-12-23" | "2026-12-24" | "all"
-  const POLL_MS = 6000;
+  const POLL_MS = 5000;
   const CONCURRENCY = 6;
-  const HEARTBEAT_MS = 60000;
+  // Change-only mode: NEVER spam Supabase when nothing changed (0 writes on idle cycles!)
 
   const IDS_BY_DATE = {
     "2026-12-21": [4320,4321,4323,4324,4325,4326,4327,4328,4329,4330,4331,4332,4333,4334,4335,4336,4337,4338,4339,4340,4341,4342,4343,4344,4345,4346,4347,4348,4349,4350,4351,4352,4353,4354,4355],
@@ -43,7 +43,7 @@
 
   let running = true;
   let timerId = null;
-  let lastHeartbeat = 0;
+  let totalPushed = 0;
   const lastHashById = new Map();
 
   window.stopLiveFeeder = () => {
@@ -156,15 +156,23 @@
       return;
     }
 
-    const now = Date.now();
-    const sendHeartbeat = now - lastHeartbeat > HEARTBEAT_MS;
     const changed = fetched.filter((row) => {
-      const sig = JSON.stringify([row.max_bid, row.no_of_bids, row.registered_count, row.approved_count, row.auction_status, row.end_date_time, row.bids_json.length]);
+      const topBid = row.bids_json && row.bids_json[0] ? row.bids_json[0] : null;
+      const sig = JSON.stringify([
+        row.max_bid,
+        row.no_of_bids,
+        row.registered_count,
+        row.approved_count,
+        row.auction_status,
+        row.end_date_time,
+        row.bids_json.length,
+        topBid ? `${topBid.user_id}:${topBid.amount}:${topBid.time}` : "",
+      ]);
       if (lastHashById.get(row.auction_item_id) !== sig) {
         lastHashById.set(row.auction_item_id, sig);
         return true;
       }
-      return sendHeartbeat;
+      return false;
     });
 
     const activeBids = fetched.filter((r) => r.no_of_bids > 0 || r.max_bid > 0).length;
@@ -173,12 +181,17 @@
     try {
       if (changed.length > 0) {
         await pushRows(changed);
-        if (sendHeartbeat) lastHeartbeat = now;
+        totalPushed += changed.length;
+        console.log(
+          `[${new Date().toLocaleTimeString()}] LIVE UPDATE! Pushed ${changed.length} changed row(s) | total pushed: ${totalPushed} | ${activeBids} active blocks`
+        );
+      } else {
+        console.log(
+          `[${new Date().toLocaleTimeString()}] Checked ${fetched.length}/${TARGET_IDS.length} (${ms}ms) — no new bids (0 Supabase writes)`
+        );
       }
-      console.log(
-        `[${new Date().toLocaleTimeString()}] LiveFeeder (${TARGET_DATE}): ${fetched.length}/${TARGET_IDS.length} checked (${ms}ms) | ${activeBids} with bids | ${changed.length} pushed`
-      );
     } catch (e) {
+      changed.forEach((r) => lastHashById.delete(r.auction_item_id));
       console.error("[LiveFeeder] Push error:", e.message);
     }
 
