@@ -36,6 +36,9 @@
   let supabaseClient = null;
   let realtimeChannel = null;
   let closedRefreshTimer = null;
+  let lastSnapshotSyncAt = 0;
+  let needsResyncOnSubscribe = false;
+  let resyncListenersBound = false;
   let dashboardInitialized = false;
   const SESSION_KEY = "mmdDashboardSessionToken";
   const FAVORITES_KEY = "mmdFavoriteBlocks";
@@ -312,14 +315,11 @@
     el.liveStatusPill.classList.remove("live-online", "live-connecting", "live-offline");
     if (mode === "online") {
       el.liveStatusPill.classList.add("live-online");
-      let active = 0;
-      liveBidsMap.forEach((row) => {
-        if ((row.max_bid || 0) > 0 || (row.no_of_bids || 0) > 0) active += 1;
-      });
+      const running = countRunningAuctions();
       const timeStr = state.liveLastUpdated
         ? ` • ${new Date(state.liveLastUpdated).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
         : "";
-      el.liveStatusText.textContent = active > 0 ? `LIVE • ${active} Bidding${timeStr}` : `LIVE${timeStr}`;
+      el.liveStatusText.textContent = running > 0 ? `LIVE • ${running} Running${timeStr}` : `LIVE • All Closed${timeStr}`;
     } else if (mode === "offline") {
       el.liveStatusPill.classList.add("live-offline");
       el.liveStatusText.textContent = detail || "Offline";
@@ -567,6 +567,7 @@
       if (nowClosedCount !== lastClosedCount || nowRunningCount !== lastRunningCount) {
         lastClosedCount = nowClosedCount;
         lastRunningCount = nowRunningCount;
+        updateLivePill("online");
         updateLiveFeedTabLabel();
         if (state.view === "closed_bids" || state.status === "running") render();
       }
@@ -658,18 +659,18 @@
     return supabaseClient;
   }
 
-  async function initSupabaseRealtime() {
+  async function syncLiveSnapshot(force) {
+    if (el.appShell && el.appShell.hidden) return false;
+    const now = Date.now();
+    if (!force && now - lastSnapshotSyncAt < 5000) return false;
     const client = getSupabaseClient();
-    if (!client) {
-      updateLivePill("offline", "Static Mode");
-      return;
-    }
-
+    if (!client) return false;
+    lastSnapshotSyncAt = now;
     try {
       const { data, error } = await client.from("live_bids").select("*");
       if (error) {
         updateLivePill("offline", "Live Unavailable");
-        return;
+        return false;
       }
       (data || []).forEach((row) => applyLiveRow(row, false));
       updateLivePill("online");
@@ -677,10 +678,46 @@
       render();
       if (state.activeModalAuction) renderModalLiveBids(state.activeModalAuction);
       if (state.activeUserSummary) renderUserModalBids(state.activeUserSummary);
+      return true;
+    } catch (_err) {
+      updateLivePill("offline", "Reconnecting…");
+      return false;
+    }
+  }
+
+  function bindResyncListeners() {
+    if (resyncListenersBound) return;
+    resyncListenersBound = true;
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && el.appShell && !el.appShell.hidden) {
+        syncLiveSnapshot(false);
+      }
+    });
+    window.addEventListener("online", () => {
+      if (el.appShell && !el.appShell.hidden) {
+        syncLiveSnapshot(true);
+      }
+    });
+  }
+
+  async function initSupabaseRealtime() {
+    const client = getSupabaseClient();
+    if (!client) {
+      updateLivePill("offline", "Static Mode");
+      return;
+    }
+
+    bindResyncListeners();
+    try {
+      const ok = await syncLiveSnapshot(true);
+      if (!ok) {
+        updateLivePill("offline", "Live Unavailable");
+      }
 
       if (realtimeChannel) {
         client.removeChannel(realtimeChannel);
       }
+      needsResyncOnSubscribe = false;
       realtimeChannel = client
         .channel("public:live_bids")
         .on("postgres_changes", { event: "*", schema: "public", table: "live_bids" }, (payload) => {
@@ -700,8 +737,16 @@
           }
         })
         .subscribe((status) => {
-          if (status === "SUBSCRIBED") updateLivePill("online");
-          else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") updateLivePill("offline", "Reconnecting…");
+          if (status === "SUBSCRIBED") {
+            updateLivePill("online");
+            if (needsResyncOnSubscribe) {
+              needsResyncOnSubscribe = false;
+              syncLiveSnapshot(false);
+            }
+          } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+            needsResyncOnSubscribe = true;
+            updateLivePill("offline", "Reconnecting…");
+          }
         });
     } catch (_err) {
       updateLivePill("offline", "Static Mode");
