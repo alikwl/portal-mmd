@@ -1688,11 +1688,7 @@
           ev.time,
         ].some((f) => f && f.toLowerCase().includes(q));
       })
-      .sort((a, b) => {
-        const favDiff = (isFavorite(b.auction) ? 1 : 0) - (isFavorite(a.auction) ? 1 : 0);
-        if (favDiff !== 0) return favDiff;
-        return (b.time || "").localeCompare(a.time || "") || b.amount - a.amount;
-      });
+      .sort((a, b) => (b.time || "").localeCompare(a.time || "") || b.amount - a.amount);
   }
 
   const LIVE_FEED_STEP = 200;
@@ -1728,34 +1724,33 @@
       return;
     }
 
-    const wrap = makeEl("div", "compact-table-wrap");
+    const wrap = makeEl("div", "compact-table-wrap live-feed-table");
     const table = makeEl("table");
     const thead = makeEl("thead");
     const hr = makeEl("tr");
-    ["#", "Time", "Block Name", "User Name (Bidder)", "Bid Amount (Rs.)", "Status", "Address / District", "Category"].forEach((col) => {
-      hr.appendChild(makeEl("th", "", col));
+    ["#", "Time", "Block Name", "Bidder", "Bid Amount (Rs.)", "Status", "Location", "Category"].forEach((col, ci) => {
+      const th = makeEl("th", ci === 4 ? "num-col" : "", col);
+      hr.appendChild(th);
     });
     thead.appendChild(hr);
     table.appendChild(thead);
 
     const tbody = makeEl("tbody");
     visibleBids.forEach((ev, idx) => {
-      const trClasses = [ev.is_leading ? "row-updated" : "", isFavorite(ev.auction) ? "row-favorite" : ""].filter(Boolean).join(" ");
-      const tr = makeEl("tr", trClasses);
-      tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
-      tr.appendChild(makeEl("td", "mono tabular strong-cell", formatBidTimeShort(ev.time)));
+      const tr = makeEl("tr", ev.is_leading ? "feed-row-leading" : "");
+      tr.appendChild(makeEl("td", "tabular feed-idx", idx + 1));
+      tr.appendChild(makeEl("td", "tabular feed-time", formatBidTimeShort(ev.time)));
 
-      const blockTd = makeEl("td", "strong-cell");
-      blockTd.appendChild(createFavStarBtn(ev.auction, true));
-      const bBtn = makeEl("button", "block-name-pill", ev.auction.block_name || "—");
+      const blockTd = makeEl("td");
+      const bBtn = makeEl("button", "feed-block-link", ev.auction.block_name || "—");
       bBtn.type = "button";
       bBtn.addEventListener("click", () => openBlockModal(ev.auction, bBtn));
       blockTd.appendChild(bBtn);
       tr.appendChild(blockTd);
 
-      const userTd = makeEl("td", "strong-cell");
+      const userTd = makeEl("td");
       if (ev.user_id && userDirectoryMap.has(ev.user_id)) {
-        const uBtn = makeEl("button", ev.is_leading ? "user-link-btn name-updated" : "user-link-btn", ev.bidder_name);
+        const uBtn = makeEl("button", ev.is_leading ? "feed-user-link is-leading" : "feed-user-link", ev.bidder_name);
         uBtn.type = "button";
         uBtn.addEventListener("click", () => openUserModal(ev.user_id, uBtn));
         userTd.appendChild(uBtn);
@@ -1764,21 +1759,21 @@
       }
       tr.appendChild(userTd);
 
-      tr.appendChild(makeEl("td", "mono tabular strong-cell", `Rs. ${formatNumber(ev.amount)}`));
+      tr.appendChild(
+        makeEl("td", ev.is_leading ? "tabular num-col feed-amt is-leading" : "tabular num-col feed-amt", `Rs. ${formatNumber(ev.amount)}`)
+      );
 
       const stTd = makeEl("td");
       stTd.appendChild(
-        makeEl("span", ev.is_leading ? "badge badge-leading" : "badge badge-outbid", ev.is_leading ? "LEADING" : `Outbid (#${ev.rank})`)
+        makeEl("span", ev.is_leading ? "feed-status-leading" : "feed-status-outbid", ev.is_leading ? "LEADING" : `Outbid #${ev.rank}`)
       );
       tr.appendChild(stTd);
 
       tr.appendChild(
-        makeEl("td", "muted-cell", [ev.auction.address, ev.auction.district].filter(Boolean).join(" • ") || "—")
+        makeEl("td", "feed-loc", [ev.auction.address, ev.auction.district].filter(Boolean).join(" • ") || "—")
       );
 
-      const catTd = makeEl("td");
-      catTd.appendChild(makeEl("span", "badge badge-category", ev.auction.category));
-      tr.appendChild(catTd);
+      tr.appendChild(makeEl("td", "feed-cat", ev.auction.category || "—"));
 
       tbody.appendChild(tr);
     });
