@@ -654,6 +654,12 @@ body {
   color: #ffffff;
 }
 
+.btn-cats-toggle.has-filter {
+  background: var(--primary-soft);
+  border-color: #9ec5d1;
+  color: var(--primary-dark);
+}
+
 .category-chips {
   display: flex;
   flex-wrap: wrap;
@@ -661,6 +667,10 @@ body {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
+}
+
+.category-chips[hidden] {
+  display: none !important;
 }
 
 .chip {
@@ -1770,6 +1780,48 @@ tbody tr:hover {
 
   .kpi-value {
     font-size: 22px;
+  }
+
+  .controls-panel {
+    padding: 12px;
+  }
+
+  .controls-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .search-wrap,
+  .segmented {
+    grid-column: 1 / -1;
+  }
+
+  .controls-row .btn-today,
+  .controls-row .btn-live-feed,
+  .controls-row .btn-cats-toggle,
+  .controls-row .select-control {
+    width: 100%;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .controls-row .btn-cats-toggle {
+    grid-column: 1 / -1;
+  }
+
+  .segmented {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .segmented button {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    padding: 7px 10px;
+    font-size: 12px;
   }
 
   .block-header {

@@ -20,6 +20,7 @@
     sort: "checked_desc",
     multiBlockOnly: false,
     biddersOnly: false,
+    categoriesOpen: false,
     collapsedCategories: new Set(),
     activeModalAuction: null,
     activeUserSummary: null,
@@ -100,6 +101,8 @@
     dateSelect: document.getElementById("dateSelect"),
     statusSelect: document.getElementById("statusSelect"),
     sortSelect: document.getElementById("sortSelect"),
+    toggleCategoriesBtn: document.getElementById("toggleCategoriesBtn"),
+    toggleCategoriesText: document.getElementById("toggleCategoriesText"),
     categoryChips: document.getElementById("categoryChips"),
     resultsSummary: document.getElementById("resultsSummary"),
     contentArea: document.getElementById("contentArea"),
@@ -601,6 +604,20 @@
     });
   }
 
+  function syncCategoriesToggle() {
+    if (!el.toggleCategoriesBtn || !el.toggleCategoriesText || !el.categoryChips) return;
+    const isLiveFeed = state.view === "live_feed";
+    el.categoryChips.hidden = isLiveFeed || !state.categoriesOpen;
+    el.toggleCategoriesBtn.hidden = isLiveFeed;
+    el.toggleCategoriesBtn.setAttribute("aria-expanded", state.categoriesOpen ? "true" : "false");
+    const hasFilter = state.category !== "ALL";
+    el.toggleCategoriesBtn.classList.toggle("has-filter", hasFilter);
+    const arrow = state.categoriesOpen ? "▴" : "▾";
+    el.toggleCategoriesText.textContent = hasFilter
+      ? `Category: ${state.category} ${arrow}`
+      : `Categories ${arrow}`;
+  }
+
   function buildChip(value, label, count) {
     const btn = makeEl("button", state.category === value ? "chip active" : "chip");
     btn.type = "button";
@@ -612,6 +629,7 @@
       el.categoryChips.querySelectorAll(".chip").forEach((c) => {
         c.classList.toggle("active", c.dataset.category === state.category);
       });
+      syncCategoriesToggle();
       render();
     });
     return btn;
@@ -1538,9 +1556,7 @@
       el.resultsSummary.textContent = `Showing ${auctions.length} of ${registry.summary.total_auctions} blocks (${userRows.length} registered users)`;
     }
 
-    if (el.categoryChips) {
-      el.categoryChips.hidden = state.view === "live_feed";
-    }
+    syncCategoriesToggle();
     el.contentArea.textContent = "";
     if (state.view === "live_feed") {
       renderLiveFeedView();
@@ -1719,6 +1735,13 @@
     state.status = el.statusSelect.value;
     render();
   });
+
+  if (el.toggleCategoriesBtn) {
+    el.toggleCategoriesBtn.addEventListener("click", () => {
+      state.categoriesOpen = !state.categoriesOpen;
+      syncCategoriesToggle();
+    });
+  }
 
   el.sortSelect.addEventListener("change", () => {
     state.sort = el.sortSelect.value;

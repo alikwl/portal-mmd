@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Punjab Mines E-Auction — Live Portal</title>
-  <link rel="stylesheet" href="styles.css?v=20261221f" />
+  <link rel="stylesheet" href="styles.css?v=20261221g" />
 </head>
 <body>
   <!-- Login Gate -->
@@ -124,6 +124,10 @@
           <option value="name_asc">Sort: Block Name (A → Z)</option>
         </select>
 
+        <button id="toggleCategoriesBtn" class="btn btn-outline btn-cats-toggle" type="button" aria-expanded="false" aria-controls="categoryChips">
+          <span id="toggleCategoriesText">Categories ▾</span>
+        </button>
+
         <div class="segmented" role="tablist" aria-label="View mode">
           <button type="button" data-view="blocks" class="active">Blocks</button>
           <button type="button" data-view="categories">By Category</button>
@@ -132,7 +136,7 @@
         </div>
       </div>
 
-      <div id="categoryChips" class="category-chips" aria-label="Mineral category filters"></div>
+      <div id="categoryChips" class="category-chips" aria-label="Mineral category filters" hidden></div>
     </section>
 
     <div class="results-meta">
@@ -212,8 +216,8 @@
   </div><!-- /#appShell -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="data/live_config.js?v=20261221f"></script>
-  <script src="data/registered_data.js?v=20261221f"></script>
-  <script src="app.js?v=20261221f"></script>
+  <script src="data/live_config.js?v=20261221g"></script>
+  <script src="data/registered_data.js?v=20261221g"></script>
+  <script src="app.js?v=20261221g"></script>
 </body>
 </html>
