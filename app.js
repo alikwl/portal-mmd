@@ -1124,23 +1124,33 @@
     top.appendChild(rightBadges);
     card.appendChild(top);
 
-    card.appendChild(makeEl("h3", "block-title block-title-pill", auction.block_name || auction.auction_name || `Block #${auction.auction_item_id}`));
-    card.appendChild(
+    const hero = makeEl("div", "block-card-hero");
+    const heroLeft = makeEl("div", "block-card-hero-left");
+    heroLeft.appendChild(makeEl("h3", "block-title block-title-pill", auction.block_name || auction.auction_name || `Block #${auction.auction_item_id}`));
+    heroLeft.appendChild(
       makeEl(
         "p",
         "block-address",
         [auction.address || "No address listed", auction.district ? `(${auction.district})` : ""].filter(Boolean).join(" ")
       )
     );
-    card.appendChild(
+    heroLeft.appendChild(
       makeEl(
         "div",
         "block-submeta tabular",
         `Auction ID: ${auction.uidd || "—"} • Bid Date: ${formatDateLabel(auctionDateKey(auction))}`
       )
     );
+    hero.appendChild(heroLeft);
 
-    card.appendChild(buildStatBoxes(auction));
+    const resCompact = makeEl("div", "reserve-compact");
+    resCompact.appendChild(makeEl("span", "reserve-compact-label", "Reserve Price"));
+    resCompact.appendChild(
+      makeEl("span", "reserve-compact-value tabular", auction.reserved_price ? `Rs. ${formatNumber(auction.reserved_price)}` : "—")
+    );
+    hero.appendChild(resCompact);
+    card.appendChild(hero);
+
     const liveBar = buildLiveBidBar(auction);
     if (liveBar) card.appendChild(liveBar);
     if (state.status === "favorites") {
