@@ -1076,7 +1076,7 @@
     top.appendChild(rightBadges);
     card.appendChild(top);
 
-    card.appendChild(makeEl("h3", "block-title", auction.block_name || auction.auction_name || `Block #${auction.auction_item_id}`));
+    card.appendChild(makeEl("h3", "block-title block-title-pill", auction.block_name || auction.auction_name || `Block #${auction.auction_item_id}`));
     card.appendChild(
       makeEl(
         "p",
@@ -1409,7 +1409,7 @@
       tr.appendChild(makeEl("td", user.firm_name ? "" : "muted-cell", user.firm_name || "—"));
 
       const blockTd = makeEl("td");
-      const blockBtn = makeEl("button", "user-link-btn", auction.block_name || "—");
+      const blockBtn = makeEl("button", "block-name-pill", auction.block_name || "—");
       blockBtn.type = "button";
       blockBtn.addEventListener("click", () => openBlockModal(auction, blockBtn));
       blockTd.appendChild(blockBtn);
@@ -1461,7 +1461,7 @@
       tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
 
       const blockTd = makeEl("td", "strong-cell");
-      const blockBtn = makeEl("button", ev.is_leading ? "user-link-btn name-updated" : "user-link-btn", ev.auction.block_name || "—");
+      const blockBtn = makeEl("button", ev.is_leading ? "block-name-pill is-new" : "block-name-pill", ev.auction.block_name || "—");
       blockBtn.type = "button";
       blockBtn.addEventListener("click", () => {
         closeUserModal();
@@ -1566,7 +1566,7 @@
       tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
 
       const blockTd = makeEl("td", "strong-cell");
-      const blockBtn = makeEl("button", is_new ? "user-link-btn name-updated" : "user-link-btn", is_new ? `${auction.block_name || "—"} (NEW)` : auction.block_name || "—");
+      const blockBtn = makeEl("button", is_new ? "block-name-pill is-new" : "block-name-pill", is_new ? `${auction.block_name || "—"} (NEW)` : auction.block_name || "—");
       blockBtn.type = "button";
       blockBtn.addEventListener("click", () => {
         closeUserModal();
@@ -1677,7 +1677,7 @@
 
       const blockTd = makeEl("td", "strong-cell");
       blockTd.appendChild(createFavStarBtn(ev.auction, true));
-      const bBtn = makeEl("button", "user-link-btn", ev.auction.block_name || "—");
+      const bBtn = makeEl("button", "block-name-pill", ev.auction.block_name || "—");
       bBtn.type = "button";
       bBtn.addEventListener("click", () => openBlockModal(ev.auction, bBtn));
       blockTd.appendChild(bBtn);
@@ -2070,7 +2070,7 @@
 
       const blockTd = makeEl("td", "strong-cell");
       blockTd.appendChild(createFavStarBtn(entry.auction, true));
-      const bBtn = makeEl("button", "user-link-btn", entry.auction.block_name || "—");
+      const bBtn = makeEl("button", "block-name-pill", entry.auction.block_name || "—");
       bBtn.type = "button";
       bBtn.addEventListener("click", () => openBlockModal(entry.auction, bBtn));
       blockTd.appendChild(bBtn);
