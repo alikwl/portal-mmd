@@ -372,6 +372,26 @@ body {
   background: #d5eaf0;
 }
 
+.btn-today {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #059669;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.28);
+}
+
+.btn-today:hover {
+  background: #059669;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+.btn-today.active {
+  background: #047857;
+  border-color: #065f46;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+}
+
 .btn-sm {
   padding: 6px 10px;
   font-size: 12px;

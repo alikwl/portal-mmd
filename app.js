@@ -93,6 +93,7 @@
     searchInput: document.getElementById("searchInput"),
     clearSearchBtn: document.getElementById("clearSearchBtn"),
     districtSelect: document.getElementById("districtSelect"),
+    todayOnlyBtn: document.getElementById("todayOnlyBtn"),
     dateSelect: document.getElementById("dateSelect"),
     statusSelect: document.getElementById("statusSelect"),
     sortSelect: document.getElementById("sortSelect"),
@@ -162,6 +163,28 @@
       return `tel:0${digits}`;
     }
     return `tel:${digits}`;
+  }
+
+  function getTodayKeyPKT() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Karachi",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+    } catch (_err) {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+  }
+
+  function syncTodayButton() {
+    if (!el.todayOnlyBtn) return;
+    const todayKey = getTodayKeyPKT();
+    const active = state.date === todayKey;
+    el.todayOnlyBtn.classList.toggle("active", active);
+    el.todayOnlyBtn.setAttribute("aria-pressed", active ? "true" : "false");
   }
 
   function auctionDateKey(auction) {
@@ -472,6 +495,13 @@
         opt.value = dk;
         el.dateSelect.appendChild(opt);
       });
+
+    if (el.todayOnlyBtn) {
+      const todayKey = getTodayKeyPKT();
+      const todayCount = dateCounts.get(todayKey) || 0;
+      el.todayOnlyBtn.textContent = todayCount > 0 ? `Today Only (${todayCount})` : "Today Only";
+      syncTodayButton();
+    }
 
     el.categoryChips.textContent = "";
     el.categoryChips.appendChild(buildChip("ALL", "All Categories", registry.summary.total_auctions));
@@ -1362,8 +1392,21 @@
     render();
   });
 
+  if (el.todayOnlyBtn) {
+    el.todayOnlyBtn.addEventListener("click", () => {
+      const todayKey = getTodayKeyPKT();
+      state.date = state.date === todayKey ? "ALL" : todayKey;
+      el.dateSelect.value = state.date === "ALL" || Array.from(el.dateSelect.options).some((o) => o.value === state.date)
+        ? state.date
+        : "ALL";
+      syncTodayButton();
+      render();
+    });
+  }
+
   el.dateSelect.addEventListener("change", () => {
     state.date = el.dateSelect.value;
+    syncTodayButton();
     render();
   });
 
