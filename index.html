@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Punjab Mines E-Auction — Live Portal</title>
-  <link rel="stylesheet" href="styles.css?v=20261221n" />
+  <link rel="stylesheet" href="styles.css?v=20261221p" />
 </head>
 <body>
   <!-- Login Gate -->
@@ -113,11 +113,17 @@
           <span id="closedBidsBtnText">Closed Bids</span>
         </button>
 
+        <button id="favoritesBtn" class="btn btn-favorites" type="button" aria-pressed="false">
+          <span class="fav-btn-star" aria-hidden="true">★</span>
+          <span id="favoritesBtnText">Favorites</span>
+        </button>
+
         <select id="dateSelect" class="select-control" aria-label="Filter by bidding date"></select>
 
         <select id="statusSelect" class="select-control" aria-label="Filter by user status">
           <option value="ALL">All Blocks</option>
           <option value="running">Running Now (Active)</option>
+          <option value="favorites">Favorites Only (★)</option>
           <option value="live_bids">Live Bids Only</option>
           <option value="updated">New Additions (NEW)</option>
           <option value="has_users">Has Registered Users</option>
@@ -185,6 +191,7 @@
             autocomplete="off"
           />
           <div class="modal-toolbar-links">
+            <button id="modalFavBtn" class="btn btn-fav-toggle btn-sm" type="button" aria-pressed="false">☆ Favorite</button>
             <a id="modalPageLink" class="btn btn-primary-soft btn-sm" href="#">Separate Page ↗</a>
             <a id="modalLiveLink" class="btn btn-outline btn-sm" href="#" target="_blank" rel="noopener noreferrer">Live Portal ↗</a>
           </div>
@@ -227,8 +234,8 @@
   </div><!-- /#appShell -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="data/live_config.js?v=20261221n"></script>
-  <script src="data/registered_data.js?v=20261221n"></script>
-  <script src="app.js?v=20261221n"></script>
+  <script src="data/live_config.js?v=20261221p"></script>
+  <script src="data/registered_data.js?v=20261221p"></script>
+  <script src="app.js?v=20261221p"></script>
 </body>
 </html>

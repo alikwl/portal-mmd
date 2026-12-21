@@ -485,6 +485,232 @@ body {
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.36);
 }
 
+.btn-favorites {
+  background: #ffffff;
+  color: #be123c;
+  border-color: #fda4af;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(225, 29, 72, 0.12);
+}
+
+.btn-favorites:hover {
+  background: #fff1f2;
+  border-color: #fb7185;
+  color: #9f1239;
+}
+
+.btn-favorites.active {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  border-color: #9f1239;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.34);
+}
+
+.fav-btn-star {
+  color: #f59e0b;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.btn-favorites.active .fav-btn-star {
+  color: #fde047;
+}
+
+.fav-star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.1s ease, color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.fav-star-btn:hover {
+  color: #f59e0b;
+  border-color: #fcd34d;
+  background: #fffbeb;
+  transform: scale(1.06);
+}
+
+.fav-star-btn.is-fav {
+  color: #d97706;
+  border-color: #fbbf24;
+  background: #fef3c7;
+}
+
+.fav-star-inline {
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  border-radius: 5px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.btn-fav-toggle {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.btn-fav-toggle:hover {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+
+.btn-fav-toggle.is-fav {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  border-color: #b45309;
+}
+
+.favorites-banner {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #9f1239;
+}
+
+/* Top 3 Live Bids Inline Strip on Favorite Cards */
+.fav-top3-box {
+  margin-top: 2px;
+  border: 1px solid #d1fae5;
+  border-radius: 9px;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.fav-top3-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 9px;
+  background: #ecfdf5;
+  border-bottom: 1px solid #d1fae5;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #065f46;
+}
+
+.fav-top3-live-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #ffffff;
+}
+
+.fav-top3-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.fav-top3-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  font-size: 11px;
+  border-bottom: 1px solid #edf1f4;
+}
+
+.fav-top3-row:last-child {
+  border-bottom: none;
+}
+
+.fav-top3-row.is-first {
+  background: #f0fdf4;
+  font-weight: 700;
+}
+
+.fav-top3-rank {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.fav-top3-rank.is-first {
+  color: #047857;
+}
+
+.fav-top3-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.fav-top3-user-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: var(--primary);
+  cursor: pointer;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  text-align: left;
+}
+
+.fav-top3-user-btn:hover {
+  text-decoration: underline;
+}
+
+.fav-top3-user-btn.is-first {
+  color: #065f46;
+  font-weight: 800;
+}
+
+.fav-top3-amt {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.fav-top3-row.is-first .fav-top3-amt {
+  color: #047857;
+}
+
+.fav-top3-time {
+  font-size: 9.5px;
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+.fav-top3-empty {
+  padding: 7px 9px;
+  font-size: 11px;
+  color: var(--text-subtle);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .fav-top3-row {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    gap: 4px 6px;
+  }
+  .fav-top3-time {
+    display: none;
+  }
+}
+
 .closed-bids-icon {
   display: inline-flex;
   align-items: center;
@@ -1977,6 +2203,7 @@ tbody tr:hover {
   .controls-row .btn-running,
   .controls-row .btn-live-feed,
   .controls-row .btn-closed-bids,
+  .controls-row .btn-favorites,
   .controls-row .btn-cats-toggle,
   .controls-row .select-control {
     width: 100%;
@@ -1984,6 +2211,7 @@ tbody tr:hover {
     min-width: 0;
   }
 
+  .controls-row .btn-favorites,
   .controls-row .btn-cats-toggle {
     grid-column: 1 / -1;
   }

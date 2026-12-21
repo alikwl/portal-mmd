@@ -38,6 +38,67 @@
   let closedRefreshTimer = null;
   let dashboardInitialized = false;
   const SESSION_KEY = "mmdDashboardSessionToken";
+  const FAVORITES_KEY = "mmdFavoriteBlocks";
+
+  function loadFavorites() {
+    try {
+      const raw = localStorage.getItem(FAVORITES_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) {
+        return new Set(parsed.map((x) => Number(x)).filter((n) => !Number.isNaN(n) && n > 0));
+      }
+    } catch (_err) {
+      // ignore storage errors
+    }
+    return new Set();
+  }
+
+  const favoriteIds = loadFavorites();
+
+  function saveFavorites() {
+    try {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(Array.from(favoriteIds)));
+    } catch (_err) {
+      // ignore storage errors
+    }
+  }
+
+  function isFavorite(auction) {
+    return Boolean(auction && favoriteIds.has(Number(auction.auction_item_id)));
+  }
+
+  function toggleFavorite(auction) {
+    if (!auction) return false;
+    const id = Number(auction.auction_item_id);
+    if (favoriteIds.has(id)) {
+      favoriteIds.delete(id);
+    } else {
+      favoriteIds.add(id);
+    }
+    saveFavorites();
+    syncFavoritesButton();
+    syncModalFavButton();
+    render();
+    return favoriteIds.has(id);
+  }
+
+  function createFavStarBtn(auction, inline) {
+    const active = isFavorite(auction);
+    const btn = makeEl(
+      "button",
+      `fav-star-btn${inline ? " fav-star-inline" : ""}${active ? " is-fav" : ""}`,
+      active ? "★" : "☆"
+    );
+    btn.type = "button";
+    btn.title = active ? "Remove from Favorites" : "Add to Favorites";
+    btn.setAttribute("aria-label", active ? "Remove block from favorites" : "Add block to favorites");
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleFavorite(auction);
+    });
+    return btn;
+  }
 
   // Compute unique user directory with exact list of blocks registered in
   const userDirectoryMap = new Map();
@@ -105,6 +166,8 @@
     liveFeedBtnText: document.getElementById("liveFeedBtnText"),
     closedBidsBtn: document.getElementById("closedBidsBtn"),
     closedBidsBtnText: document.getElementById("closedBidsBtnText"),
+    favoritesBtn: document.getElementById("favoritesBtn"),
+    favoritesBtnText: document.getElementById("favoritesBtnText"),
     dateSelect: document.getElementById("dateSelect"),
     statusSelect: document.getElementById("statusSelect"),
     sortSelect: document.getElementById("sortSelect"),
@@ -138,6 +201,7 @@
     appShell: document.getElementById("appShell"),
     authUserPill: document.getElementById("authUserPill"),
     logoutBtn: document.getElementById("logoutBtn"),
+    modalFavBtn: document.getElementById("modalFavBtn"),
     modalPageLink: document.getElementById("modalPageLink"),
     modalLiveLink: document.getElementById("modalLiveLink"),
     modalUsersArea: document.getElementById("modalUsersArea"),
@@ -449,6 +513,25 @@
       if (isAuctionRunning(auction, nowMs)) count += 1;
     });
     return count;
+  }
+
+  function syncFavoritesButton() {
+    if (!el.favoritesBtn) return;
+    const count = favoriteIds.size;
+    const active = state.status === "favorites" && state.view === "blocks";
+    el.favoritesBtn.classList.toggle("active", active);
+    el.favoritesBtn.setAttribute("aria-pressed", active ? "true" : "false");
+    if (el.favoritesBtnText) {
+      el.favoritesBtnText.textContent = count > 0 ? `Favorites (${count})` : "Favorites";
+    }
+  }
+
+  function syncModalFavButton() {
+    if (!el.modalFavBtn || !state.activeModalAuction) return;
+    const active = isFavorite(state.activeModalAuction);
+    el.modalFavBtn.classList.toggle("is-fav", active);
+    el.modalFavBtn.setAttribute("aria-pressed", active ? "true" : "false");
+    el.modalFavBtn.textContent = active ? "★ Favorited" : "☆ Favorite";
   }
 
   function syncRunningButton() {
@@ -859,12 +942,14 @@
       if (state.district !== "ALL" && auction.district !== state.district) return false;
       if (state.date !== "ALL" && auctionDateKey(auction) !== state.date) return false;
       if (state.status === "running" && !isAuctionRunning(auction, nowMs)) return false;
+      if (state.status === "favorites" && !isFavorite(auction)) return false;
       if (state.status === "live_bids" && !(getMaxBid(auction) > 0 || getBidCount(auction) > 0)) return false;
       if (state.status === "updated" && !(auction.new_users_count > 0)) return false;
       if (
         state.status !== "ALL" &&
         state.status !== "updated" &&
         state.status !== "running" &&
+        state.status !== "favorites" &&
         state.status !== "live_bids" &&
         auction.scrape_status !== state.status
       ) {
@@ -908,6 +993,58 @@
     box.appendChild(makeEl("div", "stat-box-value tabular", auction.reserved_price ? `Rs. ${formatNumber(auction.reserved_price)}` : "—"));
     boxes.appendChild(box);
     return boxes;
+  }
+
+  function buildTop3BidsStrip(auction) {
+    const live = getLive(auction);
+    const rawBids = live && Array.isArray(live.bids_json) ? live.bids_json.slice() : [];
+    rawBids.sort((a, b) => Number(b.amount || 0) - Number(a.amount || 0) || String(b.time || "").localeCompare(String(a.time || "")));
+    const top3 = rawBids.slice(0, 3);
+
+    const box = makeEl("div", "fav-top3-box");
+    const hdr = makeEl("div", "fav-top3-header");
+    hdr.appendChild(makeEl("span", "", "Top 3 Live Bids"));
+    if (top3.length > 0) {
+      hdr.appendChild(makeEl("span", "fav-top3-live-tag", isAuctionClosed(auction) ? "FINAL" : "LIVE"));
+    }
+    box.appendChild(hdr);
+
+    if (!top3.length) {
+      box.appendChild(makeEl("div", "fav-top3-empty", "No live bids yet — updates automatically"));
+      return box;
+    }
+
+    const list = makeEl("div", "fav-top3-list");
+    top3.forEach((b, i) => {
+      const row = makeEl("div", `fav-top3-row${i === 0 ? " is-first" : ""}`);
+      row.appendChild(makeEl("span", `fav-top3-rank tabular${i === 0 ? " is-first" : ""}`, `#${i + 1}`));
+
+      const nameWrap = makeEl("span", "fav-top3-name");
+      const bidderName = resolveBidderName(b);
+      if (b.user_id && userDirectoryMap.has(String(b.user_id))) {
+        const uBtn = makeEl("button", `fav-top3-user-btn${i === 0 ? " is-first" : ""}`, bidderName);
+        uBtn.type = "button";
+        uBtn.title = bidderName;
+        uBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openUserModal(String(b.user_id), uBtn);
+        });
+        nameWrap.appendChild(uBtn);
+      } else {
+        nameWrap.textContent = bidderName;
+        nameWrap.title = bidderName;
+      }
+      row.appendChild(nameWrap);
+
+      row.appendChild(makeEl("span", "fav-top3-amt mono tabular", `Rs. ${formatNumber(b.amount)}`));
+      const timeOnly = String(b.time || "").split(" ")[1] || "";
+      row.appendChild(
+        makeEl("span", "fav-top3-time mono tabular", timeOnly ? formatBidTimeShort(b.time).replace(/, /, " ") : "—")
+      );
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+    return box;
   }
 
   function buildBlockCard(auction) {
@@ -958,6 +1095,9 @@
     card.appendChild(buildStatBoxes(auction));
     const liveBar = buildLiveBidBar(auction);
     if (liveBar) card.appendChild(liveBar);
+    if (state.status === "favorites") {
+      card.appendChild(buildTop3BidsStrip(auction));
+    }
 
     const footer = makeEl("div", "block-card-footer");
     footer.appendChild(
@@ -965,6 +1105,7 @@
     );
 
     const actions = makeEl("div", "card-footer-actions");
+    actions.appendChild(createFavStarBtn(auction, false));
     const pageLink = makeEl("a", "btn btn-outline btn-sm", "Page ↗");
     pageLink.href = blockPageHref(auction);
     pageLink.title = "Open separate mobile-responsive page";
@@ -1087,6 +1228,7 @@
     renderModalLiveBids(auction);
 
     el.modalPageLink.href = blockPageHref(auction);
+    syncModalFavButton();
     const liveUrl = safeHttpsUrl(auction.url);
     if (liveUrl) {
       el.modalLiveLink.href = liveUrl;
@@ -1134,6 +1276,28 @@
           `${totalRunning} currently running ${totalRunning === 1 ? "block" : "blocks"} — live bids update automatically (blocks move to Closed Bids when ended)`
         )
       );
+      el.contentArea.appendChild(banner);
+    } else if (state.status === "favorites") {
+      const banner = makeEl("div", "feed-banner favorites-banner");
+      banner.appendChild(
+        makeEl(
+          "span",
+          "tabular",
+          `★ ${favoriteIds.size} favorited ${favoriteIds.size === 1 ? "block" : "blocks"} — tap ☆ on any card, Live Feed row, or Closed Bid to add/remove (saved on this device)`
+        )
+      );
+      if (favoriteIds.size > 0) {
+        const clearBtn = makeEl("button", "btn btn-outline btn-sm", "Clear All");
+        clearBtn.type = "button";
+        clearBtn.addEventListener("click", () => {
+          favoriteIds.clear();
+          saveFavorites();
+          syncFavoritesButton();
+          syncModalFavButton();
+          render();
+        });
+        banner.appendChild(clearBtn);
+      }
       el.contentArea.appendChild(banner);
     }
     const grid = makeEl("div", "blocks-list");
@@ -1512,6 +1676,7 @@
       tr.appendChild(makeEl("td", "mono tabular strong-cell", formatBidTimeShort(ev.time)));
 
       const blockTd = makeEl("td", "strong-cell");
+      blockTd.appendChild(createFavStarBtn(ev.auction, true));
       const bBtn = makeEl("button", "user-link-btn", ev.auction.block_name || "—");
       bBtn.type = "button";
       bBtn.addEventListener("click", () => openBlockModal(ev.auction, bBtn));
@@ -1904,6 +2069,7 @@
       tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
 
       const blockTd = makeEl("td", "strong-cell");
+      blockTd.appendChild(createFavStarBtn(entry.auction, true));
       const bBtn = makeEl("button", "user-link-btn", entry.auction.block_name || "—");
       bBtn.type = "button";
       bBtn.addEventListener("click", () => openBlockModal(entry.auction, bBtn));
@@ -1994,6 +2160,7 @@
 
     syncCategoriesToggle();
     syncRunningButton();
+    syncFavoritesButton();
     el.contentArea.textContent = "";
     if (state.view === "closed_bids") {
       renderClosedBidsView();
@@ -2015,6 +2182,8 @@
           "no-results",
           state.status === "running"
             ? "Abhi koi block running nahi hai — saari active blocks close ho chuki hain ya abhi start nahi hui."
+            : state.status === "favorites"
+            ? "Abhi koi block favorite nahi hai — kisi bhi block card, Live Feed, ya Closed Bids ke ☆ star button par click karke yahan save karein."
             : "No blocks match your current filters."
         )
       );
@@ -2162,9 +2331,9 @@
   if (el.todayOnlyBtn) {
     el.todayOnlyBtn.addEventListener("click", () => {
       const todayKey = getTodayKeyPKT();
-      const alreadyTodayBlocks = state.date === todayKey && state.view === "blocks" && state.status !== "running";
+      const alreadyTodayBlocks = state.date === todayKey && state.view === "blocks" && state.status !== "running" && state.status !== "favorites";
       state.date = alreadyTodayBlocks ? "ALL" : todayKey;
-      if (state.status === "running") {
+      if (state.status === "running" || state.status === "favorites") {
         state.status = "ALL";
         el.statusSelect.value = "ALL";
       }
@@ -2175,7 +2344,34 @@
       syncViewButtons();
       syncTodayButton();
       syncRunningButton();
+      syncFavoritesButton();
       render();
+    });
+  }
+
+  if (el.favoritesBtn) {
+    el.favoritesBtn.addEventListener("click", () => {
+      const alreadyFav = state.status === "favorites" && state.view === "blocks";
+      state.status = alreadyFav ? "ALL" : "favorites";
+      if (!alreadyFav) {
+        state.date = "ALL";
+        el.dateSelect.value = "ALL";
+      }
+      el.statusSelect.value = state.status;
+      state.view = "blocks";
+      syncViewButtons();
+      syncTodayButton();
+      syncRunningButton();
+      syncFavoritesButton();
+      render();
+    });
+  }
+
+  if (el.modalFavBtn) {
+    el.modalFavBtn.addEventListener("click", () => {
+      if (state.activeModalAuction) {
+        toggleFavorite(state.activeModalAuction);
+      }
     });
   }
 
@@ -2207,6 +2403,7 @@
   el.statusSelect.addEventListener("change", () => {
     state.status = el.statusSelect.value;
     syncRunningButton();
+    syncFavoritesButton();
     render();
   });
 
