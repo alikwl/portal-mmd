@@ -340,10 +340,11 @@
     const bar = makeEl("div", `live-bid-bar${hasBids ? "" : " live-empty"}${isFlashing ? " live-flash" : ""}`);
 
     if (hasBids) {
-      bar.appendChild(makeEl("span", "live-bid-amount tabular", `LIVE MAX: Rs. ${formatNumber(maxBid)}`));
-      const metaParts = [`${count} ${count === 1 ? "Bid" : "Bids"}`];
-      if (isAuctionClosed(auction)) metaParts.push("CLOSED");
-      bar.appendChild(makeEl("span", "live-bid-meta tabular", metaParts.join(" • ")));
+      const left = makeEl("div", "live-bid-left");
+      left.appendChild(makeEl("span", "live-bid-kicker", isAuctionClosed(auction) ? "CLOSED" : "LIVE MAX"));
+      left.appendChild(makeEl("span", "live-bid-amount tabular", `Rs. ${formatNumber(maxBid)}`));
+      bar.appendChild(left);
+      bar.appendChild(makeEl("span", "live-bid-meta tabular", `${count} ${count === 1 ? "Bid" : "Bids"}`));
     } else {
       const statusTxt = isAuctionClosed(auction) ? "Auction Ended — No Bids" : "Synced Live — No Bids Yet";
       bar.appendChild(makeEl("span", "", statusTxt));
@@ -1153,13 +1154,13 @@
 
     const liveBar = buildLiveBidBar(auction);
     if (liveBar) card.appendChild(liveBar);
-    if (state.status === "favorites") {
+    if (state.status === "favorites" || state.status === "running") {
       card.appendChild(buildTop3BidsStrip(auction));
     }
 
     const footer = makeEl("div", "block-card-footer");
     footer.appendChild(
-      makeEl("span", "card-cta-hint", auction.users.length ? "Click to view users popup" : "Click for details")
+      makeEl("span", "card-cta-hint", auction.users.length ? "View users →" : "View details →")
     );
 
     const actions = makeEl("div", "card-footer-actions");
