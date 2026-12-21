@@ -11,7 +11,7 @@
   }
 
   const state = {
-    view: "blocks", // "blocks" | "categories" | "users_summary" | "users"
+    view: "blocks", // "blocks" | "categories" | "users_summary" | "users" | "live_feed" | "closed_bids"
     search: "",
     category: "ALL",
     district: "ALL",
@@ -20,6 +20,7 @@
     sort: "checked_desc",
     multiBlockOnly: false,
     biddersOnly: false,
+    includeEmptyClosed: false,
     categoriesOpen: false,
     collapsedCategories: new Set(),
     activeModalAuction: null,
@@ -33,6 +34,7 @@
   const liveBidsMap = new Map();
   let supabaseClient = null;
   let realtimeChannel = null;
+  let closedRefreshTimer = null;
   let dashboardInitialized = false;
   const SESSION_KEY = "mmdDashboardSessionToken";
 
@@ -98,6 +100,8 @@
     todayOnlyBtn: document.getElementById("todayOnlyBtn"),
     liveFeedBtn: document.getElementById("liveFeedBtn"),
     liveFeedBtnText: document.getElementById("liveFeedBtnText"),
+    closedBidsBtn: document.getElementById("closedBidsBtn"),
+    closedBidsBtnText: document.getElementById("closedBidsBtnText"),
     dateSelect: document.getElementById("dateSelect"),
     statusSelect: document.getElementById("statusSelect"),
     sortSelect: document.getElementById("sortSelect"),
@@ -271,10 +275,10 @@
     if (hasBids) {
       bar.appendChild(makeEl("span", "live-bid-amount tabular", `LIVE MAX: Rs. ${formatNumber(maxBid)}`));
       const metaParts = [`${count} ${count === 1 ? "Bid" : "Bids"}`];
-      if (live && live.auction_status === "ended") metaParts.push("ENDED");
+      if (isAuctionClosed(auction)) metaParts.push("CLOSED");
       bar.appendChild(makeEl("span", "live-bid-meta tabular", metaParts.join(" • ")));
     } else {
-      const statusTxt = live && live.auction_status === "ended" ? "Auction Ended — No Bids" : "Synced Live — No Bids Yet";
+      const statusTxt = isAuctionClosed(auction) ? "Auction Ended — No Bids" : "Synced Live — No Bids Yet";
       bar.appendChild(makeEl("span", "", statusTxt));
       if (live && live.updated_at) {
         bar.appendChild(
@@ -346,11 +350,103 @@
     return getAllLiveBidsFlattened().filter((ev) => ev.user_id === uid);
   }
 
+  function parsePKTDateTime(dtStr) {
+    if (!dtStr) return null;
+    const s = String(dtStr).trim().replace(" ", "T");
+    const iso = /[Z+-]\d{2}:?\d{2}$/.test(s) ? s : `${s}+05:00`;
+    const ms = Date.parse(iso);
+    return Number.isNaN(ms) ? null : ms;
+  }
+
+  function getEffectiveEndTimeStr(auction) {
+    const live = getLive(auction);
+    if (live && live.end_date_time) return String(live.end_date_time);
+    return String(auction.end_date_time || "");
+  }
+
+  function isAuctionClosed(auction, nowMs) {
+    const live = getLive(auction);
+    if (live && live.auction_status === "ended") return true;
+    const endMs = parsePKTDateTime(getEffectiveEndTimeStr(auction));
+    if (endMs === null) return false;
+    return (nowMs || Date.now()) > endMs;
+  }
+
+  function getTopBid(auction) {
+    const live = getLive(auction);
+    const bids = live && Array.isArray(live.bids_json) ? live.bids_json : [];
+    if (!bids.length) return null;
+    return bids.reduce((best, b) => {
+      if (!best) return b;
+      return Number(b.amount || 0) > Number(best.amount || 0) ? b : best;
+    }, null);
+  }
+
+  function getClosedBidsEntries(options) {
+    const includeEmpty = options && options.includeEmpty;
+    const nowMs = Date.now();
+    const list = [];
+    registry.auctions.forEach((auction) => {
+      if (!isAuctionClosed(auction, nowMs)) return;
+      const maxBid = getMaxBid(auction);
+      const bidCount = getBidCount(auction);
+      if (!includeEmpty && maxBid <= 0 && bidCount <= 0) return;
+      const topBid = getTopBid(auction);
+      const winnerName = maxBid > 0 || bidCount > 0 ? resolveBidderName(topBid) : "No Bids";
+      const winnerUserId = topBid && topBid.user_id ? String(topBid.user_id) : "";
+      const reserve = Number(auction.reserved_price || 0);
+      const diff = maxBid > 0 && reserve > 0 ? maxBid - reserve : 0;
+      const pct = maxBid > 0 && reserve > 0 ? (diff / reserve) * 100 : 0;
+      const closedAtStr = (topBid && topBid.time) || getEffectiveEndTimeStr(auction);
+      list.push({
+        auction,
+        max_bid: maxBid,
+        reserved_price: reserve,
+        diff,
+        pct,
+        bid_count: bidCount,
+        winner_name: winnerName,
+        winner_user_id: winnerUserId,
+        closed_at: closedAtStr,
+        end_date_time: getEffectiveEndTimeStr(auction),
+      });
+    });
+    return list;
+  }
+
+  function countExtendedActiveAuctions() {
+    const nowMs = Date.now();
+    let count = 0;
+    registry.auctions.forEach((auction) => {
+      if (!isAuctionClosed(auction, nowMs) && (getMaxBid(auction) > 0 || getBidCount(auction) > 0)) {
+        count += 1;
+      }
+    });
+    return count;
+  }
+
   function updateLiveFeedTabLabel() {
     const total = getAllLiveBidsFlattened().length;
     if (el.liveFeedBtnText) {
       el.liveFeedBtnText.textContent = total > 0 ? `Live Feed (${total})` : "Live Feed";
     }
+    if (el.closedBidsBtnText) {
+      const closedCount = getClosedBidsEntries({ includeEmpty: false }).length;
+      el.closedBidsBtnText.textContent = closedCount > 0 ? `Closed Bids (${closedCount})` : "Closed Bids";
+    }
+  }
+
+  function startClosedCountdownWatcher() {
+    if (closedRefreshTimer) clearInterval(closedRefreshTimer);
+    let lastClosedCount = getClosedBidsEntries({ includeEmpty: false }).length;
+    closedRefreshTimer = setInterval(() => {
+      const nowClosedCount = getClosedBidsEntries({ includeEmpty: false }).length;
+      if (nowClosedCount !== lastClosedCount) {
+        lastClosedCount = nowClosedCount;
+        updateLiveFeedTabLabel();
+        if (state.view === "closed_bids") render();
+      }
+    }, 15000);
   }
 
   function renderModalLiveBids(auction) {
@@ -606,9 +702,9 @@
 
   function syncCategoriesToggle() {
     if (!el.toggleCategoriesBtn || !el.toggleCategoriesText || !el.categoryChips) return;
-    const isLiveFeed = state.view === "live_feed";
-    el.categoryChips.hidden = isLiveFeed || !state.categoriesOpen;
-    el.toggleCategoriesBtn.hidden = isLiveFeed;
+    const hideCats = state.view === "live_feed";
+    el.categoryChips.hidden = hideCats || !state.categoriesOpen;
+    el.toggleCategoriesBtn.hidden = hideCats;
     el.toggleCategoriesBtn.setAttribute("aria-expanded", state.categoriesOpen ? "true" : "false");
     const hasFilter = state.category !== "ALL";
     el.toggleCategoriesBtn.classList.toggle("has-filter", hasFilter);
@@ -1540,11 +1636,218 @@
     el.contentArea.appendChild(wrap);
   }
 
+  function getFilteredClosedBids() {
+    const q = state.search.trim().toLowerCase();
+    const filtered = getClosedBidsEntries({ includeEmpty: state.includeEmptyClosed }).filter((entry) => {
+      const a = entry.auction;
+      if (state.category !== "ALL" && a.category !== state.category) return false;
+      if (state.district !== "ALL" && a.district !== state.district) return false;
+      if (state.date !== "ALL" && auctionDateKey(a) !== state.date) return false;
+      if (!q) return true;
+      return [
+        a.block_name,
+        a.address,
+        a.district,
+        a.category,
+        a.uidd,
+        entry.winner_name,
+        entry.winner_user_id,
+      ].some((f) => f && String(f).toLowerCase().includes(q));
+    });
+
+    filtered.sort((a, b) => {
+      switch (state.sort) {
+        case "bids_desc":
+          return b.bid_count - a.bid_count || b.max_bid - a.max_bid;
+        case "price_desc":
+          return b.reserved_price - a.reserved_price || b.max_bid - a.max_bid;
+        case "price_asc":
+          return a.reserved_price - b.reserved_price || b.max_bid - a.max_bid;
+        case "name_asc":
+          return (a.auction.block_name || "").localeCompare(b.auction.block_name || "");
+        case "date_asc":
+          return (a.end_date_time || "").localeCompare(b.end_date_time || "") || b.max_bid - a.max_bid;
+        case "date_desc":
+          return (b.end_date_time || "").localeCompare(a.end_date_time || "") || b.max_bid - a.max_bid;
+        case "live_bid_desc":
+        case "checked_desc":
+        default:
+          return b.max_bid - a.max_bid || b.bid_count - a.bid_count || (a.auction.block_name || "").localeCompare(b.auction.block_name || "");
+      }
+    });
+    return filtered;
+  }
+
+  function exportClosedCsv() {
+    const rows = getFilteredClosedBids();
+    const headers = [
+      "Block Name",
+      "Closed Bid (Rs.)",
+      "Reserve Price (Rs.)",
+      "Difference (Rs.)",
+      "Increase (%)",
+      "Winner Name",
+      "Winner User ID",
+      "Total Bids",
+      "Closed / Last Bid Time",
+      "District",
+      "Category",
+    ];
+    const lines = [headers.map(csvCell).join(",")];
+    rows.forEach((e) => {
+      lines.push(
+        [
+          e.auction.block_name,
+          e.max_bid,
+          e.reserved_price,
+          e.diff,
+          e.max_bid > 0 && e.reserved_price > 0 ? e.pct.toFixed(1) : "0.0",
+          e.winner_name,
+          e.winner_user_id,
+          e.bid_count,
+          e.closed_at,
+          e.auction.district,
+          e.auction.category,
+        ]
+          .map(csvCell)
+          .join(",")
+      );
+    });
+    downloadFile("punjab-eauction-closed-bids.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+  }
+
+  function renderClosedBidsView() {
+    const entries = getFilteredClosedBids();
+    const withBids = entries.filter((e) => e.max_bid > 0);
+    const totalClosedValue = withBids.reduce((sum, e) => sum + e.max_bid, 0);
+    const totalReserveValue = withBids.reduce((sum, e) => sum + e.reserved_price, 0);
+    const extendedCount = countExtendedActiveAuctions();
+    const emptyClosedCount = getClosedBidsEntries({ includeEmpty: true }).length - getClosedBidsEntries({ includeEmpty: false }).length;
+
+    const banner = makeEl("div", "feed-banner closed-banner");
+    const summaryText = withBids.length
+      ? `${withBids.length} closed ${withBids.length === 1 ? "block" : "blocks"} • Total Closed: Rs. ${formatNumber(totalClosedValue)} • Reserve: Rs. ${formatNumber(totalReserveValue)}${extendedCount > 0 ? ` • ${extendedCount} still active (extended)` : ""}`
+      : `No closed bids yet${extendedCount > 0 ? ` • ${extendedCount} blocks still live / extended` : ""}.`;
+    banner.appendChild(makeEl("span", "tabular", summaryText));
+
+    const actions = makeEl("div", "closed-banner-actions");
+    if (emptyClosedCount > 0) {
+      const toggleEmptyBtn = makeEl(
+        "button",
+        state.includeEmptyClosed ? "btn btn-primary-soft btn-sm" : "btn btn-outline btn-sm",
+        state.includeEmptyClosed ? `Hide No-Bid (${emptyClosedCount})` : `Include No-Bid (${emptyClosedCount})`
+      );
+      toggleEmptyBtn.type = "button";
+      toggleEmptyBtn.addEventListener("click", () => {
+        state.includeEmptyClosed = !state.includeEmptyClosed;
+        render();
+      });
+      actions.appendChild(toggleEmptyBtn);
+    }
+    if (entries.length > 0) {
+      const expBtn = makeEl("button", "btn btn-outline btn-sm", "Export Closed CSV");
+      expBtn.type = "button";
+      expBtn.addEventListener("click", exportClosedCsv);
+      actions.appendChild(expBtn);
+    }
+    banner.appendChild(actions);
+    el.contentArea.appendChild(banner);
+
+    if (!entries.length) {
+      el.contentArea.appendChild(makeEl("div", "no-results", "No closed blocks match your current filters yet."));
+      return;
+    }
+
+    const wrap = makeEl("div", "compact-table-wrap");
+    const table = makeEl("table");
+    const thead = makeEl("thead");
+    const hr = makeEl("tr");
+    ["#", "Block Name", "Closed Bid (Rs.)", "Reserve Price (Rs.)", "Diff / +%", "User Name (Winner)", "Bids", "Last Bid / Closed", "District", "Category"].forEach((col) => {
+      hr.appendChild(makeEl("th", "", col));
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    const tbody = makeEl("tbody");
+    entries.forEach((entry, idx) => {
+      const tr = makeEl("tr", entry.max_bid > 0 ? "" : "muted-row");
+      tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
+
+      const blockTd = makeEl("td", "strong-cell");
+      const bBtn = makeEl("button", "user-link-btn", entry.auction.block_name || "—");
+      bBtn.type = "button";
+      bBtn.addEventListener("click", () => openBlockModal(entry.auction, bBtn));
+      blockTd.appendChild(bBtn);
+      tr.appendChild(blockTd);
+
+      // Green button: Closing Bid amount
+      const closedTd = makeEl("td", "tabular");
+      if (entry.max_bid > 0) {
+        const gBtn = makeEl("button", "closed-pill-btn closed-pill-green tabular", `Rs. ${formatNumber(entry.max_bid)}`);
+        gBtn.type = "button";
+        gBtn.title = "View full bid history for this block";
+        gBtn.addEventListener("click", () => openBlockModal(entry.auction, gBtn));
+        closedTd.appendChild(gBtn);
+      } else {
+        closedTd.appendChild(makeEl("span", "closed-pill-btn closed-pill-muted", "No Bids"));
+      }
+      tr.appendChild(closedTd);
+
+      // Orange button: Reserve Price
+      const resTd = makeEl("td", "tabular");
+      if (entry.reserved_price > 0) {
+        resTd.appendChild(makeEl("span", "closed-pill-btn closed-pill-orange tabular", `Rs. ${formatNumber(entry.reserved_price)}`));
+      } else {
+        resTd.textContent = "—";
+      }
+      tr.appendChild(resTd);
+
+      // Diff / +% above reserve
+      const diffTd = makeEl("td", "mono tabular");
+      if (entry.max_bid > 0 && entry.reserved_price > 0) {
+        const sign = entry.diff >= 0 ? "+" : "";
+        diffTd.className = entry.diff > 0 ? "mono tabular closed-diff-pos" : "mono tabular closed-diff-zero";
+        diffTd.textContent = `${sign}${formatNumber(entry.diff)} (${sign}${entry.pct.toFixed(1)}%)`;
+      } else {
+        diffTd.textContent = "—";
+      }
+      tr.appendChild(diffTd);
+
+      // Winner User Name
+      const userTd = makeEl("td", "strong-cell");
+      if (entry.winner_user_id && userDirectoryMap.has(entry.winner_user_id)) {
+        const uBtn = makeEl("button", "user-link-btn", entry.winner_name);
+        uBtn.type = "button";
+        uBtn.addEventListener("click", () => openUserModal(entry.winner_user_id, uBtn));
+        userTd.appendChild(uBtn);
+      } else {
+        userTd.textContent = entry.winner_name;
+      }
+      tr.appendChild(userTd);
+
+      tr.appendChild(makeEl("td", "mono tabular", entry.bid_count || 0));
+      tr.appendChild(makeEl("td", "mono tabular muted-cell", formatBidTimeShort(entry.closed_at)));
+      tr.appendChild(makeEl("td", "muted-cell", entry.auction.district || "—"));
+
+      const catTd = makeEl("td");
+      catTd.appendChild(makeEl("span", "badge badge-category", entry.auction.category));
+      tr.appendChild(catTd);
+
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    el.contentArea.appendChild(wrap);
+  }
+
   function render() {
     const auctions = getFilteredAuctions();
     const userRows = getFilteredUserRows(auctions);
 
-    if (state.view === "live_feed") {
+    if (state.view === "closed_bids") {
+      const closedList = getFilteredClosedBids();
+      el.resultsSummary.textContent = `Showing ${closedList.length} closed ${closedList.length === 1 ? "block" : "blocks"}`;
+    } else if (state.view === "live_feed") {
       const feedBids = getFilteredLiveBids();
       el.resultsSummary.textContent = `Showing ${feedBids.length} live bids`;
     } else if (state.view === "users_summary") {
@@ -1558,6 +1861,10 @@
 
     syncCategoriesToggle();
     el.contentArea.textContent = "";
+    if (state.view === "closed_bids") {
+      renderClosedBidsView();
+      return;
+    }
     if (state.view === "live_feed") {
       renderLiveFeedView();
       return;
@@ -1585,7 +1892,7 @@
     el.viewButtons.forEach((btn) => {
       const isActive = btn.dataset.view === state.view;
       btn.classList.toggle("active", isActive);
-      if (btn.id === "liveFeedBtn") {
+      if (btn.id === "liveFeedBtn" || btn.id === "closedBidsBtn") {
         btn.setAttribute("aria-pressed", isActive ? "true" : "false");
       }
     });
@@ -1810,6 +2117,10 @@
       client.removeChannel(realtimeChannel);
       realtimeChannel = null;
     }
+    if (closedRefreshTimer) {
+      clearInterval(closedRefreshTimer);
+      closedRefreshTimer = null;
+    }
   }
 
   function unlockDashboard(username) {
@@ -1827,6 +2138,7 @@
     }
     render();
     initSupabaseRealtime();
+    startClosedCountdownWatcher();
   }
 
   async function initAuthGate() {

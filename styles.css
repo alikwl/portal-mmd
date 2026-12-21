@@ -412,6 +412,104 @@ body {
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.34);
 }
 
+.btn-closed-bids {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0369a1;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+}
+
+.btn-closed-bids:hover {
+  background: #0369a1;
+  border-color: #075985;
+  color: #ffffff;
+}
+
+.btn-closed-bids.active {
+  background: #075985;
+  border-color: #0c4a6e;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.36);
+}
+
+.closed-bids-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  font-size: 10px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Closed Bids Table Green / Orange Amount Buttons */
+.closed-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+  box-shadow: 0 1px 3px rgba(16, 36, 48, 0.14);
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+.closed-pill-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.closed-pill-green {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.closed-pill-orange {
+  background: linear-gradient(135deg, #f08a4b 0%, #e06d34 100%);
+  cursor: default;
+}
+
+.closed-pill-orange:hover {
+  filter: none;
+  transform: none;
+}
+
+.closed-pill-muted {
+  background: #e2e8f0;
+  color: #475569;
+  box-shadow: none;
+}
+
+.closed-banner {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+  color: #0c4a6e;
+}
+
+.closed-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.closed-diff-pos {
+  color: #047857;
+  font-weight: 700;
+}
+
+.closed-diff-zero {
+  color: var(--text-subtle);
+}
+
 .live-feed-dot {
   width: 7px;
   height: 7px;
@@ -1799,6 +1897,7 @@ tbody tr:hover {
 
   .controls-row .btn-today,
   .controls-row .btn-live-feed,
+  .controls-row .btn-closed-bids,
   .controls-row .btn-cats-toggle,
   .controls-row .select-control {
     width: 100%;
@@ -1806,6 +1905,7 @@ tbody tr:hover {
     min-width: 0;
   }
 
+  .controls-row .btn-closed-bids,
   .controls-row .btn-cats-toggle {
     grid-column: 1 / -1;
   }
