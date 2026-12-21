@@ -1317,7 +1317,7 @@
     const table = makeEl("table");
     const thead = makeEl("thead");
     const hr = makeEl("tr");
-    ["#", "Time", "User Name (Bidder)", "Block Name", "Bid Amount (Rs.)", "Status", "Address / District", "Category"].forEach((col) => {
+    ["#", "Time", "Block Name", "User Name (Bidder)", "Bid Amount (Rs.)", "Status", "Address / District", "Category"].forEach((col) => {
       hr.appendChild(makeEl("th", "", col));
     });
     thead.appendChild(hr);
@@ -1329,6 +1329,13 @@
       tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
       tr.appendChild(makeEl("td", "mono tabular strong-cell", formatBidTimeShort(ev.time)));
 
+      const blockTd = makeEl("td", "strong-cell");
+      const bBtn = makeEl("button", "user-link-btn", ev.auction.block_name || "—");
+      bBtn.type = "button";
+      bBtn.addEventListener("click", () => openBlockModal(ev.auction, bBtn));
+      blockTd.appendChild(bBtn);
+      tr.appendChild(blockTd);
+
       const userTd = makeEl("td", "strong-cell");
       if (ev.user_id && userDirectoryMap.has(ev.user_id)) {
         const uBtn = makeEl("button", ev.is_leading ? "user-link-btn name-updated" : "user-link-btn", ev.bidder_name);
@@ -1339,13 +1346,6 @@
         userTd.textContent = ev.bidder_name;
       }
       tr.appendChild(userTd);
-
-      const blockTd = makeEl("td", "strong-cell");
-      const bBtn = makeEl("button", "user-link-btn", ev.auction.block_name || "—");
-      bBtn.type = "button";
-      bBtn.addEventListener("click", () => openBlockModal(ev.auction, bBtn));
-      blockTd.appendChild(bBtn);
-      tr.appendChild(blockTd);
 
       tr.appendChild(makeEl("td", "mono tabular strong-cell", `Rs. ${formatNumber(ev.amount)}`));
 
