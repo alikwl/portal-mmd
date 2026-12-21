@@ -908,6 +908,8 @@
   function sortAuctions(list) {
     const copy = list.slice();
     copy.sort((a, b) => {
+      const favDiff = (isFavorite(b) ? 1 : 0) - (isFavorite(a) ? 1 : 0);
+      if (favDiff !== 0) return favDiff;
       switch (state.sort) {
         case "live_bid_desc":
           return getMaxBid(b) - getMaxBid(a) || getBidCount(b) - getBidCount(a) || (b.registered_count || 0) - (a.registered_count || 0);
@@ -1057,7 +1059,8 @@
       : auction.scrape_status === "has_users"
       ? "has-users"
       : "is-empty";
-    const card = makeEl("article", `block-card ${statusClass}`);
+    const isFav = isFavorite(auction);
+    const card = makeEl("article", `block-card ${statusClass}${isFav ? " is-favorite" : ""}`);
     card.tabIndex = 0;
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `View registered users for ${auction.block_name || auction.auction_item_id}`);
@@ -1609,21 +1612,27 @@
 
   function getFilteredLiveBids() {
     const q = state.search.trim().toLowerCase();
-    return getAllLiveBidsFlattened().filter((ev) => {
-      if (state.category !== "ALL" && ev.auction.category !== state.category) return false;
-      if (state.district !== "ALL" && ev.auction.district !== state.district) return false;
-      if (state.date !== "ALL" && auctionDateKey(ev.auction) !== state.date) return false;
-      if (!q) return true;
-      return [
-        ev.bidder_name,
-        ev.user_id,
-        ev.auction.block_name,
-        ev.auction.address,
-        ev.auction.district,
-        ev.auction.category,
-        ev.time,
-      ].some((f) => f && f.toLowerCase().includes(q));
-    });
+    return getAllLiveBidsFlattened()
+      .filter((ev) => {
+        if (state.category !== "ALL" && ev.auction.category !== state.category) return false;
+        if (state.district !== "ALL" && ev.auction.district !== state.district) return false;
+        if (state.date !== "ALL" && auctionDateKey(ev.auction) !== state.date) return false;
+        if (!q) return true;
+        return [
+          ev.bidder_name,
+          ev.user_id,
+          ev.auction.block_name,
+          ev.auction.address,
+          ev.auction.district,
+          ev.auction.category,
+          ev.time,
+        ].some((f) => f && f.toLowerCase().includes(q));
+      })
+      .sort((a, b) => {
+        const favDiff = (isFavorite(b.auction) ? 1 : 0) - (isFavorite(a.auction) ? 1 : 0);
+        if (favDiff !== 0) return favDiff;
+        return (b.time || "").localeCompare(a.time || "") || b.amount - a.amount;
+      });
   }
 
   const LIVE_FEED_STEP = 200;
@@ -1671,7 +1680,8 @@
 
     const tbody = makeEl("tbody");
     visibleBids.forEach((ev, idx) => {
-      const tr = makeEl("tr", ev.is_leading ? "row-updated" : "");
+      const trClasses = [ev.is_leading ? "row-updated" : "", isFavorite(ev.auction) ? "row-favorite" : ""].filter(Boolean).join(" ");
+      const tr = makeEl("tr", trClasses);
       tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
       tr.appendChild(makeEl("td", "mono tabular strong-cell", formatBidTimeShort(ev.time)));
 
@@ -1951,6 +1961,8 @@
     });
 
     filtered.sort((a, b) => {
+      const favDiff = (isFavorite(b.auction) ? 1 : 0) - (isFavorite(a.auction) ? 1 : 0);
+      if (favDiff !== 0) return favDiff;
       switch (state.sort) {
         case "bids_desc":
           return b.bid_count - a.bid_count || b.max_bid - a.max_bid;
@@ -2065,7 +2077,8 @@
 
     const tbody = makeEl("tbody");
     entries.forEach((entry, idx) => {
-      const tr = makeEl("tr", entry.max_bid > 0 ? "" : "muted-row");
+      const trClasses = [entry.max_bid > 0 ? "" : "muted-row", isFavorite(entry.auction) ? "row-favorite" : ""].filter(Boolean).join(" ");
+      const tr = makeEl("tr", trClasses);
       tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
 
       const blockTd = makeEl("td", "strong-cell");
