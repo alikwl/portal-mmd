@@ -30,9 +30,23 @@ def _fmt_num(val: Any) -> str:
     if val is None or val == "":
         return "—"
     try:
-        return f"{int(round(float(val))):,}"
+        n = int(round(float(val)))
     except (TypeError, ValueError):
         return html.escape(str(val))
+    sign = "-" if n < 0 else ""
+    digits = str(abs(n))
+    if len(digits) <= 3:
+        return f"{sign}{digits}"
+    last3 = digits[-3:]
+    rest = digits[:-3]
+    groups = []
+    while len(rest) > 2:
+        groups.append(rest[-2:])
+        rest = rest[:-2]
+    if rest:
+        groups.append(rest)
+    groups.reverse()
+    return f"{sign}{','.join(groups)},{last3}"
 
 
 def _esc(val: Any) -> str:

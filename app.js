@@ -585,8 +585,19 @@
   }
 
   function formatNumber(num) {
-    if (num === null || num === undefined || Number.isNaN(num)) return "—";
-    return Number(num).toLocaleString("en-PK");
+    if (num === null || num === undefined || num === "") return "—";
+    const n = Number(num);
+    if (Number.isNaN(n)) return "—";
+    const neg = n < 0;
+    const parts = String(Math.abs(n)).split(".");
+    let intPart = parts[0];
+    if (intPart.length > 3) {
+      const last3 = intPart.slice(-3);
+      const rest = intPart.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+      intPart = `${rest},${last3}`;
+    }
+    const decPart = parts.length > 1 ? `.${parts[1]}` : "";
+    return `${neg ? "-" : ""}${intPart}${decPart}`;
   }
 
   function csvCell(value) {

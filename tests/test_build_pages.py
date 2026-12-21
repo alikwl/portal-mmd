@@ -41,7 +41,7 @@ class TestBuildPages(unittest.TestCase):
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", out)
         self.assertIn("tel:03001234567", out)
         self.assertIn("Lahore", out)
-        self.assertIn("1,500,000", out)
+        self.assertIn("15,00,000", out)
         self.assertIn("Reserved Price (Rs.)", out)
         self.assertNotIn("Maximum Bid (Rs.)", out)
         self.assertNotIn("No. of Bids", out)
@@ -63,6 +63,17 @@ class TestBuildPages(unittest.TestCase):
         out = build_pages.render_block_page(auction)
         self.assertIn("No Registered / Receipt Upload Users (0)", out)
         self.assertNotIn("javascript:alert(1)", out)
+
+
+    def test_fmt_num_uses_lakh_crore_grouping(self):
+        self.assertEqual(build_pages._fmt_num(0), "0")
+        self.assertEqual(build_pages._fmt_num(999), "999")
+        self.assertEqual(build_pages._fmt_num(150000), "1,50,000")
+        self.assertEqual(build_pages._fmt_num(1050000), "10,50,000")
+        self.assertEqual(build_pages._fmt_num(15000000), "1,50,00,000")
+        self.assertEqual(build_pages._fmt_num(575050000), "57,50,50,000")
+        self.assertEqual(build_pages._fmt_num(-250000), "-2,50,000")
+        self.assertEqual(build_pages._fmt_num(None), "—")
 
 
 if __name__ == "__main__":
