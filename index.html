@@ -3,34 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Punjab Mines E-Auction — Registered Users Directory</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Punjab Mines E-Auction — Live Portal</title>
+  <link rel="stylesheet" href="styles.css?v=20261221b" />
 </head>
 <body>
   <!-- Login Gate -->
   <section id="loginGate" class="login-gate" aria-label="Sign in">
     <div class="login-card">
+      <div class="login-top-badge">
+        <span class="login-lock-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <span class="login-live-chip">
+          <span class="login-live-dot"></span>
+          Live Sync Enabled
+        </span>
+      </div>
       <div class="login-brand">
-        <div class="brand-eyebrow" style="color: var(--primary);">Punjab Mines &amp; Minerals</div>
+        <div class="login-eyebrow">Punjab Mines &amp; Minerals</div>
         <h2>E-Auction Live Portal</h2>
-        <p class="login-sub">Sign in to view all 162 blocks, registered bidders, and live bids.</p>
+        <p class="login-sub">Sign in to access all 162 auction blocks, registered bidders, and real-time bids.</p>
       </div>
       <form id="loginForm" class="login-form" autocomplete="on">
         <div class="login-field">
           <label for="loginUsername">Username</label>
-          <input id="loginUsername" type="text" placeholder="Enter username" autocomplete="username" required />
+          <input id="loginUsername" type="text" placeholder="Enter your username" autocomplete="username" required />
         </div>
         <div class="login-field">
           <label for="loginPassword">Password</label>
           <div class="login-pw-wrap">
-            <input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password" required />
+            <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required />
             <button id="togglePwBtn" type="button" class="toggle-pw-btn" aria-label="Show password">Show</button>
           </div>
         </div>
         <div id="loginError" class="login-error" role="alert" hidden></div>
         <button id="loginSubmitBtn" type="submit" class="btn login-submit-btn">Sign In</button>
       </form>
-      <div id="loginChecking" class="login-checking" hidden>Checking session…</div>
+      <div id="loginChecking" class="login-checking" hidden>Checking saved session…</div>
+      <div class="login-footer">Protected access • Sessions stay signed in for 7 days</div>
     </div>
   </section>
 
@@ -191,8 +204,8 @@
   </div><!-- /#appShell -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="data/live_config.js"></script>
-  <script src="data/registered_data.js"></script>
-  <script src="app.js"></script>
+  <script src="data/live_config.js?v=20261221b"></script>
+  <script src="data/registered_data.js?v=20261221b"></script>
+  <script src="app.js?v=20261221b"></script>
 </body>
 </html>
