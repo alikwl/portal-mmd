@@ -4,6 +4,7 @@
 62 links.json
 fresh_70_scan*.json
 fresh_162_scan*.json
+scripts/live_feeder.local.js
 *.bak
 __pycache__/
 *.pyc

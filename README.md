@@ -23,6 +23,18 @@ Mobile-responsive static website displaying all 70 auction blocks organized by m
 
 > **Privacy note:** `data/registered_users.json` and `data/registered_data.js` contain phone numbers and CNIC numbers extracted from the auction portal's Registered / Receipt Upload Users table. Consider using a **private** repository (or masking CNIC/phone fields) if you do not want those publicly indexed.
 
+## Live Bids (Supabase Realtime)
+
+The dashboard connects read-only to Supabase Realtime (`public.live_bids`) so every phone/laptop sees live bid updates automatically without refreshing.
+
+To feed live bids from your logged-in `mmdeauction.punjab.gov.pk` tab:
+1. Open your git-ignored local copy `scripts/live_feeder.local.js` (or copy `scripts/live_feeder.example.js` and insert your private feeder key).
+2. Paste its contents into Chrome DevTools Console (`F12` → Console) on any logged-in `mmdeauction.punjab.gov.pk` tab and press **Enter**.
+3. It polls today's **35 Dec 21 auctions** every 6 seconds (change `TARGET_DATE` for `2026-12-22`, `2026-12-23`, `2026-12-24`, or `"all"`).
+4. Stop anytime by typing `stopLiveFeeder()` in Console.
+
+> Your `mmdeauction.punjab.gov.pk` auth token never leaves your browser tab, and the private feeder key is never committed to GitHub.
+
 ## Fast 5-Second Refresh (Use All Day)
 
 Instead of opening all 70 pages one by one:

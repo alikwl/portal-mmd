@@ -15,6 +15,10 @@
         <p class="header-subtitle">Click any block to see its registered users in a popup, or open its separate page.</p>
       </div>
       <div class="header-actions">
+        <span id="liveStatusPill" class="live-pill live-connecting" aria-live="polite">
+          <span class="live-dot"></span>
+          <span id="liveStatusText">Connecting…</span>
+        </span>
         <button id="exportCsvBtn" class="btn btn-header" type="button">Export CSV</button>
         <button id="exportJsonBtn" class="btn btn-header" type="button">Export JSON</button>
       </div>
@@ -53,6 +57,7 @@
 
         <select id="statusSelect" class="select-control" aria-label="Filter by user status">
           <option value="ALL">All Blocks</option>
+          <option value="live_bids">Live Bids Only</option>
           <option value="updated">New Additions (NEW)</option>
           <option value="has_users">Has Registered Users</option>
           <option value="empty">Empty (0 Users)</option>
@@ -60,6 +65,8 @@
 
         <select id="sortSelect" class="select-control" aria-label="Sort blocks">
           <option value="checked_desc">Sort: Most Users</option>
+          <option value="live_bid_desc">Sort: Highest Live Bid</option>
+          <option value="bids_desc">Sort: Most Live Bids</option>
           <option value="date_asc">Sort: Bidding Date (Soonest → Latest)</option>
           <option value="date_desc">Sort: Bidding Date (Latest → Soonest)</option>
           <option value="price_desc">Sort: Reserve Price (High → Low)</option>
@@ -103,6 +110,7 @@
       </div>
       <div class="modal-body">
         <div id="modalStatBoxes"></div>
+        <div id="modalLiveBidsArea"></div>
         <div class="modal-toolbar">
           <input
             id="modalSearchInput"
@@ -151,6 +159,8 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="data/live_config.js"></script>
   <script src="data/registered_data.js"></script>
   <script src="app.js"></script>
 </body>
