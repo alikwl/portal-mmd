@@ -21,6 +21,7 @@
     multiBlockOnly: false,
     biddersOnly: false,
     includeEmptyClosed: false,
+    liveFeedLimit: 200,
     categoriesOpen: false,
     collapsedCategories: new Set(),
     activeModalAuction: null,
@@ -1399,20 +1400,32 @@
     });
   }
 
+  const LIVE_FEED_STEP = 200;
+
   function renderLiveFeedView() {
     const bids = getFilteredLiveBids();
     const activeBlocks = new Set(bids.map((b) => b.auction.auction_item_id)).size;
+    const limit = Math.max(LIVE_FEED_STEP, Number(state.liveFeedLimit || LIVE_FEED_STEP));
+    const visibleBids = bids.slice(0, limit);
+    const hiddenCount = Math.max(0, bids.length - visibleBids.length);
 
     const banner = makeEl("div", "feed-banner");
-    banner.appendChild(
-      makeEl(
-        "span",
-        "tabular",
-        bids.length
-          ? `${bids.length} live ${bids.length === 1 ? "bid" : "bids"} across ${activeBlocks} active ${activeBlocks === 1 ? "block" : "blocks"} (newest first)`
-          : "Waiting for live bids — new bids will appear here automatically in real time."
-      )
-    );
+    const bannerMsg = bids.length
+      ? hiddenCount > 0
+        ? `Showing latest ${formatNumber(visibleBids.length)} of ${formatNumber(bids.length)} live bids across ${activeBlocks} active ${activeBlocks === 1 ? "block" : "blocks"} (${formatNumber(hiddenCount)} older wrapped)`
+        : `${formatNumber(bids.length)} live ${bids.length === 1 ? "bid" : "bids"} across ${activeBlocks} active ${activeBlocks === 1 ? "block" : "blocks"} (newest first)`
+      : "Waiting for live bids — new bids will appear here automatically in real time.";
+    banner.appendChild(makeEl("span", "tabular", bannerMsg));
+
+    if (bids.length > LIVE_FEED_STEP && limit > LIVE_FEED_STEP) {
+      const collapseTopBtn = makeEl("button", "btn btn-outline btn-sm", `Collapse to Latest ${LIVE_FEED_STEP}`);
+      collapseTopBtn.type = "button";
+      collapseTopBtn.addEventListener("click", () => {
+        state.liveFeedLimit = LIVE_FEED_STEP;
+        render();
+      });
+      banner.appendChild(collapseTopBtn);
+    }
     el.contentArea.appendChild(banner);
 
     if (!bids.length) {
@@ -1431,7 +1444,7 @@
     table.appendChild(thead);
 
     const tbody = makeEl("tbody");
-    bids.forEach((ev, idx) => {
+    visibleBids.forEach((ev, idx) => {
       const tr = makeEl("tr", ev.is_leading ? "row-updated" : "");
       tr.appendChild(makeEl("td", "tabular muted-cell", idx + 1));
       tr.appendChild(makeEl("td", "mono tabular strong-cell", formatBidTimeShort(ev.time)));
@@ -1475,6 +1488,50 @@
     table.appendChild(tbody);
     wrap.appendChild(table);
     el.contentArea.appendChild(wrap);
+
+    if (bids.length > LIVE_FEED_STEP) {
+      const wrapBar = makeEl("div", "feed-wrap-bar");
+      if (hiddenCount > 0) {
+        wrapBar.appendChild(
+          makeEl("span", "feed-wrap-text tabular", `${formatNumber(hiddenCount)} older bids wrapped (showing latest ${formatNumber(visibleBids.length)} of ${formatNumber(bids.length)})`)
+        );
+        const btns = makeEl("div", "feed-wrap-actions");
+        if (hiddenCount > LIVE_FEED_STEP) {
+          const moreBtn = makeEl("button", "btn btn-primary-soft btn-sm", `Show Next ${LIVE_FEED_STEP}`);
+          moreBtn.type = "button";
+          moreBtn.addEventListener("click", () => {
+            state.liveFeedLimit = limit + LIVE_FEED_STEP;
+            render();
+          });
+          btns.appendChild(moreBtn);
+        }
+        const allBtn = makeEl("button", "btn btn-outline btn-sm", `Show All (${formatNumber(bids.length)})`);
+        allBtn.type = "button";
+        allBtn.addEventListener("click", () => {
+          state.liveFeedLimit = bids.length;
+          render();
+        });
+        btns.appendChild(allBtn);
+        wrapBar.appendChild(btns);
+      } else {
+        wrapBar.appendChild(
+          makeEl("span", "feed-wrap-text tabular", `Showing all ${formatNumber(bids.length)} live bids`)
+        );
+        const btns = makeEl("div", "feed-wrap-actions");
+        const collapseBtn = makeEl("button", "btn btn-outline btn-sm", `Collapse to Latest ${LIVE_FEED_STEP}`);
+        collapseBtn.type = "button";
+        collapseBtn.addEventListener("click", () => {
+          state.liveFeedLimit = LIVE_FEED_STEP;
+          render();
+          if (el.contentArea && typeof el.contentArea.scrollIntoView === "function") {
+            el.contentArea.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+        btns.appendChild(collapseBtn);
+        wrapBar.appendChild(btns);
+      }
+      el.contentArea.appendChild(wrapBar);
+    }
   }
 
   function getFilteredUserDirectory() {
@@ -1860,7 +1917,10 @@
       el.resultsSummary.textContent = `Showing ${closedList.length} closed ${closedList.length === 1 ? "block" : "blocks"}`;
     } else if (state.view === "live_feed") {
       const feedBids = getFilteredLiveBids();
-      el.resultsSummary.textContent = `Showing ${feedBids.length} live bids`;
+      const shownCount = Math.min(feedBids.length, Math.max(LIVE_FEED_STEP, Number(state.liveFeedLimit || LIVE_FEED_STEP)));
+      el.resultsSummary.textContent = feedBids.length > shownCount
+        ? `Showing latest ${formatNumber(shownCount)} of ${formatNumber(feedBids.length)} live bids`
+        : `Showing ${formatNumber(feedBids.length)} live bids`;
     } else if (state.view === "users_summary") {
       const filteredUsers = getFilteredUserDirectory();
       el.resultsSummary.textContent = `Showing ${filteredUsers.length} of ${userDirectory.length} unique users`;
