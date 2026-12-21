@@ -95,6 +95,8 @@
     clearSearchBtn: document.getElementById("clearSearchBtn"),
     districtSelect: document.getElementById("districtSelect"),
     todayOnlyBtn: document.getElementById("todayOnlyBtn"),
+    liveFeedBtn: document.getElementById("liveFeedBtn"),
+    liveFeedBtnText: document.getElementById("liveFeedBtnText"),
     dateSelect: document.getElementById("dateSelect"),
     statusSelect: document.getElementById("statusSelect"),
     sortSelect: document.getElementById("sortSelect"),
@@ -342,10 +344,10 @@
   }
 
   function updateLiveFeedTabLabel() {
-    const btn = el.viewButtons.find((b) => b.dataset.view === "live_feed");
-    if (!btn) return;
     const total = getAllLiveBidsFlattened().length;
-    btn.textContent = total > 0 ? `Live Feed (${total})` : "Live Feed";
+    if (el.liveFeedBtnText) {
+      el.liveFeedBtnText.textContent = total > 0 ? `Live Feed (${total})` : "Live Feed";
+    }
   }
 
   function renderModalLiveBids(auction) {
@@ -1562,7 +1564,11 @@
 
   function syncViewButtons() {
     el.viewButtons.forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.view === state.view);
+      const isActive = btn.dataset.view === state.view;
+      btn.classList.toggle("active", isActive);
+      if (btn.id === "liveFeedBtn") {
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      }
     });
   }
 

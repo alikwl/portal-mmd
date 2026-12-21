@@ -392,6 +392,47 @@ body {
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
 }
 
+.btn-live-feed {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #1d4ed8;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}
+
+.btn-live-feed:hover {
+  background: #1d4ed8;
+  border-color: #1e40af;
+  color: #ffffff;
+}
+
+.btn-live-feed.active {
+  background: #1e40af;
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.34);
+}
+
+.live-feed-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #93c5fd;
+  flex-shrink: 0;
+  animation: liveFeedPulse 1.8s infinite;
+}
+
+@keyframes liveFeedPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(147, 197, 253, 0.85);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(147, 197, 253, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(147, 197, 253, 0);
+  }
+}
+
 .btn-sm {
   padding: 6px 10px;
   font-size: 12px;
