@@ -1084,11 +1084,15 @@
       }
       row.appendChild(nameWrap);
 
-      row.appendChild(makeEl("span", "fav-top3-amt mono tabular", `Rs. ${formatNumber(b.amount)}`));
-      const timeOnly = String(b.time || "").split(" ")[1] || "";
-      row.appendChild(
-        makeEl("span", "fav-top3-time mono tabular", timeOnly ? formatBidTimeShort(b.time).replace(/, /, " ") : "—")
-      );
+      row.appendChild(makeEl("span", "fav-top3-amt tabular", formatNumber(b.amount)));
+      const timeRaw = String(b.time || "").split(" ")[1] || "";
+      let timeCompact = "—";
+      if (timeRaw) {
+        const [hhRaw, mm = "00", ss = "00"] = timeRaw.split(":");
+        const hh = parseInt(hhRaw, 10);
+        if (!Number.isNaN(hh)) timeCompact = `${hh % 12 || 12}:${mm}:${ss}`;
+      }
+      row.appendChild(makeEl("span", "fav-top3-time tabular", timeCompact));
       list.appendChild(row);
     });
     box.appendChild(list);

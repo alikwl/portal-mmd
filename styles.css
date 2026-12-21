@@ -636,10 +636,10 @@ body {
 
 .fav-top3-row {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) auto auto;
+  grid-template-columns: 19px minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 8px;
-  padding: 7.5px 11px;
+  gap: 6px;
+  padding: 6.5px 9px;
   font-size: 12.5px;
   border-bottom: 1px solid #eef2f5;
   transition: background-color 0.12s ease;
@@ -698,19 +698,22 @@ body {
 }
 
 .fav-top3-amt {
-  font-size: 13.5px;
+  font-size: 12px;
   font-weight: 800;
+  letter-spacing: -0.02em;
   color: #0f172a;
   white-space: nowrap;
 }
 
 .fav-top3-row.is-first .fav-top3-amt {
-  font-size: 14.5px;
+  font-size: 12.5px;
   color: #047857;
 }
 
 .fav-top3-time {
-  font-size: 10.5px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: #64748b;
   white-space: nowrap;
 }
@@ -741,15 +744,15 @@ body {
     font-size: 15.5px;
   }
   .fav-top3-row {
-    grid-template-columns: 24px minmax(0, 1fr) auto;
-    gap: 4px 7px;
-    padding: 7px 9px;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    gap: 4px 6px;
+    padding: 6.5px 8px;
   }
   .fav-top3-amt {
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
   .fav-top3-row.is-first .fav-top3-amt {
-    font-size: 13.5px;
+    font-size: 12px;
   }
   .fav-top3-time {
     display: none;
@@ -1429,8 +1432,11 @@ body {
 }
 
 .block-submeta {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .block-card-footer {
