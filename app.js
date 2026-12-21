@@ -29,6 +29,10 @@
 
   // Live Realtime state keyed by auction_item_id
   const liveBidsMap = new Map();
+  let supabaseClient = null;
+  let realtimeChannel = null;
+  let dashboardInitialized = false;
+  const SESSION_KEY = "mmdDashboardSessionToken";
 
   // Compute unique user directory with exact list of blocks registered in
   const userDirectoryMap = new Map();
@@ -109,6 +113,17 @@
     modalSearchInput: document.getElementById("modalSearchInput"),
     liveStatusPill: document.getElementById("liveStatusPill"),
     liveStatusText: document.getElementById("liveStatusText"),
+    loginGate: document.getElementById("loginGate"),
+    loginForm: document.getElementById("loginForm"),
+    loginUsername: document.getElementById("loginUsername"),
+    loginPassword: document.getElementById("loginPassword"),
+    togglePwBtn: document.getElementById("togglePwBtn"),
+    loginError: document.getElementById("loginError"),
+    loginSubmitBtn: document.getElementById("loginSubmitBtn"),
+    loginChecking: document.getElementById("loginChecking"),
+    appShell: document.getElementById("appShell"),
+    authUserPill: document.getElementById("authUserPill"),
+    logoutBtn: document.getElementById("logoutBtn"),
     modalPageLink: document.getElementById("modalPageLink"),
     modalLiveLink: document.getElementById("modalLiveLink"),
     modalUsersArea: document.getElementById("modalUsersArea"),
@@ -302,18 +317,24 @@
     }
   }
 
-  async function initSupabaseRealtime() {
+  function getSupabaseClient() {
+    if (supabaseClient) return supabaseClient;
     const cfg = window.LIVE_BIDS_CONFIG;
-    if (!cfg || !cfg.supabaseUrl || !cfg.publishableKey || !window.supabase) {
+    if (!cfg || !cfg.supabaseUrl || !cfg.publishableKey || !window.supabase) return null;
+    supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.publishableKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    return supabaseClient;
+  }
+
+  async function initSupabaseRealtime() {
+    const client = getSupabaseClient();
+    if (!client) {
       updateLivePill("offline", "Static Mode");
       return;
     }
 
     try {
-      const client = window.supabase.createClient(cfg.supabaseUrl, cfg.publishableKey, {
-        auth: { persistSession: false, autoRefreshToken: false },
-      });
-
       const { data, error } = await client.from("live_bids").select("*");
       if (error) {
         updateLivePill("offline", "Live Unavailable");
@@ -324,7 +345,10 @@
       render();
       if (state.activeModalAuction) renderModalLiveBids(state.activeModalAuction);
 
-      client
+      if (realtimeChannel) {
+        client.removeChannel(realtimeChannel);
+      }
+      realtimeChannel = client
         .channel("public:live_bids")
         .on("postgres_changes", { event: "*", schema: "public", table: "live_bids" }, (payload) => {
           if (payload.eventType === "DELETE" && payload.old) {
@@ -1398,10 +1422,150 @@
     }
   });
 
-  // Init
-  renderHeaderStats();
-  renderFilterOptions();
-  syncViewButtons();
-  render();
-  initSupabaseRealtime();
+  function showLoginGate(message) {
+    el.appShell.hidden = true;
+    el.loginGate.hidden = false;
+    el.loginChecking.hidden = true;
+    if (message) {
+      el.loginError.textContent = message;
+      el.loginError.hidden = false;
+    } else {
+      el.loginError.hidden = true;
+    }
+    el.loginSubmitBtn.disabled = false;
+    el.loginSubmitBtn.textContent = "Sign In";
+    const client = getSupabaseClient();
+    if (client && realtimeChannel) {
+      client.removeChannel(realtimeChannel);
+      realtimeChannel = null;
+    }
+  }
+
+  function unlockDashboard(username) {
+    el.loginGate.hidden = true;
+    el.appShell.hidden = false;
+    if (el.authUserPill) {
+      el.authUserPill.textContent = username || "User";
+      el.authUserPill.hidden = false;
+    }
+    if (!dashboardInitialized) {
+      dashboardInitialized = true;
+      renderHeaderStats();
+      renderFilterOptions();
+      syncViewButtons();
+    }
+    render();
+    initSupabaseRealtime();
+  }
+
+  async function initAuthGate() {
+    el.togglePwBtn.addEventListener("click", () => {
+      const showing = el.loginPassword.type === "text";
+      el.loginPassword.type = showing ? "password" : "text";
+      el.togglePwBtn.textContent = showing ? "Show" : "Hide";
+    });
+
+    el.loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = el.loginUsername.value.trim();
+      const password = el.loginPassword.value;
+      if (!username || !password) {
+        showLoginGate("Please enter both username and password.");
+        return;
+      }
+
+      const client = getSupabaseClient();
+      if (!client) {
+        showLoginGate("Authentication service unavailable. Please check your internet connection.");
+        return;
+      }
+
+      el.loginError.hidden = true;
+      el.loginSubmitBtn.disabled = true;
+      el.loginSubmitBtn.textContent = "Signing in…";
+
+      try {
+        const { data, error } = await client.rpc("dashboard_login", {
+          p_username: username,
+          p_password: password,
+        });
+        if (error || !data || !data.ok) {
+          showLoginGate((data && data.error) || "Invalid username or password.");
+          el.loginPassword.value = "";
+          el.loginPassword.focus();
+          return;
+        }
+        try {
+          localStorage.setItem(SESSION_KEY, data.token);
+        } catch (_err) {
+          // ignore storage errors
+        }
+        el.loginPassword.value = "";
+        unlockDashboard(data.username);
+      } catch (_err) {
+        showLoginGate("Unable to connect to authentication server.");
+      }
+    });
+
+    el.logoutBtn.addEventListener("click", async () => {
+      let token = "";
+      try {
+        token = localStorage.getItem(SESSION_KEY) || "";
+        localStorage.removeItem(SESSION_KEY);
+      } catch (_err) {
+        // ignore storage errors
+      }
+      const client = getSupabaseClient();
+      if (client && token) {
+        try {
+          await client.rpc("dashboard_logout", { p_token: token });
+        } catch (_err) {
+          // ignore network errors during logout
+        }
+      }
+      liveBidsMap.clear();
+      el.loginUsername.value = "";
+      el.loginPassword.value = "";
+      showLoginGate("");
+    });
+
+    // Check saved session token on load
+    let savedToken = "";
+    try {
+      savedToken = localStorage.getItem(SESSION_KEY) || "";
+    } catch (_err) {
+      savedToken = "";
+    }
+    if (!savedToken) {
+      showLoginGate("");
+      return;
+    }
+
+    const client = getSupabaseClient();
+    if (!client) {
+      showLoginGate("Authentication service unavailable.");
+      return;
+    }
+
+    el.loginChecking.hidden = false;
+    try {
+      const { data, error } = await client.rpc("dashboard_verify_session", { p_token: savedToken });
+      el.loginChecking.hidden = true;
+      if (!error && data && data.valid) {
+        unlockDashboard(data.username);
+        return;
+      }
+      try {
+        localStorage.removeItem(SESSION_KEY);
+      } catch (_err) {
+        // ignore
+      }
+      showLoginGate("");
+    } catch (_err) {
+      showLoginGate("Unable to verify session. Please sign in.");
+    }
+  }
+
+  // Init (locked behind server-verified login)
+  initAuthGate();
 })();
