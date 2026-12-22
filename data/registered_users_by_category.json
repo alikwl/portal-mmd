@@ -2,24 +2,24 @@
   "summary": {
     "total_auctions": 163,
     "checked_auctions": 163,
-    "with_users": 93,
-    "empty_auctions": 70,
+    "with_users": 104,
+    "empty_auctions": 59,
     "pending_auctions": 0,
-    "total_registrations": 455,
-    "total_new_users": 12,
-    "updated_blocks": 10,
-    "unique_users": 124,
-    "generated_at": "2026-12-22T09:22:19+05:00"
+    "total_registrations": 505,
+    "total_new_users": 62,
+    "updated_blocks": 45,
+    "unique_users": 138,
+    "generated_at": "2026-12-22T14:44:26+05:00"
   },
   "categories": {
     "Limestone": {
       "category": "Limestone",
       "total_blocks": 41,
       "checked_blocks": 41,
-      "with_users": 22,
-      "empty_blocks": 19,
+      "with_users": 28,
+      "empty_blocks": 13,
       "pending_blocks": 0,
-      "total_registrations": 32,
+      "total_registrations": 45,
       "blocks": [
         {
           "auction_item_id": 4268,
@@ -104,10 +104,24 @@
           "reserved_price": 80000000,
           "area_acre": 14.928,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI2NQ%3D%3D",
-          "scrape_status": "empty",
-          "matched_text": "Empty",
-          "registered_count": 0,
-          "users": []
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "192300",
+              "registered_user": "Zabita Khan",
+              "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+              "firm_name": "KhaksarTraders",
+              "phone": "3008543368",
+              "cnic": "3710117765171",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4277,
@@ -192,10 +206,24 @@
           "reserved_price": 180000000,
           "area_acre": 89.65,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI3Mw%3D%3D",
-          "scrape_status": "empty",
-          "matched_text": "Empty",
-          "registered_count": 0,
-          "users": []
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "192300",
+              "registered_user": "Zabita Khan",
+              "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+              "firm_name": "KhaksarTraders",
+              "phone": "3008543368",
+              "cnic": "3710117765171",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4272,
@@ -207,10 +235,24 @@
           "reserved_price": 140000000,
           "area_acre": 92.16,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI3Mg%3D%3D",
-          "scrape_status": "empty",
-          "matched_text": "Empty",
-          "registered_count": 0,
-          "users": []
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "192300",
+              "registered_user": "Zabita Khan",
+              "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+              "firm_name": "KhaksarTraders",
+              "phone": "3008543368",
+              "cnic": "3710117765171",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4274,
@@ -223,8 +265,8 @@
           "area_acre": 97.27,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI3NA%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 3 / 3",
+          "registered_count": 3,
           "users": [
             {
               "index": 1,
@@ -238,6 +280,32 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "193693",
+              "registered_user": "Muhammad",
+              "firm_details": "M/S MASTER BUILDER CONSTRUCTION COMPANY | 3469059064 | 1730118884893 | Attock",
+              "firm_name": "M/S MASTER BUILDER CONSTRUCTION COMPANY",
+              "phone": "3469059064",
+              "cnic": "1730118884893",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 3,
+              "user_id": "192300",
+              "registered_user": "Zabita Khan",
+              "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+              "firm_name": "KhaksarTraders",
+              "phone": "3008543368",
+              "cnic": "3710117765171",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -297,8 +365,8 @@
           "area_acre": 63.016,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI2OQ%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
           "users": [
             {
               "index": 1,
@@ -312,6 +380,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "192262",
+              "registered_user": "Aurangzeb",
+              "firm_details": "3005059870 | 6110111935391 | Attock",
+              "firm_name": "",
+              "phone": "3005059870",
+              "cnic": "6110111935391",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -384,8 +465,8 @@
           "area_acre": 172.489,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI0Ng%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
           "users": [
             {
               "index": 1,
@@ -399,6 +480,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "193702",
+              "registered_user": "New User #193702",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -528,10 +622,37 @@
           "reserved_price": 2500000,
           "area_acre": 198.015,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDIyNg%3D%3D",
-          "scrape_status": "empty",
-          "matched_text": "Empty",
-          "registered_count": 0,
-          "users": []
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193087",
+              "registered_user": "Malak",
+              "firm_details": "Malak Saad Minerals (SMC-Private) Limited | 3359000034 | 1730191475417 | Mianwali",
+              "firm_name": "Malak Saad Minerals (SMC-Private) Limited",
+              "phone": "3359000034",
+              "cnic": "1730191475417",
+              "user_address": "Mianwali",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 2,
+              "user_id": "192673",
+              "registered_user": "Muhammad Ameer Khan",
+              "firm_details": "3006079441 | Mianwali",
+              "firm_name": "",
+              "phone": "3006079441",
+              "cnic": "",
+              "user_address": "Mianwali",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4225,
@@ -573,8 +694,8 @@
           "area_acre": 199.66,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDIyNA%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 2 / 2",
-          "registered_count": 2,
+          "matched_text": "Matched: 3 / 3",
+          "registered_count": 3,
           "users": [
             {
               "index": 1,
@@ -601,6 +722,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 3,
+              "user_id": "193700",
+              "registered_user": "New User #193700",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -643,10 +777,24 @@
           "reserved_price": 7000000,
           "area_acre": 199.66,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDIyMg%3D%3D",
-          "scrape_status": "empty",
-          "matched_text": "Empty",
-          "registered_count": 0,
-          "users": []
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193684",
+              "registered_user": "Muhammad Ashraf",
+              "firm_details": "3006071599 | Khushab",
+              "firm_name": "",
+              "phone": "3006071599",
+              "cnic": "",
+              "user_address": "Khushab",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4221,
@@ -717,10 +865,24 @@
           "reserved_price": 6000000,
           "area_acre": 199.95,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDIyMA%3D%3D",
-          "scrape_status": "empty",
-          "matched_text": "Empty",
-          "registered_count": 0,
-          "users": []
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "192796",
+              "registered_user": "Ikrash Abdullah Khan Niazi",
+              "firm_details": "3010050000 | Khushab",
+              "firm_name": "",
+              "phone": "3010050000",
+              "cnic": "",
+              "user_address": "Khushab",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4206,
@@ -1017,8 +1179,8 @@
           "area_acre": 35.05,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI0MA%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 4 / 4",
-          "registered_count": 4,
+          "matched_text": "Matched: 5 / 5",
+          "registered_count": 5,
           "users": [
             {
               "index": 1,
@@ -1029,7 +1191,7 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 250,300,000)",
               "is_new": false,
               "added_at": null
             },
@@ -1042,7 +1204,7 @@
               "phone": "3005672566",
               "cnic": "",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 250,200,000)",
               "is_new": false,
               "added_at": null
             },
@@ -1068,9 +1230,22 @@
               "phone": "3008543368",
               "cnic": "3710117765171",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 250,350,000)",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 5,
+              "user_id": "193087",
+              "registered_user": "Malak",
+              "firm_details": "Malak Saad Minerals (SMC-Private) Limited | 3359000034 | 1730191475417 | Mianwali",
+              "firm_name": "Malak Saad Minerals (SMC-Private) Limited",
+              "phone": "3359000034",
+              "cnic": "1730191475417",
+              "user_address": "Mianwali",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         }
@@ -1080,10 +1255,10 @@
       "category": "Rock Salt",
       "total_blocks": 30,
       "checked_blocks": 30,
-      "with_users": 1,
-      "empty_blocks": 29,
+      "with_users": 3,
+      "empty_blocks": 27,
       "pending_blocks": 0,
-      "total_registrations": 2,
+      "total_registrations": 5,
       "blocks": [
         {
           "auction_item_id": 4236,
@@ -1095,10 +1270,24 @@
           "reserved_price": 5500000,
           "area_acre": 479.94,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDIzNg%3D%3D",
-          "scrape_status": "empty",
-          "matched_text": "Empty",
-          "registered_count": 0,
-          "users": []
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "192406",
+              "registered_user": "SHEHRYAR WAQAR",
+              "firm_details": "ROCK AND EARTH ENTERPRISES | 3318500619 | | Rawalpindi",
+              "firm_name": "ROCK AND EARTH ENTERPRISES",
+              "phone": "3318500619",
+              "cnic": "",
+              "user_address": "Rawalpindi",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4305,
@@ -1185,10 +1374,37 @@
           "reserved_price": 20000000,
           "area_acre": 311.98,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDE5NQ%3D%3D",
-          "scrape_status": "empty",
-          "matched_text": "Empty",
-          "registered_count": 0,
-          "users": []
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193056",
+              "registered_user": "Hayat Ullah Khan",
+              "firm_details": "3453800052 | Khushab",
+              "firm_name": "",
+              "phone": "3453800052",
+              "cnic": "",
+              "user_address": "Khushab",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 2,
+              "user_id": "192431",
+              "registered_user": "Amir Zameer malik",
+              "firm_details": "3009657948 | Mianwali",
+              "firm_name": "",
+              "phone": "3009657948",
+              "cnic": "",
+              "user_address": "Mianwali",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4193,
@@ -1571,7 +1787,7 @@
       "with_users": 27,
       "empty_blocks": 0,
       "pending_blocks": 0,
-      "total_registrations": 249,
+      "total_registrations": 251,
       "blocks": [
         {
           "auction_item_id": 4326,
@@ -4124,8 +4340,8 @@
           "area_acre": 13461.26,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMxNQ%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 7 / 7",
-          "registered_count": 7,
+          "matched_text": "Matched: 8 / 8",
+          "registered_count": 8,
           "users": [
             {
               "index": 1,
@@ -4217,6 +4433,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 8,
+              "user_id": "193647",
+              "registered_user": "Khurram Shahzad Shahzad",
+              "firm_details": "3468667338 | 3840178946587 | Sargodha",
+              "firm_name": "",
+              "phone": "3468667338",
+              "cnic": "3840178946587",
+              "user_address": "Sargodha",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -4231,8 +4460,8 @@
           "area_acre": 490.13,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMxOA%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 10 / 10",
-          "registered_count": 10,
+          "matched_text": "Matched: 11 / 11",
+          "registered_count": 11,
           "users": [
             {
               "index": 1,
@@ -4256,7 +4485,7 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 38,600,000)",
               "is_new": false,
               "added_at": null
             },
@@ -4308,7 +4537,7 @@
               "phone": "3008591122",
               "cnic": "1730177917591",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 38,700,000)",
               "is_new": false,
               "added_at": null
             },
@@ -4347,7 +4576,7 @@
               "phone": "3030141737",
               "cnic": "3540479296225",
               "user_address": "Lahore",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 37,900,000)",
               "is_new": false,
               "added_at": null
             },
@@ -4363,6 +4592,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 11,
+              "user_id": "193647",
+              "registered_user": "Khurram Shahzad Shahzad",
+              "firm_details": "3468667338 | 3840178946587 | Sargodha",
+              "firm_name": "",
+              "phone": "3468667338",
+              "cnic": "3840178946587",
+              "user_address": "Sargodha",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -5251,7 +5493,7 @@
       "with_users": 15,
       "empty_blocks": 0,
       "pending_blocks": 0,
-      "total_registrations": 101,
+      "total_registrations": 108,
       "blocks": [
         {
           "auction_item_id": 4316,
@@ -5264,8 +5506,8 @@
           "area_acre": 483.471,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMxNg%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 3 / 3",
-          "registered_count": 3,
+          "matched_text": "Matched: 5 / 5",
+          "registered_count": 5,
           "users": [
             {
               "index": 1,
@@ -5289,7 +5531,7 @@
               "phone": "3049944335",
               "cnic": "3740676219451",
               "user_address": "Attock",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 10,550,000)",
               "is_new": false,
               "added_at": null
             },
@@ -5305,6 +5547,32 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 4,
+              "user_id": "192269",
+              "registered_user": "ziaullah",
+              "firm_details": "ZIAULLAH | 3086892752 | 3610382687773 | Khanewal",
+              "firm_name": "ZIAULLAH",
+              "phone": "3086892752",
+              "cnic": "3610382687773",
+              "user_address": "Khanewal",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 5,
+              "user_id": "192268",
+              "registered_user": "Muhammad Sahil Khan",
+              "firm_details": "3028999542 | Attock",
+              "firm_name": "",
+              "phone": "3028999542",
+              "cnic": "",
+              "user_address": "Attock",
+              "bid_status": "Bid Placed (Rs. 550,000)",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -6084,8 +6352,8 @@
           "area_acre": 14723.5,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI5Ng%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 8 / 8",
-          "registered_count": 8,
+          "matched_text": "Matched: 9 / 9",
+          "registered_count": 9,
           "users": [
             {
               "index": 1,
@@ -6190,6 +6458,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 9,
+              "user_id": "193647",
+              "registered_user": "Khurram Shahzad Shahzad",
+              "firm_details": "3468667338 | 3840178946587 | Sargodha",
+              "firm_name": "",
+              "phone": "3468667338",
+              "cnic": "3840178946587",
+              "user_address": "Sargodha",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -6324,8 +6605,8 @@
           "area_acre": 445.98,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMyMg%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 5 / 5",
-          "registered_count": 5,
+          "matched_text": "Matched: 7 / 7",
+          "registered_count": 7,
           "users": [
             {
               "index": 1,
@@ -6336,7 +6617,7 @@
               "phone": "3000047265",
               "cnic": "3830244766175",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 1,850,000)",
               "is_new": false,
               "added_at": null
             },
@@ -6362,7 +6643,7 @@
               "phone": "3006084237",
               "cnic": "3830250434377",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 1,950,000)",
               "is_new": false,
               "added_at": null
             },
@@ -6375,7 +6656,7 @@
               "phone": "3036002833",
               "cnic": "3830258489049",
               "user_address": "Mianwali",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 1,900,000)",
               "is_new": false,
               "added_at": null
             },
@@ -6391,6 +6672,32 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 6,
+              "user_id": "192333",
+              "registered_user": "Shukat Hayat",
+              "firm_details": "3056028182 | Bhakkar",
+              "firm_name": "",
+              "phone": "3056028182",
+              "cnic": "",
+              "user_address": "Bhakkar",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 7,
+              "user_id": "192415",
+              "registered_user": "Ahmad Ali",
+              "firm_details": "3005505448 | 3740581657809 | Multan",
+              "firm_name": "",
+              "phone": "3005505448",
+              "cnic": "3740581657809",
+              "user_address": "Multan",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -6405,8 +6712,8 @@
           "area_acre": 490.58,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMxOQ%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 2 / 2",
-          "registered_count": 2,
+          "matched_text": "Matched: 4 / 4",
+          "registered_count": 4,
           "users": [
             {
               "index": 1,
@@ -6430,9 +6737,35 @@
               "phone": "3465503675",
               "cnic": "3830284493529",
               "user_address": "Chakwal",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 4,050,000)",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 3,
+              "user_id": "192333",
+              "registered_user": "Shukat Hayat",
+              "firm_details": "3056028182 | Bhakkar",
+              "firm_name": "",
+              "phone": "3056028182",
+              "cnic": "",
+              "user_address": "Bhakkar",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 4,
+              "user_id": "193647",
+              "registered_user": "Khurram Shahzad Shahzad",
+              "firm_details": "3468667338 | 3840178946587 | Sargodha",
+              "firm_name": "",
+              "phone": "3468667338",
+              "cnic": "3840178946587",
+              "user_address": "Sargodha",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -6815,7 +7148,7 @@
       "with_users": 11,
       "empty_blocks": 1,
       "pending_blocks": 0,
-      "total_registrations": 43,
+      "total_registrations": 46,
       "blocks": [
         {
           "auction_item_id": 4314,
@@ -7055,8 +7388,8 @@
           "area_acre": 15201.87,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMwNw%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
           "users": [
             {
               "index": 1,
@@ -7070,6 +7403,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "192866",
+              "registered_user": "Raees Khan",
+              "firm_details": "3003664824 | Chakwal",
+              "firm_name": "",
+              "phone": "3003664824",
+              "cnic": "",
+              "user_address": "Chakwal",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -7128,8 +7474,8 @@
           "area_acre": 5985.51,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI3OQ%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
           "users": [
             {
               "index": 1,
@@ -7143,6 +7489,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "192188",
+              "registered_user": "Muhammad Tahir",
+              "firm_details": "3336464062 | 3210394605971 | Dera Ghazi Khan",
+              "firm_name": "",
+              "phone": "3336464062",
+              "cnic": "3210394605971",
+              "user_address": "Dera Ghazi Khan",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -7157,8 +7516,8 @@
           "area_acre": 29032.157,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI5NQ%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 2 / 2",
-          "registered_count": 2,
+          "matched_text": "Matched: 3 / 3",
+          "registered_count": 3,
           "users": [
             {
               "index": 1,
@@ -7182,9 +7541,22 @@
               "phone": "3315345025",
               "cnic": "3210209393287",
               "user_address": "Dera Ghazi Khan",
-              "bid_status": "No Bid Yet",
+              "bid_status": "Bid Placed (Rs. 15,050,000)",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 3,
+              "user_id": "193647",
+              "registered_user": "Khurram Shahzad Shahzad",
+              "firm_details": "3468667338 | 3840178946587 | Sargodha",
+              "firm_name": "",
+              "phone": "3468667338",
+              "cnic": "3840178946587",
+              "user_address": "Sargodha",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -7576,7 +7948,7 @@
       "with_users": 10,
       "empty_blocks": 1,
       "pending_blocks": 0,
-      "total_registrations": 14,
+      "total_registrations": 20,
       "blocks": [
         {
           "auction_item_id": 4317,
@@ -7673,8 +8045,8 @@
           "area_acre": 492.98,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI5NA%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
           "users": [
             {
               "index": 1,
@@ -7688,6 +8060,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "192188",
+              "registered_user": "Muhammad Tahir",
+              "firm_details": "3336464062 | 3210394605971 | Dera Ghazi Khan",
+              "firm_name": "",
+              "phone": "3336464062",
+              "cnic": "3210394605971",
+              "user_address": "Dera Ghazi Khan",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -7702,8 +8087,8 @@
           "area_acre": 456.53,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI5Mg%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
           "users": [
             {
               "index": 1,
@@ -7717,6 +8102,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "192188",
+              "registered_user": "Muhammad Tahir",
+              "firm_details": "3336464062 | 3210394605971 | Dera Ghazi Khan",
+              "firm_name": "",
+              "phone": "3336464062",
+              "cnic": "3210394605971",
+              "user_address": "Dera Ghazi Khan",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -7815,8 +8213,8 @@
           "area_acre": 487.1,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI4OQ%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
           "users": [
             {
               "index": 1,
@@ -7830,6 +8228,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "192188",
+              "registered_user": "Muhammad Tahir",
+              "firm_details": "3336464062 | 3210394605971 | Dera Ghazi Khan",
+              "firm_name": "",
+              "phone": "3336464062",
+              "cnic": "3210394605971",
+              "user_address": "Dera Ghazi Khan",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -7844,8 +8255,8 @@
           "area_acre": 485.87,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI4OA%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
           "users": [
             {
               "index": 1,
@@ -7859,6 +8270,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "192188",
+              "registered_user": "Muhammad Tahir",
+              "firm_details": "3336464062 | 3210394605971 | Dera Ghazi Khan",
+              "firm_name": "",
+              "phone": "3336464062",
+              "cnic": "3210394605971",
+              "user_address": "Dera Ghazi Khan",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -7873,8 +8297,8 @@
           "area_acre": 410.19,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI4Nw%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
           "users": [
             {
               "index": 1,
@@ -7888,6 +8312,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "192188",
+              "registered_user": "Muhammad Tahir",
+              "firm_details": "3336464062 | 3210394605971 | Dera Ghazi Khan",
+              "firm_name": "",
+              "phone": "3336464062",
+              "cnic": "3210394605971",
+              "user_address": "Dera Ghazi Khan",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -7917,8 +8354,8 @@
           "area_acre": 499.15,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMwMQ%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
           "users": [
             {
               "index": 1,
@@ -7932,6 +8369,19 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "193647",
+              "registered_user": "Khurram Shahzad Shahzad",
+              "firm_details": "3468667338 | 3840178946587 | Sargodha",
+              "firm_name": "",
+              "phone": "3468667338",
+              "cnic": "3840178946587",
+              "user_address": "Sargodha",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         }
@@ -8027,10 +8477,10 @@
       "category": "Iron Ore",
       "total_blocks": 5,
       "checked_blocks": 5,
-      "with_users": 1,
-      "empty_blocks": 4,
+      "with_users": 2,
+      "empty_blocks": 3,
       "pending_blocks": 0,
-      "total_registrations": 1,
+      "total_registrations": 5,
       "blocks": [
         {
           "auction_item_id": 4250,
@@ -8043,8 +8493,8 @@
           "area_acre": 288.76,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI1MA%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 3 / 3",
+          "registered_count": 3,
           "users": [
             {
               "index": 1,
@@ -8058,6 +8508,32 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "193699",
+              "registered_user": "New User #193699",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 3,
+              "user_id": "192283",
+              "registered_user": "KARAMAT ULLAH",
+              "firm_details": "Bismillah Petrolium Service | 3216891752 | 3610322607833 | Khanewal",
+              "firm_name": "Bismillah Petrolium Service",
+              "phone": "3216891752",
+              "cnic": "3610322607833",
+              "user_address": "Khanewal",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -8101,10 +8577,37 @@
           "reserved_price": 8000000,
           "area_acre": 286.07,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDIzMA%3D%3D",
-          "scrape_status": "empty",
-          "matched_text": "Empty",
-          "registered_count": 0,
-          "users": []
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193644",
+              "registered_user": "mahammad abubaker khan",
+              "firm_details": "3049944335 | 3740676219451 | Attock",
+              "firm_name": "",
+              "phone": "3049944335",
+              "cnic": "3740676219451",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 2,
+              "user_id": "193063",
+              "registered_user": "Umer Khan Khan",
+              "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+              "firm_name": "UMER KHAN VENTURES SMC PVT LTD",
+              "phone": "3008555529",
+              "cnic": "3740695298129",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4203,
@@ -8130,7 +8633,7 @@
       "with_users": 3,
       "empty_blocks": 1,
       "pending_blocks": 0,
-      "total_registrations": 10,
+      "total_registrations": 16,
       "blocks": [
         {
           "auction_item_id": 4306,
@@ -8158,8 +8661,8 @@
           "area_acre": 157.56,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDE5OA%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 4 / 4",
-          "registered_count": 4,
+          "matched_text": "Matched: 8 / 8",
+          "registered_count": 8,
           "users": [
             {
               "index": 1,
@@ -8212,6 +8715,58 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 5,
+              "user_id": "192673",
+              "registered_user": "Muhammad Ameer Khan",
+              "firm_details": "3006079441 | Mianwali",
+              "firm_name": "",
+              "phone": "3006079441",
+              "cnic": "",
+              "user_address": "Mianwali",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 6,
+              "user_id": "192668",
+              "registered_user": "New User #192668",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 7,
+              "user_id": "193700",
+              "registered_user": "New User #193700",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 8,
+              "user_id": "193146",
+              "registered_user": "Munir Ul Hassan",
+              "firm_details": "Mining and Quarrying | 3005471486 | | Mianwali",
+              "firm_name": "Mining and Quarrying",
+              "phone": "3005471486",
+              "cnic": "",
+              "user_address": "Mianwali",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -8226,8 +8781,8 @@
           "area_acre": 215.89,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDE5Nw%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 5 / 5",
-          "registered_count": 5,
+          "matched_text": "Matched: 7 / 7",
+          "registered_count": 7,
           "users": [
             {
               "index": 1,
@@ -8293,6 +8848,32 @@
               "bid_status": "No Bid Yet",
               "is_new": true,
               "added_at": "2026-12-21T12:14:24+05:00"
+            },
+            {
+              "index": 6,
+              "user_id": "193700",
+              "registered_user": "New User #193700",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 7,
+              "user_id": "193146",
+              "registered_user": "Munir Ul Hassan",
+              "firm_details": "Mining and Quarrying | 3005471486 | | Mianwali",
+              "firm_name": "Mining and Quarrying",
+              "phone": "3005471486",
+              "cnic": "",
+              "user_address": "Mianwali",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -8334,7 +8915,7 @@
       "with_users": 1,
       "empty_blocks": 3,
       "pending_blocks": 0,
-      "total_registrations": 1,
+      "total_registrations": 3,
       "blocks": [
         {
           "auction_item_id": 4308,
@@ -8377,8 +8958,8 @@
           "area_acre": 90.59,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMxMQ%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 3 / 3",
+          "registered_count": 3,
           "users": [
             {
               "index": 1,
@@ -8392,6 +8973,32 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "193654",
+              "registered_user": "Naeem Khan Niazi",
+              "firm_details": "3000900095 | Sargodha",
+              "firm_name": "",
+              "phone": "3000900095",
+              "cnic": "",
+              "user_address": "Sargodha",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 3,
+              "user_id": "193647",
+              "registered_user": "Khurram Shahzad Shahzad",
+              "firm_details": "3468667338 | 3840178946587 | Sargodha",
+              "firm_name": "",
+              "phone": "3468667338",
+              "cnic": "3840178946587",
+              "user_address": "Sargodha",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -8460,7 +9067,7 @@
       "with_users": 2,
       "empty_blocks": 0,
       "pending_blocks": 0,
-      "total_registrations": 2,
+      "total_registrations": 4,
       "blocks": [
         {
           "auction_item_id": 4312,
@@ -8473,8 +9080,8 @@
           "area_acre": -1492.76,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMxMg%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
+          "matched_text": "Matched: 3 / 3",
+          "registered_count": 3,
           "users": [
             {
               "index": 1,
@@ -8488,6 +9095,32 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            },
+            {
+              "index": 2,
+              "user_id": "192319",
+              "registered_user": "Behram Khan",
+              "firm_details": "3009796963 | Attock",
+              "firm_name": "",
+              "phone": "3009796963",
+              "cnic": "",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 3,
+              "user_id": "193647",
+              "registered_user": "Khurram Shahzad Shahzad",
+              "firm_details": "3468667338 | 3840178946587 | Sargodha",
+              "firm_name": "",
+              "phone": "3468667338",
+              "cnic": "3840178946587",
+              "user_address": "Sargodha",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
             }
           ]
         },
@@ -8526,10 +9159,10 @@
       "category": "Silica Sand",
       "total_blocks": 2,
       "checked_blocks": 2,
-      "with_users": 0,
-      "empty_blocks": 2,
+      "with_users": 1,
+      "empty_blocks": 1,
       "pending_blocks": 0,
-      "total_registrations": 0,
+      "total_registrations": 1,
       "blocks": [
         {
           "auction_item_id": 4194,
@@ -8541,10 +9174,24 @@
           "reserved_price": 3000000,
           "area_acre": 299.72,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDE5NA%3D%3D",
-          "scrape_status": "empty",
-          "matched_text": "Empty",
-          "registered_count": 0,
-          "users": []
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193003",
+              "registered_user": "Malik Ahsan Mehmood",
+              "firm_details": "3000580356 | Khushab",
+              "firm_name": "",
+              "phone": "3000580356",
+              "cnic": "",
+              "user_address": "Khushab",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4202,
@@ -8567,10 +9214,10 @@
       "category": "Bauxite",
       "total_blocks": 1,
       "checked_blocks": 1,
-      "with_users": 0,
-      "empty_blocks": 1,
+      "with_users": 1,
+      "empty_blocks": 0,
       "pending_blocks": 0,
-      "total_registrations": 0,
+      "total_registrations": 1,
       "blocks": [
         {
           "auction_item_id": 4237,
@@ -8582,10 +9229,24 @@
           "reserved_price": 5000000,
           "area_acre": 218.03,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDIzNw%3D%3D",
-          "scrape_status": "empty",
-          "matched_text": "Empty",
-          "registered_count": 0,
-          "users": []
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "192406",
+              "registered_user": "SHEHRYAR WAQAR",
+              "firm_details": "ROCK AND EARTH ENTERPRISES | 3318500619 | | Rawalpindi",
+              "firm_name": "ROCK AND EARTH ENTERPRISES",
+              "phone": "3318500619",
+              "cnic": "",
+              "user_address": "Rawalpindi",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
         }
       ]
     },
