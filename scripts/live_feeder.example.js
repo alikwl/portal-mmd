@@ -2,9 +2,9 @@
 // HOW TO USE (takes 5 seconds):
 // 1. Open any logged-in tab on https://mmdeauction.punjab.gov.pk
 // 2. Press F12 -> Console -> paste this entire script -> press Enter
-// 3. It polls today's live auctions every 6 seconds and pushes ONLY live bid updates to Supabase!
+// 3. Keep this tab open (it checks all 69 auctions for 2026-12-22 every 6s and pushes ONLY changes!)
 //    (Your mmdeauction authToken NEVER leaves your browser tab.)
-// 4. To stop anytime, type:  stopLiveFeeder()
+//    Helpers:  liveFeederStatus()   |   stopLiveFeeder()
 //
 // NOTE: Replace YOUR_FEEDER_KEY below with your private feeder key (or use scripts/live_feeder.local.js).
 
@@ -13,8 +13,10 @@
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jo5jAMqOHRpnJqNTV0fnPQ_eqqtrGU4";
   const FEEDER_KEY = "YOUR_FEEDER_KEY"; // Replace with private feeder key
   const TARGET_DATE = "2026-12-22"; // Options: "2026-12-21" | "2026-12-22" | "2026-12-23" | "2026-12-24" | "all"
-  const POLL_MS = 5000;
-  const CONCURRENCY = 6;
+  const POLL_MS = 6000;
+  const CONCURRENCY = 8;
+  const FETCH_TIMEOUT_MS = 12000;
+  const PUSH_BATCH_SIZE = 25;
   // Change-only mode: NEVER spam Supabase when nothing changed (0 writes on idle cycles!)
 
   const IDS_BY_DATE = {
@@ -28,22 +30,26 @@
     : (IDS_BY_DATE[TARGET_DATE] || []);
 
   if (!TARGET_IDS.length) {
-    console.error("Invalid TARGET_DATE:", TARGET_DATE);
+    console.error("[LiveFeeder] Invalid TARGET_DATE:", TARGET_DATE);
     return;
   }
   if (!FEEDER_KEY || FEEDER_KEY === "YOUR_FEEDER_KEY") {
-    console.error("Set FEEDER_KEY before running.");
+    console.error("[LiveFeeder] Set FEEDER_KEY before running.");
     return;
   }
 
-  // Stop any previous running feeder cleanly
   if (typeof window.stopLiveFeeder === "function") {
     window.stopLiveFeeder();
   }
 
   let running = true;
   let timerId = null;
+  let totalCycles = 0;
   let totalPushed = 0;
+  let lastOkCount = 0;
+  let lastErrCount = 0;
+  let lastActiveBlocks = 0;
+  let lastCycleAt = null;
   const lastHashById = new Map();
 
   window.stopLiveFeeder = () => {
@@ -51,6 +57,18 @@
     if (timerId) clearTimeout(timerId);
     console.log("[LiveFeeder] Stopped.");
   };
+
+  window.liveFeederStatus = () => ({
+    running,
+    targetDate: TARGET_DATE,
+    totalTargets: TARGET_IDS.length,
+    totalCycles,
+    totalPushed,
+    lastOkCount,
+    lastErrCount,
+    lastActiveBlocks,
+    lastCycleAt,
+  });
 
   function getAuthHeader() {
     const raw = localStorage.getItem("authToken") || "";
@@ -69,18 +87,39 @@
     }));
   }
 
+  async function fetchWithTimeout(url, options, timeoutMs) {
+    if (typeof AbortController !== "function") {
+      return fetch(url, options);
+    }
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      return await fetch(url, Object.assign({}, options, { signal: ctrl.signal }));
+    } finally {
+      clearTimeout(tid);
+    }
+  }
+
   async function fetchOne(id, authHeader) {
-    const res = await fetch("/eauction-web/backend/public/api/eauction/auction-new-item-detail", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: authHeader },
-      body: JSON.stringify({ id: String(id), user_type: "bidder" }),
-    });
+    const res = await fetchWithTimeout(
+      "/eauction-web/backend/public/api/eauction/auction-new-item-detail",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: authHeader },
+        body: JSON.stringify({ id: String(id), user_type: "bidder" }),
+      },
+      FETCH_TIMEOUT_MS
+    );
     if (res.status === 401) {
       const err = new Error("UNAUTHORIZED");
       err.code = 401;
       throw err;
     }
-    if (!res.ok) throw new Error("HTTP " + res.status);
+    if (!res.ok) {
+      const err = new Error("HTTP " + res.status);
+      err.code = res.status;
+      throw err;
+    }
     const json = await res.json();
     const item = (json && json.data && json.data.item) || {};
     const auction = (json && json.data && json.data.auction) || {};
@@ -104,27 +143,37 @@
   }
 
   async function pushRows(rows) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/upsert_live_bids`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_PUBLISHABLE_KEY,
-        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-      },
-      body: JSON.stringify({ p_key: FEEDER_KEY, p_rows: rows }),
-    });
-    if (!res.ok) {
-      const txt = await res.text();
-      throw new Error(`Supabase RPC failed (${res.status}): ${txt}`);
+    let written = 0;
+    for (let i = 0; i < rows.length; i += PUSH_BATCH_SIZE) {
+      const batch = rows.slice(i, i + PUSH_BATCH_SIZE);
+      const res = await fetchWithTimeout(
+        `${SUPABASE_URL}/rest/v1/rpc/upsert_live_bids`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          },
+          body: JSON.stringify({ p_key: FEEDER_KEY, p_rows: batch }),
+        },
+        FETCH_TIMEOUT_MS
+      );
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`Supabase RPC failed (${res.status}): ${txt}`);
+      }
+      const n = await res.json();
+      written += Number(n || 0);
     }
-    return await res.json();
+    return written;
   }
 
   async function cycle() {
     if (!running) return;
     const authHeader = getAuthHeader();
     if (!authHeader) {
-      console.warn("[LiveFeeder] Logged out! Please log back in — retrying in 10s...");
+      console.warn("[LiveFeeder] Logged out on this tab! Please log in on mmdeauction.punjab.gov.pk — retrying in 10s...");
       timerId = setTimeout(cycle, 10000);
       return;
     }
@@ -132,6 +181,8 @@
     const t0 = performance.now();
     const fetched = [];
     let unauth = false;
+    let errCount = 0;
+    let sampleErr = "";
 
     for (let i = 0; i < TARGET_IDS.length; i += CONCURRENCY) {
       if (!running) return;
@@ -140,12 +191,18 @@
         chunk.map((id) =>
           fetchOne(id, authHeader)
             .then((value) => ({ ok: true, value }))
-            .catch((reason) => ({ ok: false, reason }))
+            .catch((reason) => ({ ok: false, id, reason }))
         )
       );
       for (const s of settled) {
-        if (s.ok) fetched.push(s.value);
-        else if (s.reason && s.reason.code === 401) unauth = true;
+        if (s.ok) {
+          fetched.push(s.value);
+        } else if (s.reason && s.reason.code === 401) {
+          unauth = true;
+        } else {
+          errCount += 1;
+          if (!sampleErr) sampleErr = `ID ${s.id}: ${(s.reason && s.reason.message) || s.reason}`;
+        }
       }
       if (unauth) break;
     }
@@ -177,17 +234,26 @@
 
     const activeBids = fetched.filter((r) => r.no_of_bids > 0 || r.max_bid > 0).length;
     const ms = Math.round(performance.now() - t0);
+    totalCycles += 1;
+    lastOkCount = fetched.length;
+    lastErrCount = errCount;
+    lastActiveBlocks = activeBids;
+    lastCycleAt = new Date().toLocaleTimeString();
+
+    if (errCount > 0) {
+      console.warn(`[${lastCycleAt}] ${errCount} fetch error(s) — e.g. ${sampleErr}`);
+    }
 
     try {
       if (changed.length > 0) {
-        await pushRows(changed);
-        totalPushed += changed.length;
+        const written = await pushRows(changed);
+        totalPushed += written;
         console.log(
-          `[${new Date().toLocaleTimeString()}] LIVE UPDATE! Pushed ${changed.length} changed row(s) | total pushed: ${totalPushed} | ${activeBids} active blocks`
+          `[${lastCycleAt}] LIVE UPDATE! Checked ${fetched.length}/${TARGET_IDS.length} (${ms}ms) | pushed ${written}/${changed.length} changed | ${activeBids} active blocks | total writes: ${totalPushed}`
         );
       } else {
         console.log(
-          `[${new Date().toLocaleTimeString()}] Checked ${fetched.length}/${TARGET_IDS.length} (${ms}ms) — no new bids (0 Supabase writes)`
+          `[${lastCycleAt}] Checked ${fetched.length}/${TARGET_IDS.length} (${ms}ms) | ${activeBids} active blocks — no new bids (0 Supabase writes)`
         );
       }
     } catch (e) {
@@ -198,6 +264,9 @@
     if (running) timerId = setTimeout(cycle, POLL_MS);
   }
 
-  console.log(`[LiveFeeder] Starting for ${TARGET_DATE} (${TARGET_IDS.length} auctions, every ${POLL_MS / 1000}s). Run stopLiveFeeder() to stop.`);
+  console.log(
+    `%c[LiveFeeder] Started for ${TARGET_DATE} (${TARGET_IDS.length} auctions, every ${POLL_MS / 1000}s). Commands: liveFeederStatus() | stopLiveFeeder()`,
+    "color:#059669;font-weight:bold"
+  );
   cycle();
 })();
