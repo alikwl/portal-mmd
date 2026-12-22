@@ -1,15 +1,15 @@
 {
   "summary": {
-    "total_auctions": 162,
-    "checked_auctions": 162,
-    "with_users": 92,
+    "total_auctions": 163,
+    "checked_auctions": 163,
+    "with_users": 93,
     "empty_auctions": 70,
     "pending_auctions": 0,
-    "total_registrations": 454,
-    "total_new_users": 11,
-    "updated_blocks": 9,
+    "total_registrations": 455,
+    "total_new_users": 12,
+    "updated_blocks": 10,
     "unique_users": 124,
-    "generated_at": "2026-12-21T12:14:30+05:00"
+    "generated_at": "2026-12-22T09:22:19+05:00"
   },
   "categories": {
     "Limestone": {
@@ -8453,6 +8453,75 @@
         }
       ]
     },
+    "Sandstone": {
+      "category": "Sandstone",
+      "total_blocks": 2,
+      "checked_blocks": 2,
+      "with_users": 2,
+      "empty_blocks": 0,
+      "pending_blocks": 0,
+      "total_registrations": 2,
+      "blocks": [
+        {
+          "auction_item_id": 4312,
+          "uidd": "1743-2026-3766",
+          "block_name": "Dheri Rai Ditta-2",
+          "address": "Fetahjang",
+          "district": "Attock",
+          "raw_mineral": "Sandstone",
+          "reserved_price": 12000000,
+          "area_acre": -1492.76,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMxMg%3D%3D",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193644",
+              "registered_user": "mahammad abubaker khan",
+              "firm_details": "3049944335 | 3740676219451 | Attock",
+              "firm_name": "",
+              "phone": "3049944335",
+              "cnic": "3740676219451",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": false,
+              "added_at": null
+            }
+          ]
+        },
+        {
+          "auction_item_id": 4356,
+          "uidd": "9815-2026-3812",
+          "block_name": "Sandstone Dhok Amrila-1",
+          "address": "near Amrila Tehsil Choa Saiden Shah",
+          "district": "Chakwal",
+          "raw_mineral": "Sandstone",
+          "reserved_price": 2500000,
+          "area_acre": 181.66,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM1Ng%3D%3D",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193647",
+              "registered_user": "Khurram Shahzad Shahzad",
+              "firm_details": "3468667338 | 3840178946587 | Sargodha",
+              "firm_name": "",
+              "phone": "3468667338",
+              "cnic": "3840178946587",
+              "user_address": "Sargodha",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-22T09:22:18+05:00"
+            }
+          ]
+        }
+      ]
+    },
     "Silica Sand": {
       "category": "Silica Sand",
       "total_blocks": 2,
@@ -8569,46 +8638,6 @@
           "matched_text": "Empty",
           "registered_count": 0,
           "users": []
-        }
-      ]
-    },
-    "Sandstone": {
-      "category": "Sandstone",
-      "total_blocks": 1,
-      "checked_blocks": 1,
-      "with_users": 1,
-      "empty_blocks": 0,
-      "pending_blocks": 0,
-      "total_registrations": 1,
-      "blocks": [
-        {
-          "auction_item_id": 4312,
-          "uidd": "1743-2026-3766",
-          "block_name": "Dheri Rai Ditta-2",
-          "address": "Fetahjang",
-          "district": "Attock",
-          "raw_mineral": "Sandstone",
-          "reserved_price": 12000000,
-          "area_acre": -1492.76,
-          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDMxMg%3D%3D",
-          "scrape_status": "has_users",
-          "matched_text": "Matched: 1 / 1",
-          "registered_count": 1,
-          "users": [
-            {
-              "index": 1,
-              "user_id": "193644",
-              "registered_user": "mahammad abubaker khan",
-              "firm_details": "3049944335 | 3740676219451 | Attock",
-              "firm_name": "",
-              "phone": "3049944335",
-              "cnic": "3740676219451",
-              "user_address": "Attock",
-              "bid_status": "No Bid Yet",
-              "is_new": false,
-              "added_at": null
-            }
-          ]
         }
       ]
     }

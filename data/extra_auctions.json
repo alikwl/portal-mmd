@@ -1,0 +1,29 @@
+{
+  "auctions": [
+    {
+      "auction_item_id": 4356,
+      "encoded_item_id": "NDM1Ng%3D%3D",
+      "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM1Ng%3D%3D",
+      "auction_id": 3812,
+      "uidd": "9815-2026-3812",
+      "scheme_id": 1582,
+      "unique_id": "Mines-2539992",
+      "auction_name": "1st round of E-Auction of Sand Stone, Dhok Amrila, District Chakwal",
+      "block_name": "Sandstone Dhok Amrila-1",
+      "address": "near Amrila Tehsil Choa Saiden Shah",
+      "district": "Chakwal",
+      "division": "Chakwal",
+      "raw_mineral": "Sandstone",
+      "category": "Sandstone",
+      "mineral_type": "Minor Minerals",
+      "reserved_price": 2500000,
+      "area_acre": 181.66,
+      "deposit_ratio": "1/6",
+      "initial_deposit_amount": 416667,
+      "start_date_time": "2026-12-22 09:00:00",
+      "end_date_time": "2026-12-22 17:00:00",
+      "participant_challan_last_date": "2026-12-21",
+      "auction_status": "Published"
+    }
+  ]
+}

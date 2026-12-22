@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE_JSON_FILES = [ROOT / "100links.json", ROOT / "62 links.json", ROOT / "70 links.json"]
 DATA_DIR = ROOT / "data"
 MASTER_JSON = DATA_DIR / "auctions_master.json"
+EXTRA_AUCTIONS_JSON = DATA_DIR / "extra_auctions.json"
 SCRAPED_JSON = DATA_DIR / "registered_users.json"
 BY_CATEGORY_JSON = DATA_DIR / "registered_users_by_category.json"
 DATA_JS = DATA_DIR / "registered_data.js"
@@ -391,6 +392,11 @@ def main() -> None:
         source_data = json.loads(src.read_text(encoding="utf-8"))
         for item in extract_master_auctions(source_data):
             master_by_id[int(item["auction_item_id"])] = item
+    if EXTRA_AUCTIONS_JSON.exists():
+        extra_data = json.loads(EXTRA_AUCTIONS_JSON.read_text(encoding="utf-8"))
+        for item in extra_data.get("auctions", []):
+            if item.get("auction_item_id") is not None:
+                master_by_id[int(item["auction_item_id"])] = item
     master = sorted(
         master_by_id.values(),
         key=lambda item: (item["category"], item["district"], item["block_name"]),

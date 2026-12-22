@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Punjab Mines E-Auction — Live Portal</title>
-  <link rel="stylesheet" href="styles.css?v=20261221w" />
+  <link rel="stylesheet" href="styles.css?v=20261222a" />
 </head>
 <body>
   <!-- Login Gate -->
@@ -25,7 +25,7 @@
       <div class="login-brand">
         <div class="login-eyebrow">Punjab Mines &amp; Minerals</div>
         <h2>E-Auction Live Portal</h2>
-        <p class="login-sub">Sign in to access all 162 auction blocks, registered bidders, and real-time bids.</p>
+        <p class="login-sub">Sign in to access all 163 auction blocks, registered bidders, and real-time bids.</p>
       </div>
       <form id="loginForm" class="login-form" autocomplete="on">
         <div class="login-field">
@@ -82,20 +82,7 @@
     <section id="kpiGrid" class="kpi-grid" aria-label="Summary metrics"></section>
 
     <section class="controls-panel" aria-label="Search and filter controls">
-      <div class="controls-row">
-        <div class="search-wrap">
-          <input
-            id="searchInput"
-            class="search-input"
-            type="search"
-            placeholder="Search block, address, district, user, phone…"
-            autocomplete="off"
-          />
-          <button id="clearSearchBtn" class="clear-search-btn" type="button" aria-label="Clear search" hidden>×</button>
-        </div>
-
-        <select id="districtSelect" class="select-control" aria-label="Filter by district"></select>
-
+      <div class="action-pills-row" role="group" aria-label="Quick live views">
         <button id="todayOnlyBtn" class="btn btn-today" type="button" aria-pressed="false">Today Only</button>
 
         <button id="runningNowBtn" class="btn btn-running" type="button" aria-pressed="false">
@@ -117,6 +104,21 @@
           <span class="fav-btn-star" aria-hidden="true">★</span>
           <span id="favoritesBtnText">Favorites</span>
         </button>
+      </div>
+
+      <div class="filters-row">
+        <div class="search-wrap">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Search block, address, district, user, phone…"
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="clear-search-btn" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+
+        <select id="districtSelect" class="select-control" aria-label="Filter by district"></select>
 
         <select id="dateSelect" class="select-control" aria-label="Filter by bidding date"></select>
 
@@ -234,8 +236,8 @@
   </div><!-- /#appShell -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="data/live_config.js?v=20261221w"></script>
-  <script src="data/registered_data.js?v=20261221w"></script>
-  <script src="app.js?v=20261221w"></script>
+  <script src="data/live_config.js?v=20261222a"></script>
+  <script src="data/registered_data.js?v=20261222a"></script>
+  <script src="app.js?v=20261222a"></script>
 </body>
 </html>
