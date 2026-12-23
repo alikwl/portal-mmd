@@ -1,25 +1,25 @@
 {
   "summary": {
-    "total_auctions": 164,
-    "checked_auctions": 164,
-    "with_users": 105,
-    "empty_auctions": 59,
+    "total_auctions": 177,
+    "checked_auctions": 177,
+    "with_users": 114,
+    "empty_auctions": 63,
     "pending_auctions": 0,
-    "total_registrations": 515,
-    "total_new_users": 72,
-    "updated_blocks": 46,
-    "unique_users": 145,
-    "generated_at": "2026-12-23T13:33:33+05:00"
+    "total_registrations": 533,
+    "total_new_users": 90,
+    "updated_blocks": 55,
+    "unique_users": 151,
+    "generated_at": "2026-12-23T18:22:00+05:00"
   },
   "categories": {
     "Limestone": {
       "category": "Limestone",
-      "total_blocks": 41,
-      "checked_blocks": 41,
-      "with_users": 28,
-      "empty_blocks": 13,
+      "total_blocks": 54,
+      "checked_blocks": 54,
+      "with_users": 37,
+      "empty_blocks": 17,
       "pending_blocks": 0,
-      "total_registrations": 45,
+      "total_registrations": 62,
       "blocks": [
         {
           "auction_item_id": 4268,
@@ -47,6 +47,48 @@
               "bid_status": "No Bid Yet",
               "is_new": false,
               "added_at": null
+            }
+          ]
+        },
+        {
+          "auction_item_id": 4369,
+          "uidd": "1743-2026-3822",
+          "block_name": "Bura-6 (R)",
+          "address": "Bura",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 7000000,
+          "area_acre": 75.2,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM2OQ%3D%3D",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193063",
+              "registered_user": "Umer Khan Khan",
+              "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+              "firm_name": "UMER KHAN VENTURES SMC PVT LTD",
+              "phone": "3008555529",
+              "cnic": "3740695298129",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            },
+            {
+              "index": 2,
+              "user_id": "193701",
+              "registered_user": "JUNAID KHAN",
+              "firm_details": "3101622333 | Attock",
+              "firm_name": "",
+              "phone": "3101622333",
+              "cnic": "",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
             }
           ]
         },
@@ -80,6 +122,48 @@
           ]
         },
         {
+          "auction_item_id": 4368,
+          "uidd": "1743-2026-3823",
+          "block_name": "Bura-6+Sanjwal-7",
+          "address": "Bura/Sanjwal",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 7000000,
+          "area_acre": 104.0,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM2OA%3D%3D",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193063",
+              "registered_user": "Umer Khan Khan",
+              "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+              "firm_name": "UMER KHAN VENTURES SMC PVT LTD",
+              "phone": "3008555529",
+              "cnic": "3740695298129",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            },
+            {
+              "index": 2,
+              "user_id": "192326",
+              "registered_user": "Bilal Khan",
+              "firm_details": "3009558687 | Attock",
+              "firm_name": "",
+              "phone": "3009558687",
+              "cnic": "",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            }
+          ]
+        },
+        {
           "auction_item_id": 4266,
           "uidd": "1743-2026-3717",
           "block_name": "Dhok Umra-A",
@@ -93,6 +177,35 @@
           "matched_text": "Empty",
           "registered_count": 0,
           "users": []
+        },
+        {
+          "auction_item_id": 4366,
+          "uidd": "1743-2026-3821",
+          "block_name": "Dhok Umra-A",
+          "address": "Dhok Umra",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 5000000,
+          "area_acre": 61.466,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM2Ng%3D%3D",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193701",
+              "registered_user": "JUNAID KHAN",
+              "firm_details": "3101622333 | Attock",
+              "firm_name": "",
+              "phone": "3101622333",
+              "cnic": "",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4265,
@@ -120,6 +233,35 @@
               "bid_status": "No Bid Yet",
               "is_new": true,
               "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
+        },
+        {
+          "auction_item_id": 4367,
+          "uidd": "1743-2026-3819",
+          "block_name": "Hassanabdal-9A",
+          "address": "Hassanabdal",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 80000000,
+          "area_acre": 14.928,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM2Nw%3D%3D",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "192300",
+              "registered_user": "Zabita Khan",
+              "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+              "firm_name": "KhaksarTraders",
+              "phone": "3008543368",
+              "cnic": "3710117765171",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
             }
           ]
         },
@@ -153,6 +295,48 @@
           ]
         },
         {
+          "auction_item_id": 4364,
+          "uidd": "1743-2026-3825",
+          "block_name": "Mirza+Bura-4",
+          "address": "Mirza/Bura",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 7000000,
+          "area_acre": 72.2,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM2NA%3D%3D",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193063",
+              "registered_user": "Umer Khan Khan",
+              "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+              "firm_name": "UMER KHAN VENTURES SMC PVT LTD",
+              "phone": "3008555529",
+              "cnic": "3740695298129",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            },
+            {
+              "index": 2,
+              "user_id": "192327",
+              "registered_user": "RAJ WALI KHAN",
+              "firm_details": "M/S AL NOOR MINERALS | 3219564833 | | Attock",
+              "firm_name": "M/S AL NOOR MINERALS",
+              "phone": "3219564833",
+              "cnic": "",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            }
+          ]
+        },
+        {
           "auction_item_id": 4278,
           "uidd": "1743-2026-3729",
           "block_name": "Mirza-1",
@@ -166,6 +350,35 @@
           "matched_text": "Empty",
           "registered_count": 0,
           "users": []
+        },
+        {
+          "auction_item_id": 4365,
+          "uidd": "1743-2026-3824",
+          "block_name": "Mirza-1",
+          "address": "Mirza",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 4000000,
+          "area_acre": 92.0,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM2NQ%3D%3D",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 1 / 1",
+          "registered_count": 1,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "192326",
+              "registered_user": "Bilal Khan",
+              "firm_details": "3009558687 | Attock",
+              "firm_name": "",
+              "phone": "3009558687",
+              "cnic": "",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            }
+          ]
         },
         {
           "auction_item_id": 4276,
@@ -226,6 +439,61 @@
           ]
         },
         {
+          "auction_item_id": 4360,
+          "uidd": "1743-2026-3813",
+          "block_name": "Pathargarh-4-B (R)",
+          "address": "Pathargarh",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 180000000,
+          "area_acre": 89.65,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM2MA%3D%3D",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 3 / 3",
+          "registered_count": 3,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "192300",
+              "registered_user": "Zabita Khan",
+              "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+              "firm_name": "KhaksarTraders",
+              "phone": "3008543368",
+              "cnic": "3710117765171",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            },
+            {
+              "index": 2,
+              "user_id": "192327",
+              "registered_user": "RAJ WALI KHAN",
+              "firm_details": "M/S AL NOOR MINERALS | 3219564833 | | Attock",
+              "firm_name": "M/S AL NOOR MINERALS",
+              "phone": "3219564833",
+              "cnic": "",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            },
+            {
+              "index": 3,
+              "user_id": "192365",
+              "registered_user": "waqas khan niazi",
+              "firm_details": "3000099000 | Sargodha",
+              "firm_name": "",
+              "phone": "3000099000",
+              "cnic": "",
+              "user_address": "Sargodha",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            }
+          ]
+        },
+        {
           "auction_item_id": 4272,
           "uidd": "1743-2026-3725",
           "block_name": "Pathargarh-4-C (R)",
@@ -251,6 +519,48 @@
               "bid_status": "No Bid Yet",
               "is_new": true,
               "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
+        },
+        {
+          "auction_item_id": 4359,
+          "uidd": "1743-2026-3814",
+          "block_name": "Pathargarh-4-C (R)",
+          "address": "Pathargarh",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 140000000,
+          "area_acre": 92.16,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM1OQ%3D%3D",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "192300",
+              "registered_user": "Zabita Khan",
+              "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+              "firm_name": "KhaksarTraders",
+              "phone": "3008543368",
+              "cnic": "3710117765171",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            },
+            {
+              "index": 2,
+              "user_id": "192327",
+              "registered_user": "RAJ WALI KHAN",
+              "firm_details": "M/S AL NOOR MINERALS | 3219564833 | | Attock",
+              "firm_name": "M/S AL NOOR MINERALS",
+              "phone": "3219564833",
+              "cnic": "",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
             }
           ]
         },
@@ -340,6 +650,36 @@
           "users": []
         },
         {
+          "auction_item_id": 4363,
+          "uidd": "1743-2026-3818",
+          "block_name": "Pather Garh-(12+13+22+23)",
+          "address": "Pathargarh",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 104000000,
+          "area_acre": 198.086,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM2Mw%3D%3D",
+          "scrape_status": "empty",
+          "matched_text": "Matched: 0 / 0",
+          "registered_count": 0,
+          "users": []
+        },
+        {
+          "auction_item_id": 4362,
+          "uidd": "1743-2026-3816",
+          "block_name": "Pather Garh-(12+22)",
+          "address": "Pathargarh",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 120000000,
+          "area_acre": 192.519,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM2Mg%3D%3D",
+          "scrape_status": "empty",
+          "matched_text": "Matched: 0 / 0",
+          "registered_count": 0,
+          "users": []
+        },
+        {
           "auction_item_id": 4275,
           "uidd": "1743-2026-3728",
           "block_name": "Pather Garh-(12+22+23)",
@@ -351,6 +691,36 @@
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI3NQ%3D%3D",
           "scrape_status": "empty",
           "matched_text": "Empty",
+          "registered_count": 0,
+          "users": []
+        },
+        {
+          "auction_item_id": 4361,
+          "uidd": "1743-2026-3817",
+          "block_name": "Pather Garh-(12+22+23)",
+          "address": "Pathargarh",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 112000000,
+          "area_acre": 189.644,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM2MQ%3D%3D",
+          "scrape_status": "empty",
+          "matched_text": "Matched: 0 / 0",
+          "registered_count": 0,
+          "users": []
+        },
+        {
+          "auction_item_id": 4358,
+          "uidd": "1743-2026-3815",
+          "block_name": "Pather Garh-5",
+          "address": "Pathargarh",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 120000000,
+          "area_acre": 38.156,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM1OA%3D%3D",
+          "scrape_status": "empty",
+          "matched_text": "Matched: 0 / 0",
           "registered_count": 0,
           "users": []
         },
@@ -393,6 +763,48 @@
               "bid_status": "No Bid Yet",
               "is_new": true,
               "added_at": "2026-12-22T14:44:26+05:00"
+            }
+          ]
+        },
+        {
+          "auction_item_id": 4357,
+          "uidd": "1743-2026-3820",
+          "block_name": "Sanjwal-8(R)",
+          "address": "Sanjwal",
+          "district": "Attock",
+          "raw_mineral": "Limestone",
+          "reserved_price": 8000000,
+          "area_acre": 63.016,
+          "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDM1Nw%3D%3D",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 2 / 2",
+          "registered_count": 2,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "193063",
+              "registered_user": "Umer Khan Khan",
+              "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+              "firm_name": "UMER KHAN VENTURES SMC PVT LTD",
+              "phone": "3008555529",
+              "cnic": "3740695298129",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
+            },
+            {
+              "index": 2,
+              "user_id": "192327",
+              "registered_user": "RAJ WALI KHAN",
+              "firm_details": "M/S AL NOOR MINERALS | 3219564833 | | Attock",
+              "firm_name": "M/S AL NOOR MINERALS",
+              "phone": "3219564833",
+              "cnic": "",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
             }
           ]
         },
@@ -465,8 +877,8 @@
           "area_acre": 172.489,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI0Ng%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 2 / 2",
-          "registered_count": 2,
+          "matched_text": "Matched: 3 / 3",
+          "registered_count": 3,
           "users": [
             {
               "index": 1,
@@ -493,6 +905,19 @@
               "bid_status": "No Bid Yet",
               "is_new": true,
               "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 3,
+              "user_id": "192467",
+              "registered_user": "Mansoor Ahmad",
+              "firm_details": "3216794559 | Dera Ghazi Khan",
+              "firm_name": "",
+              "phone": "3216794559",
+              "cnic": "",
+              "user_address": "Dera Ghazi Khan",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
             }
           ]
         },
@@ -8574,7 +8999,7 @@
       "with_users": 2,
       "empty_blocks": 3,
       "pending_blocks": 0,
-      "total_registrations": 5,
+      "total_registrations": 6,
       "blocks": [
         {
           "auction_item_id": 4250,
@@ -8587,8 +9012,8 @@
           "area_acre": 288.76,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDI1MA%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 3 / 3",
-          "registered_count": 3,
+          "matched_text": "Matched: 4 / 4",
+          "registered_count": 4,
           "users": [
             {
               "index": 1,
@@ -8628,6 +9053,19 @@
               "bid_status": "No Bid Yet",
               "is_new": true,
               "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 4,
+              "user_id": "192205",
+              "registered_user": "Malik Imran Asghar",
+              "firm_details": "3008604256 | Multan",
+              "firm_name": "",
+              "phone": "3008604256",
+              "cnic": "",
+              "user_address": "Multan",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T18:22:00+05:00"
             }
           ]
         },

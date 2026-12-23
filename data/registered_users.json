@@ -6306,8 +6306,8 @@
       "uidd": "9817-2026-3699",
       "block_name": "ML.DGK.LIMESTONE.SYADRI CHUR",
       "address": "Syadri Chur",
-      "scraped_at": "2026-12-22T14:44:26+05:00",
-      "matched_text": "Matched: 2 / 2",
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 3 / 3",
       "max_bid": 0,
       "no_of_bids": 0,
       "bidding_list": [],
@@ -6329,6 +6329,15 @@
           "bid_status": "No Bid Yet",
           "is_new": true,
           "added_at": "2026-12-22T14:44:26+05:00"
+        },
+        {
+          "index": 3,
+          "user_id": "192467",
+          "registered_user": "Mansoor Ahmad",
+          "firm_details": "3216794559 | Dera Ghazi Khan",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
         }
       ]
     },
@@ -6403,8 +6412,8 @@
       "uidd": "9817-2026-3705",
       "block_name": "ML DGK IRON ORE RODA",
       "address": "Roda",
-      "scraped_at": "2026-12-22T14:44:26+05:00",
-      "matched_text": "Matched: 3 / 3",
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 4 / 4",
       "max_bid": 0,
       "no_of_bids": 0,
       "bidding_list": [],
@@ -6435,6 +6444,15 @@
           "bid_status": "No Bid Yet",
           "is_new": true,
           "added_at": "2026-12-22T14:44:26+05:00"
+        },
+        {
+          "index": 4,
+          "user_id": "192205",
+          "registered_user": "Malik Imran Asghar",
+          "firm_details": "3008604256 | Multan",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
         }
       ]
     },
@@ -6697,6 +6715,263 @@
           "bid_status": "No Bid Yet",
           "is_new": true,
           "added_at": "2026-12-23T13:33:33+05:00"
+        }
+      ]
+    },
+    "4357": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 2 / 2",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        },
+        {
+          "index": 2,
+          "user_id": "192327",
+          "registered_user": "RAJ WALI KHAN",
+          "firm_details": "M/S AL NOOR MINERALS | 3219564833 |  | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        }
+      ]
+    },
+    "4358": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 0 / 0",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4359": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 2 / 2",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192300",
+          "registered_user": "Zabita Khan",
+          "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        },
+        {
+          "index": 2,
+          "user_id": "192327",
+          "registered_user": "RAJ WALI KHAN",
+          "firm_details": "M/S AL NOOR MINERALS | 3219564833 |  | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        }
+      ]
+    },
+    "4360": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 3 / 3",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192300",
+          "registered_user": "Zabita Khan",
+          "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        },
+        {
+          "index": 2,
+          "user_id": "192327",
+          "registered_user": "RAJ WALI KHAN",
+          "firm_details": "M/S AL NOOR MINERALS | 3219564833 |  | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        },
+        {
+          "index": 3,
+          "user_id": "192365",
+          "registered_user": "waqas khan niazi",
+          "firm_details": "3000099000 | Sargodha",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        }
+      ]
+    },
+    "4361": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 0 / 0",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4362": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 0 / 0",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4363": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 0 / 0",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": []
+    },
+    "4364": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 2 / 2",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        },
+        {
+          "index": 2,
+          "user_id": "192327",
+          "registered_user": "RAJ WALI KHAN",
+          "firm_details": "M/S AL NOOR MINERALS | 3219564833 |  | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        }
+      ]
+    },
+    "4365": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192326",
+          "registered_user": "Bilal Khan",
+          "firm_details": "3009558687 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        }
+      ]
+    },
+    "4366": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193701",
+          "registered_user": "JUNAID KHAN",
+          "firm_details": "3101622333 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        }
+      ]
+    },
+    "4367": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 1 / 1",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "192300",
+          "registered_user": "Zabita Khan",
+          "firm_details": "KhaksarTraders | 3008543368 | 3710117765171 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        }
+      ]
+    },
+    "4368": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 2 / 2",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        },
+        {
+          "index": 2,
+          "user_id": "192326",
+          "registered_user": "Bilal Khan",
+          "firm_details": "3009558687 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        }
+      ]
+    },
+    "4369": {
+      "scraped_at": "2026-12-23T18:22:00+05:00",
+      "matched_text": "Matched: 2 / 2",
+      "max_bid": 0,
+      "no_of_bids": 0,
+      "bidding_list": [],
+      "users": [
+        {
+          "index": 1,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
+        },
+        {
+          "index": 2,
+          "user_id": "193701",
+          "registered_user": "JUNAID KHAN",
+          "firm_details": "3101622333 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T18:22:00+05:00"
         }
       ]
     }
