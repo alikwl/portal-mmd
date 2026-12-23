@@ -5,11 +5,11 @@
     "with_users": 104,
     "empty_auctions": 59,
     "pending_auctions": 0,
-    "total_registrations": 505,
-    "total_new_users": 62,
+    "total_registrations": 509,
+    "total_new_users": 66,
     "updated_blocks": 45,
-    "unique_users": 138,
-    "generated_at": "2026-12-22T14:44:26+05:00"
+    "unique_users": 139,
+    "generated_at": "2026-12-23T09:58:54+05:00"
   },
   "categories": {
     "Limestone": {
@@ -8633,7 +8633,7 @@
       "with_users": 3,
       "empty_blocks": 1,
       "pending_blocks": 0,
-      "total_registrations": 16,
+      "total_registrations": 20,
       "blocks": [
         {
           "auction_item_id": 4306,
@@ -8661,8 +8661,8 @@
           "area_acre": 157.56,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDE5OA%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 8 / 8",
-          "registered_count": 8,
+          "matched_text": "Matched: 10 / 10",
+          "registered_count": 10,
           "users": [
             {
               "index": 1,
@@ -8767,6 +8767,32 @@
               "bid_status": "No Bid Yet",
               "is_new": true,
               "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 9,
+              "user_id": "193703",
+              "registered_user": "New User #193703",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T09:58:54+05:00"
+            },
+            {
+              "index": 10,
+              "user_id": "193063",
+              "registered_user": "Umer Khan Khan",
+              "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+              "firm_name": "UMER KHAN VENTURES SMC PVT LTD",
+              "phone": "3008555529",
+              "cnic": "3740695298129",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T09:58:54+05:00"
             }
           ]
         },
@@ -8781,8 +8807,8 @@
           "area_acre": 215.89,
           "url": "https://mmdeauction.punjab.gov.pk/e-auction/local-govt/auction-item-detail/NDE5Nw%3D%3D",
           "scrape_status": "has_users",
-          "matched_text": "Matched: 7 / 7",
-          "registered_count": 7,
+          "matched_text": "Matched: 9 / 9",
+          "registered_count": 9,
           "users": [
             {
               "index": 1,
@@ -8874,6 +8900,32 @@
               "bid_status": "No Bid Yet",
               "is_new": true,
               "added_at": "2026-12-22T14:44:26+05:00"
+            },
+            {
+              "index": 8,
+              "user_id": "193703",
+              "registered_user": "New User #193703",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T09:58:54+05:00"
+            },
+            {
+              "index": 9,
+              "user_id": "193063",
+              "registered_user": "Umer Khan Khan",
+              "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+              "firm_name": "UMER KHAN VENTURES SMC PVT LTD",
+              "phone": "3008555529",
+              "cnic": "3740695298129",
+              "user_address": "Attock",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T09:58:54+05:00"
             }
           ]
         },

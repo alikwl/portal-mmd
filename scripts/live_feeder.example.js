@@ -2,7 +2,7 @@
 // HOW TO USE (takes 5 seconds):
 // 1. Open any logged-in tab on https://mmdeauction.punjab.gov.pk
 // 2. Press F12 -> Console -> paste this entire script -> press Enter
-// 3. Keep this tab open (it checks all 69 auctions for 2026-12-22 every 6s and pushes ONLY changes!)
+// 3. Keep this tab open (it checks all 27 auctions for 2026-12-23 every 6s and pushes ONLY changes!)
 //    (Your mmdeauction authToken NEVER leaves your browser tab.)
 //    Helpers:  liveFeederStatus()   |   stopLiveFeeder()
 //
@@ -12,7 +12,7 @@
   const SUPABASE_URL = "https://zkzjxijfuvdrzsilwdbs.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jo5jAMqOHRpnJqNTV0fnPQ_eqqtrGU4";
   const FEEDER_KEY = "YOUR_FEEDER_KEY"; // Replace with private feeder key
-  const TARGET_DATE = "2026-12-22"; // Options: "2026-12-21" | "2026-12-22" | "2026-12-23" | "2026-12-24" | "all"
+  const TARGET_DATE = "2026-12-23"; // Options: "2026-12-21" | "2026-12-22" | "2026-12-23" | "2026-12-24" | "all"
   const POLL_MS = 6000;
   const CONCURRENCY = 8;
   const FETCH_TIMEOUT_MS = 12000;

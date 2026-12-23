@@ -5706,8 +5706,8 @@
       "uidd": "9802-2026-3675",
       "block_name": "ML-KHB-Bentonite Dullewali New Block",
       "address": "Dullewali",
-      "scraped_at": "2026-12-22T14:44:26+05:00",
-      "matched_text": "Matched: 7 / 7",
+      "scraped_at": "2026-12-23T09:58:54+05:00",
+      "matched_text": "Matched: 9 / 9",
       "max_bid": 0,
       "no_of_bids": 0,
       "bidding_list": [],
@@ -5774,6 +5774,24 @@
           "bid_status": "No Bid Yet",
           "is_new": true,
           "added_at": "2026-12-22T14:44:26+05:00"
+        },
+        {
+          "index": 8,
+          "user_id": "193703",
+          "registered_user": "New User #193703",
+          "firm_details": "",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T09:58:54+05:00"
+        },
+        {
+          "index": 9,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T09:58:54+05:00"
         }
       ]
     },
@@ -5782,8 +5800,8 @@
       "uidd": "9802-2026-3674",
       "block_name": "ML-KHB-Bentonite Daryun New Block",
       "address": "Daryun",
-      "scraped_at": "2026-12-22T14:44:26+05:00",
-      "matched_text": "Matched: 8 / 8",
+      "scraped_at": "2026-12-23T09:58:54+05:00",
+      "matched_text": "Matched: 10 / 10",
       "max_bid": 0,
       "no_of_bids": 0,
       "bidding_list": [],
@@ -5859,6 +5877,24 @@
           "bid_status": "No Bid Yet",
           "is_new": true,
           "added_at": "2026-12-22T14:44:26+05:00"
+        },
+        {
+          "index": 9,
+          "user_id": "193703",
+          "registered_user": "New User #193703",
+          "firm_details": "",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T09:58:54+05:00"
+        },
+        {
+          "index": 10,
+          "user_id": "193063",
+          "registered_user": "Umer Khan Khan",
+          "firm_details": "UMER KHAN VENTURES SMC PVT LTD | 3008555529 | 3740695298129 | Attock",
+          "bid_status": "No Bid Yet",
+          "is_new": true,
+          "added_at": "2026-12-23T09:58:54+05:00"
         }
       ]
     },
