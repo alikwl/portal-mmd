@@ -1,15 +1,15 @@
 {
   "summary": {
-    "total_auctions": 163,
-    "checked_auctions": 163,
-    "with_users": 104,
+    "total_auctions": 164,
+    "checked_auctions": 164,
+    "with_users": 105,
     "empty_auctions": 59,
     "pending_auctions": 0,
-    "total_registrations": 509,
-    "total_new_users": 66,
-    "updated_blocks": 45,
-    "unique_users": 139,
-    "generated_at": "2026-12-23T12:26:27+05:00"
+    "total_registrations": 515,
+    "total_new_users": 72,
+    "updated_blocks": 46,
+    "unique_users": 145,
+    "generated_at": "2026-12-23T13:33:33+05:00"
   },
   "categories": {
     "Limestone": {
@@ -5488,12 +5488,12 @@
     },
     "Ordinary Sand": {
       "category": "Ordinary Sand",
-      "total_blocks": 15,
-      "checked_blocks": 15,
-      "with_users": 15,
+      "total_blocks": 16,
+      "checked_blocks": 16,
+      "with_users": 16,
       "empty_blocks": 0,
       "pending_blocks": 0,
-      "total_registrations": 108,
+      "total_registrations": 114,
       "blocks": [
         {
           "auction_item_id": 4316,
@@ -6591,6 +6591,100 @@
               "bid_status": "No Bid Yet",
               "is_new": true,
               "added_at": "2026-12-21T12:14:24+05:00"
+            }
+          ]
+        },
+        {
+          "auction_item_id": 900328,
+          "uidd": "1608-2026-338/1",
+          "block_name": "Excise Duty — Khanewal & Vehari",
+          "address": "1756/18-A, Street 14, Qadeerabad, Multan",
+          "district": "Khanewal, Vehari",
+          "raw_mineral": "Ordinary Sand",
+          "reserved_price": 55000000,
+          "area_acre": null,
+          "url": "https://mlwc.punjab.gov.pk/public/auction-item-detail/328",
+          "scrape_status": "has_users",
+          "matched_text": "Matched: 6 / 6",
+          "registered_count": 6,
+          "users": [
+            {
+              "index": 1,
+              "user_id": "EX-192045",
+              "registered_user": "KhaksarTraders",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "Bid Placed (Rs. 70,000,000)",
+              "is_new": true,
+              "added_at": "2026-12-23T13:33:33+05:00"
+            },
+            {
+              "index": 2,
+              "user_id": "EX-192136",
+              "registered_user": "ZAHEER ABBAS",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "Bid Placed (Rs. 55,000,001)",
+              "is_new": true,
+              "added_at": "2026-12-23T13:33:33+05:00"
+            },
+            {
+              "index": 3,
+              "user_id": "EX-192121",
+              "registered_user": "Muhammad Yousaf Khan",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T13:33:33+05:00"
+            },
+            {
+              "index": 4,
+              "user_id": "EX-192132",
+              "registered_user": "Soba Khan Malik",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T13:33:33+05:00"
+            },
+            {
+              "index": 5,
+              "user_id": "EX-192176",
+              "registered_user": "Muhammad Sajid Ali",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "Bid Placed (Rs. 71,000,000)",
+              "is_new": true,
+              "added_at": "2026-12-23T13:33:33+05:00"
+            },
+            {
+              "index": 6,
+              "user_id": "EX-192171",
+              "registered_user": "Excise User #192171",
+              "firm_details": "",
+              "firm_name": "",
+              "phone": "",
+              "cnic": "",
+              "user_address": "",
+              "bid_status": "No Bid Yet",
+              "is_new": true,
+              "added_at": "2026-12-23T13:33:33+05:00"
             }
           ]
         },

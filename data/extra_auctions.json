@@ -24,6 +24,33 @@
       "end_date_time": "2026-12-22 17:00:00",
       "participant_challan_last_date": "2026-12-21",
       "auction_status": "Published"
+    },
+    {
+      "auction_item_id": 900328,
+      "source": "excise",
+      "source_id": 328,
+      "encoded_item_id": "328",
+      "url": "https://mlwc.punjab.gov.pk/public/auction-item-detail/328",
+      "auction_id": 338,
+      "uidd": "1608-2026-338/1",
+      "scheme_id": null,
+      "unique_id": "Mines-5243754",
+      "auction_name": "Lease rights to collect Excise Duty from carriers of Ordinary Sand in District Khanewal & District Vehari",
+      "block_name": "Excise Duty — Khanewal & Vehari",
+      "address": "1756/18-A, Street 14, Qadeerabad, Multan",
+      "district": "Khanewal, Vehari",
+      "division": "Lahore",
+      "raw_mineral": "Ordinary Sand",
+      "category": "Ordinary Sand",
+      "mineral_type": "Excise Duty",
+      "reserved_price": 55000000,
+      "area_acre": null,
+      "deposit_ratio": "",
+      "initial_deposit_amount": null,
+      "start_date_time": "2026-12-23 09:00:00",
+      "end_date_time": "2026-12-23 17:00:00",
+      "participant_challan_last_date": "",
+      "auction_status": "Published"
     }
   ]
 }

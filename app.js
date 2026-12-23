@@ -357,9 +357,21 @@
     return bar;
   }
 
-  function resolveBidderName(bid) {
+  function isExciseAuction(auction) {
+    return Boolean(auction && String(auction.source || "").toLowerCase() === "excise");
+  }
+
+  function resolveUserIdKey(rawUid, auction) {
+    const s = String(rawUid || "").trim();
+    if (!s) return "";
+    if (s.startsWith("EX-")) return s;
+    return isExciseAuction(auction) ? `EX-${s}` : s;
+  }
+
+  function resolveBidderName(bid, auction) {
     if (bid && bid.user_id) {
-      const cached = userDirectoryMap.get(String(bid.user_id));
+      const key = resolveUserIdKey(bid.user_id, auction);
+      const cached = userDirectoryMap.get(key);
       if (cached && cached.registered_user) return cached.registered_user;
     }
     return (bid && bid.bidder) || "Unknown Bidder";
@@ -395,10 +407,11 @@
       bids.forEach((b, idx) => {
         const amt = Number(b.amount || 0);
         const isLeading = idx === 0 || (topAmount > 0 && amt === topAmount && (b.rank === 1 || idx === 0));
+        const bidUidKey = resolveUserIdKey(b.user_id, auction);
         events.push({
           auction,
-          user_id: b.user_id ? String(b.user_id) : "",
-          bidder_name: resolveBidderName(b),
+          user_id: bidUidKey,
+          bidder_name: resolveBidderName(b, auction),
           amount: amt,
           time: String(b.time || ""),
           rank: Number(b.rank || idx + 1),
@@ -460,8 +473,8 @@
       const bidCount = getBidCount(auction);
       if (!includeEmpty && maxBid <= 0 && bidCount <= 0) return;
       const topBid = getTopBid(auction);
-      const winnerName = maxBid > 0 || bidCount > 0 ? resolveBidderName(topBid) : "No Bids";
-      const winnerUserId = topBid && topBid.user_id ? String(topBid.user_id) : "";
+      const winnerName = maxBid > 0 || bidCount > 0 ? resolveBidderName(topBid, auction) : "No Bids";
+      const winnerUserId = topBid && topBid.user_id ? resolveUserIdKey(topBid.user_id, auction) : "";
       const reserve = Number(auction.reserved_price || 0);
       const diff = maxBid > 0 && reserve > 0 ? maxBid - reserve : 0;
       const pct = maxBid > 0 && reserve > 0 ? (diff / reserve) * 100 : 0;
@@ -605,13 +618,14 @@
         tr.appendChild(makeEl("td", "tabular muted-cell", b.rank || i + 1));
 
         const bidderTd = makeEl("td", i === 0 ? "strong-cell name-updated" : "strong-cell");
-        const resolved = resolveBidderName(b);
-        if (b.user_id && userDirectoryMap.has(String(b.user_id))) {
+        const resolved = resolveBidderName(b, auction);
+        const bidUidKey = resolveUserIdKey(b.user_id, auction);
+        if (bidUidKey && userDirectoryMap.has(bidUidKey)) {
           const btn = makeEl("button", i === 0 ? "user-link-btn name-updated" : "user-link-btn", resolved);
           btn.type = "button";
           btn.addEventListener("click", () => {
             closeBlockModal();
-            openUserModal(String(b.user_id), btn);
+            openUserModal(bidUidKey, btn);
           });
           bidderTd.appendChild(btn);
         } else {
@@ -1068,14 +1082,15 @@
       row.appendChild(makeEl("span", `fav-top3-rank tabular${i === 0 ? " is-first" : ""}`, `#${i + 1}`));
 
       const nameWrap = makeEl("span", "fav-top3-name");
-      const bidderName = resolveBidderName(b);
-      if (b.user_id && userDirectoryMap.has(String(b.user_id))) {
+      const bidderName = resolveBidderName(b, auction);
+      const bidUidKey = resolveUserIdKey(b.user_id, auction);
+      if (bidUidKey && userDirectoryMap.has(bidUidKey)) {
         const uBtn = makeEl("button", `fav-top3-user-btn${i === 0 ? " is-first" : ""}`, bidderName);
         uBtn.type = "button";
         uBtn.title = bidderName;
         uBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          openUserModal(String(b.user_id), uBtn);
+          openUserModal(bidUidKey, uBtn);
         });
         nameWrap.appendChild(uBtn);
       } else {
@@ -1110,13 +1125,19 @@
       ? "has-users"
       : "is-empty";
     const isFav = isFavorite(auction);
-    const card = makeEl("article", `block-card ${statusClass}${isFav ? " is-favorite" : ""}`);
+    const isExcise = isExciseAuction(auction);
+    const card = makeEl("article", `block-card ${statusClass}${isExcise ? " is-excise" : ""}${isFav ? " is-favorite" : ""}`);
     card.tabIndex = 0;
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `View registered users for ${auction.block_name || auction.auction_item_id}`);
 
     const top = makeEl("div", "block-card-top");
-    top.appendChild(makeEl("span", "badge badge-category", auction.category));
+    const leftBadges = makeEl("div", "card-footer-actions");
+    if (isExcise) {
+      leftBadges.appendChild(makeEl("span", "badge badge-excise", "EXCISE AUCTION"));
+    }
+    leftBadges.appendChild(makeEl("span", "badge badge-category", auction.category));
+    top.appendChild(leftBadges);
     const rightBadges = makeEl("div", "card-footer-actions");
     const liveRow = getLive(auction);
     if (liveRow && liveRow.registered_count !== null && liveRow.registered_count !== undefined && liveRow.registered_count > (auction.users || []).length) {
@@ -1282,7 +1303,7 @@
     state.activeModalAuction = auction;
     state.lastFocusedElement = triggerEl || document.activeElement;
 
-    el.modalEyebrow.textContent = `${auction.category} • ${auction.district || ""} • ${auction.uidd || ""}`;
+    el.modalEyebrow.textContent = `${isExciseAuction(auction) ? "EXCISE AUCTION • " : ""}${auction.category} • ${auction.district || ""} • ${auction.uidd || ""}`;
     el.modalTitle.textContent = `${auction.block_name || auction.auction_name || "Block"} (${auction.users.length} ${auction.users.length === 1 ? "User" : "Users"})`;
     el.modalSubtitle.textContent = `${auction.address || "No address listed"} • Bidding: ${formatDateTimeShort(auction.start_date_time)}`;
 
@@ -1746,6 +1767,10 @@
       bBtn.type = "button";
       bBtn.addEventListener("click", () => openBlockModal(ev.auction, bBtn));
       blockTd.appendChild(bBtn);
+      if (isExciseAuction(ev.auction)) {
+        blockTd.appendChild(document.createTextNode(" "));
+        blockTd.appendChild(makeEl("span", "badge badge-excise badge-excise-xs", "EXCISE"));
+      }
       tr.appendChild(blockTd);
 
       const userTd = makeEl("td");
@@ -2142,6 +2167,10 @@
       bBtn.type = "button";
       bBtn.addEventListener("click", () => openBlockModal(entry.auction, bBtn));
       blockTd.appendChild(bBtn);
+      if (isExciseAuction(entry.auction)) {
+        blockTd.appendChild(document.createTextNode(" "));
+        blockTd.appendChild(makeEl("span", "badge badge-excise badge-excise-xs", "EXCISE"));
+      }
       tr.appendChild(blockTd);
 
       // Green button: Closing Bid amount

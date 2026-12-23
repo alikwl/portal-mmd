@@ -1222,6 +1222,39 @@ body {
   color: var(--primary);
 }
 
+.badge-excise {
+  background: #ede9fe;
+  color: #5b21b6;
+  border: 1px solid #c4b5fd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2.5px 8px;
+}
+
+.badge-excise-xs {
+  font-size: 9px;
+  padding: 1px 5px;
+  vertical-align: middle;
+}
+
+.block-card.is-excise {
+  background: linear-gradient(180deg, #faf8ff 0%, #f3efff 100%);
+  border-color: #c4b5fd;
+  border-top: 3.5px solid #7c3aed;
+}
+
+.block-card.is-excise:hover {
+  border-color: #8b5cf6;
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.14);
+}
+
+.block-card.is-excise .block-title-pill {
+  background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
+  box-shadow: 0 2px 6px rgba(109, 40, 217, 0.24);
+}
+
 .badge-matched {
   background: #e9effd;
   color: #2851a3;

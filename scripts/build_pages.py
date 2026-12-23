@@ -82,6 +82,10 @@ def render_block_page(auction: dict[str, Any]) -> str:
     matched_text = auction.get("matched_text") or ""
     live_url = _safe_url(auction.get("url") or "")
 
+    is_excise = str(auction.get("source") or "").lower() == "excise"
+    excise_badge = (
+        '\n        <span class="badge badge-excise">EXCISE AUCTION</span>' if is_excise else ""
+    )
     raw_badge = (
         f'<span class="badge badge-pending">{_esc(raw_mineral)}</span>'
         if raw_mineral and raw_mineral != category
@@ -195,7 +199,7 @@ def render_block_page(auction: dict[str, Any]) -> str:
 
   <main class="container standalone-container">
     <section class="standalone-card">
-      <div class="block-badges">
+      <div class="block-badges">{excise_badge}
         <span class="badge badge-category">{_esc(category)}</span>
         {raw_badge}
         {status_badge}
