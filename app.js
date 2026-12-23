@@ -16,7 +16,7 @@
     category: "ALL",
     district: "ALL",
     date: "ALL",
-    status: "ALL",
+    status: "active_upcoming",
     sort: "checked_desc",
     multiBlockOnly: false,
     biddersOnly: false,
@@ -537,6 +537,40 @@
     return false;
   }
 
+  function isAuctionUpcoming(auction, nowMs) {
+    const now = nowMs || Date.now();
+    return !isAuctionClosed(auction, now) && !isAuctionRunning(auction, now);
+  }
+
+  function getLifecycleCounts(nowMs) {
+    const now = nowMs || Date.now();
+    let running = 0;
+    let upcoming = 0;
+    let closed = 0;
+    let closedWithBids = 0;
+    let activeWithUsers = 0;
+    registry.auctions.forEach((auction) => {
+      if (isAuctionClosed(auction, now)) {
+        closed += 1;
+        if (getMaxBid(auction) > 0 || getBidCount(auction) > 0) closedWithBids += 1;
+      } else if (isAuctionRunning(auction, now)) {
+        running += 1;
+        if ((auction.users || []).length > 0) activeWithUsers += 1;
+      } else {
+        upcoming += 1;
+        if ((auction.users || []).length > 0) activeWithUsers += 1;
+      }
+    });
+    return {
+      total: registry.auctions.length,
+      running,
+      upcoming,
+      closed,
+      closedWithBids,
+      activeWithUsers,
+    };
+  }
+
   function countRunningAuctions() {
     const nowMs = Date.now();
     let count = 0;
@@ -600,7 +634,10 @@
         lastRunningCount = nowRunningCount;
         updateLivePill("online");
         updateLiveFeedTabLabel();
-        if (state.view === "closed_bids" || state.status === "running") render();
+        renderHeaderStats();
+        if (state.view === "closed_bids" || state.status === "running" || state.status === "active_upcoming" || state.status === "closed") {
+          render();
+        }
       }
     }, 15000);
   }
@@ -819,11 +856,11 @@
       });
       if (anyRegChanged) {
         rebuildUserDirectory();
-        renderHeaderStats();
         renderFilterOptions();
       }
       updateLivePill("online");
       updateLiveFeedTabLabel();
+      renderHeaderStats();
       render();
       if (state.activeModalAuction) renderModalLiveBids(state.activeModalAuction);
       if (state.activeUserSummary) renderUserModalBids(state.activeUserSummary);
@@ -877,6 +914,7 @@
           }
           updateLivePill("online");
           updateLiveFeedTabLabel();
+          renderHeaderStats();
           render();
           if (state.activeModalAuction && payload.new && Number(payload.new.auction_item_id) === Number(state.activeModalAuction.auction_item_id)) {
             renderModalLiveBids(state.activeModalAuction);
@@ -948,15 +986,22 @@
 
   function renderHeaderStats() {
     const s = registry.summary;
-    const pct = s.total_auctions > 0 ? Math.round((s.checked_auctions / s.total_auctions) * 100) : 0;
+    const counts = getLifecycleCounts();
+    const closedPct = counts.total > 0 ? Math.round((counts.closed / counts.total) * 100) : 0;
 
-    el.progressFill.style.width = `${pct}%`;
-    el.progressPct.textContent = `${s.checked_auctions} / ${s.total_auctions} (${pct}%)`;
+    el.progressFill.style.width = `${closedPct}%`;
+    el.progressPct.textContent = `${counts.closed} / ${counts.total} closed (${closedPct}%)`;
     el.progressText.textContent = "";
-    el.progressText.appendChild(makeEl("strong", "", `All ${s.total_auctions} blocks saved with separate pages.`));
+    el.progressText.appendChild(
+      makeEl(
+        "strong",
+        "",
+        `${counts.running} Running Now • ${counts.upcoming} Upcoming • ${counts.closed} Closed`
+      )
+    );
     el.progressText.appendChild(
       document.createTextNode(
-        ` ${s.with_users} have registered users, ${s.empty_auctions} are empty.`
+        " — showing active & upcoming by default (past blocks moved to Closed Bids)."
       )
     );
     if (s.total_new_users > 0) {
@@ -968,23 +1013,100 @@
     el.progressBanner.classList.add("complete");
 
     const cards = [
-      { label: "Total Blocks", value: s.total_auctions, sub: `${registry.categories.length} categories`, cls: "primary" },
-      { label: "With Users", value: s.with_users, sub: "Click to view popup", cls: "accent" },
-      { label: "Empty Blocks", value: s.empty_auctions, sub: "0 users found", cls: "amber" },
-      { label: "Total Registrations", value: s.total_registrations, sub: `${s.unique_users} unique users`, cls: "accent" },
-      { label: "Districts", value: registry.districts.length, sub: "Across Punjab", cls: "" },
+      {
+        label: "Running Now",
+        value: counts.running,
+        sub: counts.running > 0 ? "Click for live top 3" : "No live block right now",
+        cls: counts.running > 0 ? "running-kpi" : "",
+        onClick: () => {
+          state.status = "running";
+          state.date = "ALL";
+          state.sort = "live_bid_desc";
+          state.view = "blocks";
+          el.statusSelect.value = "running";
+          el.dateSelect.value = "ALL";
+          el.sortSelect.value = "live_bid_desc";
+          syncViewButtons();
+          syncTodayButton();
+          syncRunningButton();
+          syncFavoritesButton();
+          render();
+        },
+      },
+      {
+        label: "Upcoming",
+        value: counts.upcoming,
+        sub: "Active & upcoming view",
+        cls: "primary",
+        onClick: () => {
+          state.status = "active_upcoming";
+          state.date = "ALL";
+          state.sort = "checked_desc";
+          state.view = "blocks";
+          el.statusSelect.value = "active_upcoming";
+          el.dateSelect.value = "ALL";
+          el.sortSelect.value = "checked_desc";
+          syncViewButtons();
+          syncTodayButton();
+          syncRunningButton();
+          syncFavoritesButton();
+          render();
+        },
+      },
+      {
+        label: "Closed Bids",
+        value: counts.closed,
+        sub: `${counts.closedWithBids} with bids • View table`,
+        cls: "sky",
+        onClick: () => {
+          state.view = "closed_bids";
+          syncViewButtons();
+          render();
+        },
+      },
+      {
+        label: "With Users",
+        value: s.with_users,
+        sub: `${counts.activeWithUsers} active/upcoming • ${s.empty_auctions} empty`,
+        cls: "accent",
+        onClick: () => {
+          state.status = "has_users";
+          state.date = "ALL";
+          state.view = "blocks";
+          el.statusSelect.value = "has_users";
+          el.dateSelect.value = "ALL";
+          syncViewButtons();
+          syncTodayButton();
+          syncRunningButton();
+          syncFavoritesButton();
+          render();
+        },
+      },
+      {
+        label: "Registrations",
+        value: s.total_registrations,
+        sub: `${s.unique_users} unique • ${registry.districts.length} districts`,
+        cls: "amber",
+        onClick: () => {
+          state.view = "users_summary";
+          syncViewButtons();
+          render();
+        },
+      },
     ];
 
     el.kpiGrid.textContent = "";
     cards.forEach((c) => {
-      const card = makeEl("div", `kpi-card ${c.cls}`);
+      const card = makeEl("button", `kpi-card is-clickable ${c.cls}`);
+      card.type = "button";
       card.appendChild(makeEl("div", "kpi-label", c.label));
       card.appendChild(makeEl("div", "kpi-value tabular", formatNumber(c.value)));
       card.appendChild(makeEl("div", "kpi-sub", c.sub));
+      card.addEventListener("click", c.onClick);
       el.kpiGrid.appendChild(card);
     });
 
-    el.footerMeta.textContent = `Updated: ${s.generated_at} • ${s.total_auctions} separate mobile-responsive pages in blocks/`;
+    el.footerMeta.textContent = `Updated: ${s.generated_at} • ${counts.running} running, ${counts.upcoming} upcoming, ${counts.closed} closed • ${s.total_auctions} separate pages in blocks/`;
   }
 
   function renderFilterOptions() {
@@ -1101,6 +1223,7 @@
 
   function sortAuctions(list) {
     const copy = list.slice();
+    const nowMs = Date.now();
     copy.sort((a, b) => {
       const favDiff = (isFavorite(b) ? 1 : 0) - (isFavorite(a) ? 1 : 0);
       if (favDiff !== 0) return favDiff;
@@ -1121,6 +1244,12 @@
           return (a.block_name || "").localeCompare(b.block_name || "");
         case "checked_desc":
         default: {
+          if (state.status === "active_upcoming" && state.date === "ALL") {
+            const runDiff = (isAuctionRunning(b, nowMs) ? 1 : 0) - (isAuctionRunning(a, nowMs) ? 1 : 0);
+            if (runDiff !== 0) return runDiff;
+            const dateDiff = (a.start_date_time || "9999").localeCompare(b.start_date_time || "9999");
+            if (dateDiff !== 0) return dateDiff;
+          }
           const uDiff = (b.registered_count || 0) - (a.registered_count || 0);
           if (uDiff !== 0) return uDiff;
           return (a.block_name || "").localeCompare(b.block_name || "");
@@ -1137,12 +1266,16 @@
       if (state.category !== "ALL" && auction.category !== state.category) return false;
       if (state.district !== "ALL" && auction.district !== state.district) return false;
       if (state.date !== "ALL" && auctionDateKey(auction) !== state.date) return false;
+      if (state.status === "active_upcoming" && state.date === "ALL" && isAuctionClosed(auction, nowMs)) return false;
+      if (state.status === "closed" && !isAuctionClosed(auction, nowMs)) return false;
       if (state.status === "running" && !isAuctionRunning(auction, nowMs)) return false;
       if (state.status === "favorites" && !isFavorite(auction)) return false;
       if (state.status === "live_bids" && !(getMaxBid(auction) > 0 || getBidCount(auction) > 0)) return false;
       if (state.status === "updated" && !(auction.new_users_count > 0)) return false;
       if (
         state.status !== "ALL" &&
+        state.status !== "active_upcoming" &&
+        state.status !== "closed" &&
         state.status !== "updated" &&
         state.status !== "running" &&
         state.status !== "favorites" &&
@@ -1484,7 +1617,38 @@
   }
 
   function renderBlocksView(auctions) {
-    if (state.status === "running") {
+    if (state.status === "active_upcoming" && state.date === "ALL") {
+      const counts = getLifecycleCounts();
+      if (counts.closed > 0) {
+        const banner = makeEl("div", "feed-banner active-summary-banner");
+        banner.appendChild(
+          makeEl(
+            "span",
+            "tabular",
+            `Showing ${auctions.length} active & upcoming ${auctions.length === 1 ? "block" : "blocks"} (${counts.running} running, ${counts.upcoming} upcoming) • ${counts.closed} past/closed moved to Closed Bids`
+          )
+        );
+        const actions = makeEl("div", "banner-actions");
+        const viewClosedBtn = makeEl("button", "btn btn-primary-soft btn-sm", `View Closed (${counts.closed})`);
+        viewClosedBtn.type = "button";
+        viewClosedBtn.addEventListener("click", () => {
+          state.view = "closed_bids";
+          syncViewButtons();
+          render();
+        });
+        const showAllBtn = makeEl("button", "btn btn-outline btn-sm", `Show All (${counts.total})`);
+        showAllBtn.type = "button";
+        showAllBtn.addEventListener("click", () => {
+          state.status = "ALL";
+          el.statusSelect.value = "ALL";
+          render();
+        });
+        actions.appendChild(viewClosedBtn);
+        actions.appendChild(showAllBtn);
+        banner.appendChild(actions);
+        el.contentArea.appendChild(banner);
+      }
+    } else if (state.status === "running") {
       const totalRunning = countRunningAuctions();
       const banner = makeEl("div", "feed-banner running-banner");
       banner.appendChild(
@@ -2385,6 +2549,9 @@
       el.resultsSummary.textContent = `Showing ${filteredUsers.length} of ${userDirectory.length} unique users`;
     } else if (state.view === "users") {
       el.resultsSummary.textContent = `Showing ${userRows.length} registered entries across ${new Set(userRows.map((r) => r.auction.auction_item_id)).size} blocks`;
+    } else if (state.status === "active_upcoming" && state.date === "ALL") {
+      const counts = getLifecycleCounts();
+      el.resultsSummary.textContent = `Showing ${auctions.length} active & upcoming ${auctions.length === 1 ? "block" : "blocks"} (${userRows.length} registered users) • ${counts.closed} closed hidden`;
     } else {
       el.resultsSummary.textContent = `Showing ${auctions.length} of ${registry.summary.total_auctions} blocks (${userRows.length} registered users)`;
     }
@@ -2415,6 +2582,8 @@
             ? "Abhi koi block running nahi hai — saari active blocks close ho chuki hain ya abhi start nahi hui."
             : state.status === "favorites"
             ? "Abhi koi block favorite nahi hai — kisi bhi block card, Live Feed, ya Closed Bids ke ☆ star button par click karke yahan save karein."
+            : state.status === "active_upcoming" && state.date === "ALL"
+            ? "Abhi koi active ya upcoming block match nahi hua — guzri hui blocks dekhne ke liye 'Closed Bids' ya 'All Blocks (Incl. Closed)' select karein."
             : "No blocks match your current filters."
         )
       );
@@ -2564,9 +2733,9 @@
       const todayKey = getTodayKeyPKT();
       const alreadyTodayBlocks = state.date === todayKey && state.view === "blocks" && state.status !== "running" && state.status !== "favorites";
       state.date = alreadyTodayBlocks ? "ALL" : todayKey;
-      if (state.status === "running" || state.status === "favorites") {
-        state.status = "ALL";
-        el.statusSelect.value = "ALL";
+      if (state.status === "running" || state.status === "favorites" || state.status === "closed") {
+        state.status = "active_upcoming";
+        el.statusSelect.value = "active_upcoming";
       }
       state.view = "blocks";
       el.dateSelect.value = state.date === "ALL" || Array.from(el.dateSelect.options).some((o) => o.value === state.date)
@@ -2583,7 +2752,7 @@
   if (el.favoritesBtn) {
     el.favoritesBtn.addEventListener("click", () => {
       const alreadyFav = state.status === "favorites" && state.view === "blocks";
-      state.status = alreadyFav ? "ALL" : "favorites";
+      state.status = alreadyFav ? "active_upcoming" : "favorites";
       if (!alreadyFav) {
         state.date = "ALL";
         el.dateSelect.value = "ALL";
@@ -2609,12 +2778,15 @@
   if (el.runningNowBtn) {
     el.runningNowBtn.addEventListener("click", () => {
       const alreadyRunning = state.status === "running" && state.view === "blocks";
-      state.status = alreadyRunning ? "ALL" : "running";
+      state.status = alreadyRunning ? "active_upcoming" : "running";
       if (!alreadyRunning) {
         state.date = "ALL";
         el.dateSelect.value = "ALL";
         state.sort = "live_bid_desc";
         el.sortSelect.value = "live_bid_desc";
+      } else {
+        state.sort = "checked_desc";
+        el.sortSelect.value = "checked_desc";
       }
       el.statusSelect.value = state.status;
       state.view = "blocks";

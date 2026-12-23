@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Punjab Mines E-Auction — Live Portal</title>
-  <link rel="stylesheet" href="styles.css?v=20261223f" />
+  <link rel="stylesheet" href="styles.css?v=20261223g" />
 </head>
 <body>
   <!-- Login Gate -->
@@ -123,13 +123,15 @@
         <select id="dateSelect" class="select-control" aria-label="Filter by bidding date"></select>
 
         <select id="statusSelect" class="select-control" aria-label="Filter by user status">
-          <option value="ALL">All Blocks</option>
+          <option value="active_upcoming" selected>Active &amp; Upcoming</option>
           <option value="running">Running Now (Active)</option>
           <option value="favorites">Favorites Only (★)</option>
           <option value="live_bids">Live Bids Only</option>
           <option value="updated">New Additions (NEW)</option>
           <option value="has_users">Has Registered Users</option>
           <option value="empty">Empty (0 Users)</option>
+          <option value="closed">Closed / Ended</option>
+          <option value="ALL">All Blocks (Incl. Closed)</option>
         </select>
 
         <select id="sortSelect" class="select-control" aria-label="Sort blocks">
@@ -236,8 +238,8 @@
   </div><!-- /#appShell -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="data/live_config.js?v=20261223f"></script>
-  <script src="data/registered_data.js?v=20261223f"></script>
-  <script src="app.js?v=20261223f"></script>
+  <script src="data/live_config.js?v=20261223g"></script>
+  <script src="data/registered_data.js?v=20261223g"></script>
+  <script src="app.js?v=20261223g"></script>
 </body>
 </html>
