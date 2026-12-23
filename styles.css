@@ -909,34 +909,49 @@ body {
   color: var(--primary-dark);
 }
 
-.progress-meter-wrap {
+.progress-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  min-width: 240px;
+  gap: 8px;
 }
 
-.progress-track {
-  flex: 1;
-  height: 8px;
-  background: #e5ecef;
+.status-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
   border-radius: 999px;
-  overflow: hidden;
-  min-width: 140px;
-}
-
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
-  border-radius: 999px;
-  transition: width 0.3s ease;
-}
-
-.progress-pct {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--primary);
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
   white-space: nowrap;
+}
+
+.status-chip.is-running {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fbbf24;
+}
+
+.status-chip.is-upcoming {
+  background: #e6f4f7;
+  color: #0f4c5c;
+  border-color: #b7dde6;
+}
+
+.status-chip.is-closed {
+  background: #f0f9ff;
+  color: #0369a1;
+  border-color: #bae6fd;
 }
 
 /* KPI Grid */
@@ -2656,19 +2671,23 @@ tbody tr:hover {
     line-height: 1.35;
   }
 
-  .progress-meter-wrap {
+  .progress-actions {
     width: 100%;
-    min-width: 0;
-    gap: 8px;
+    gap: 6px;
   }
 
-  .progress-track {
-    height: 6px;
-    min-width: 0;
+  .progress-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 
-  .progress-pct {
+  .status-pills-wrap {
+    gap: 6px;
+  }
+
+  .status-chip {
     font-size: 11px;
+    padding: 3px 8px;
   }
 
   .kpi-grid {

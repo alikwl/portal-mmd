@@ -166,6 +166,28 @@
     registry.summary.total_new_users = registry.auctions.reduce((s, a) => s + (a.users || []).filter((u) => u.is_new).length, 0);
     registry.summary.updated_blocks = registry.auctions.filter((a) => (a.users || []).some((u) => u.is_new)).length;
     registry.summary.unique_users = userDirectory.length;
+
+    // Keep category counts in sync when live-discovered blocks are merged
+    const catMap = new Map();
+    registry.auctions.forEach((a) => {
+      const cat = a.category || "Uncategorized";
+      if (!catMap.has(cat)) {
+        catMap.set(cat, { name: cat, total_blocks: 0, checked_blocks: 0, with_users: 0, empty_blocks: 0, pending_blocks: 0, total_registrations: 0 });
+      }
+      const c = catMap.get(cat);
+      c.total_blocks += 1;
+      c.checked_blocks += 1;
+      const uLen = (a.users || []).length;
+      if (uLen > 0) c.with_users += 1;
+      else c.empty_blocks += 1;
+      c.total_registrations += uLen;
+    });
+    const prevOrder = new Map((registry.categories || []).map((c, idx) => [c.name, idx]));
+    registry.categories = Array.from(catMap.values()).sort((a, b) => {
+      const ia = prevOrder.has(a.name) ? prevOrder.get(a.name) : 9999;
+      const ib = prevOrder.has(b.name) ? prevOrder.get(b.name) : 9999;
+      return ia - ib || b.total_blocks - a.total_blocks || a.name.localeCompare(b.name);
+    });
   }
 
   rebuildUserDirectory();
@@ -173,8 +195,7 @@
   const el = {
     progressBanner: document.getElementById("progressBanner"),
     progressText: document.getElementById("progressText"),
-    progressFill: document.getElementById("progressFill"),
-    progressPct: document.getElementById("progressPct"),
+    progressActions: document.getElementById("progressActions"),
     kpiGrid: document.getElementById("kpiGrid"),
     searchInput: document.getElementById("searchInput"),
     clearSearchBtn: document.getElementById("clearSearchBtn"),
@@ -734,15 +755,13 @@
         no_of_bids: Number(row.no_of_bids || 0),
         bidding_list: [],
         users: [],
+        is_live_only: true,
       };
       registry.auctions.push(auction);
       registry.summary.total_auctions = registry.auctions.length;
       if (auction.district && !registry.districts.includes(auction.district)) {
         registry.districts.push(auction.district);
         registry.districts.sort();
-      }
-      if (auction.category && !registry.categories.some((c) => c.name === auction.category)) {
-        registry.categories.push({ name: auction.category, total_blocks: 1, checked_blocks: 1, with_users: 0, empty_blocks: 1, pending_blocks: 0, total_registrations: 0 });
       }
       dirty = true;
     }
@@ -987,28 +1006,67 @@
   function renderHeaderStats() {
     const s = registry.summary;
     const counts = getLifecycleCounts();
-    const closedPct = counts.total > 0 ? Math.round((counts.closed / counts.total) * 100) : 0;
 
-    el.progressFill.style.width = `${closedPct}%`;
-    el.progressPct.textContent = `${counts.closed} / ${counts.total} closed (${closedPct}%)`;
     el.progressText.textContent = "";
-    el.progressText.appendChild(
+    const pillsWrap = makeEl("div", "status-pills-wrap");
+    pillsWrap.appendChild(
       makeEl(
-        "strong",
-        "",
-        `${counts.running} Running Now • ${counts.upcoming} Upcoming • ${counts.closed} Closed`
+        "span",
+        `status-chip tabular${counts.running > 0 ? " is-running" : ""}`,
+        `${counts.running} Running`
       )
     );
-    el.progressText.appendChild(
-      document.createTextNode(
-        " — showing active & upcoming by default (past blocks moved to Closed Bids)."
-      )
+    pillsWrap.appendChild(
+      makeEl("span", "status-chip is-upcoming tabular", `${counts.upcoming} Upcoming`)
+    );
+    pillsWrap.appendChild(
+      makeEl("span", "status-chip is-closed tabular", `${counts.closed} Closed`)
     );
     if (s.total_new_users > 0) {
-      el.progressText.appendChild(document.createTextNode(" "));
-      el.progressText.appendChild(
-        makeEl("span", "badge badge-updated tabular", `+${s.total_new_users} (NEW) in ${s.updated_blocks} ${s.updated_blocks === 1 ? "block" : "blocks"}`)
+      pillsWrap.appendChild(
+        makeEl("span", "badge badge-updated tabular", `+${s.total_new_users} (NEW)`)
       );
+    }
+    el.progressText.appendChild(pillsWrap);
+
+    if (el.progressActions) {
+      el.progressActions.textContent = "";
+      if (state.status === "active_upcoming" && state.view === "blocks" && state.date === "ALL") {
+        if (counts.closed > 0) {
+          const viewClosedBtn = makeEl("button", "btn btn-primary-soft btn-sm", `View Closed (${counts.closed})`);
+          viewClosedBtn.type = "button";
+          viewClosedBtn.addEventListener("click", () => {
+            state.view = "closed_bids";
+            syncViewButtons();
+            render();
+          });
+          el.progressActions.appendChild(viewClosedBtn);
+        }
+        const showAllBtn = makeEl("button", "btn btn-outline btn-sm", `Show All (${counts.total})`);
+        showAllBtn.type = "button";
+        showAllBtn.addEventListener("click", () => {
+          state.status = "ALL";
+          el.statusSelect.value = "ALL";
+          render();
+        });
+        el.progressActions.appendChild(showAllBtn);
+      } else {
+        const backBtn = makeEl("button", "btn btn-outline btn-sm", `Active & Upcoming (${counts.running + counts.upcoming})`);
+        backBtn.type = "button";
+        backBtn.addEventListener("click", () => {
+          state.status = "active_upcoming";
+          state.date = "ALL";
+          state.view = "blocks";
+          el.statusSelect.value = "active_upcoming";
+          el.dateSelect.value = "ALL";
+          syncViewButtons();
+          syncTodayButton();
+          syncRunningButton();
+          syncFavoritesButton();
+          render();
+        });
+        el.progressActions.appendChild(backBtn);
+      }
     }
     el.progressBanner.classList.add("complete");
 
@@ -1110,6 +1168,7 @@
   }
 
   function renderFilterOptions() {
+    const prevDistrict = state.district || "ALL";
     el.districtSelect.textContent = "";
     const allOpt = makeEl("option", "", "All Districts");
     allOpt.value = "ALL";
@@ -1119,7 +1178,9 @@
       opt.value = d;
       el.districtSelect.appendChild(opt);
     });
+    el.districtSelect.value = prevDistrict === "ALL" || registry.districts.includes(prevDistrict) ? prevDistrict : "ALL";
 
+    const prevDate = state.date || "ALL";
     const dateCounts = new Map();
     registry.auctions.forEach((a) => {
       const dk = auctionDateKey(a);
@@ -1136,6 +1197,7 @@
         opt.value = dk;
         el.dateSelect.appendChild(opt);
       });
+    el.dateSelect.value = prevDate === "ALL" || dateCounts.has(prevDate) ? prevDate : "ALL";
 
     if (el.todayOnlyBtn) {
       const todayKey = getTodayKeyPKT();
@@ -1457,11 +1519,24 @@
 
     const actions = makeEl("div", "card-footer-actions");
     actions.appendChild(createFavStarBtn(auction, false));
-    const pageLink = makeEl("a", "btn btn-outline btn-sm", "Page ↗");
-    pageLink.href = blockPageHref(auction);
-    pageLink.title = "Open separate mobile-responsive page";
-    pageLink.addEventListener("click", (e) => e.stopPropagation());
-    actions.appendChild(pageLink);
+    if (auction.is_live_only) {
+      const liveUrl = safeHttpsUrl(auction.url);
+      if (liveUrl) {
+        const portalLink = makeEl("a", "btn btn-outline btn-sm", "Portal ↗");
+        portalLink.href = liveUrl;
+        portalLink.target = "_blank";
+        portalLink.rel = "noopener noreferrer";
+        portalLink.title = "Open live auction portal";
+        portalLink.addEventListener("click", (e) => e.stopPropagation());
+        actions.appendChild(portalLink);
+      }
+    } else {
+      const pageLink = makeEl("a", "btn btn-outline btn-sm", "Page ↗");
+      pageLink.href = blockPageHref(auction);
+      pageLink.title = "Open separate mobile-responsive page";
+      pageLink.addEventListener("click", (e) => e.stopPropagation());
+      actions.appendChild(pageLink);
+    }
     footer.appendChild(actions);
 
     card.appendChild(footer);
@@ -1578,7 +1653,12 @@
     el.modalStatBoxes.appendChild(buildStatBoxes(auction));
     renderModalLiveBids(auction);
 
-    el.modalPageLink.href = blockPageHref(auction);
+    if (auction.is_live_only) {
+      el.modalPageLink.hidden = true;
+    } else {
+      el.modalPageLink.hidden = false;
+      el.modalPageLink.href = blockPageHref(auction);
+    }
     syncModalFavButton();
     const liveUrl = safeHttpsUrl(auction.url);
     if (liveUrl) {
@@ -1617,38 +1697,7 @@
   }
 
   function renderBlocksView(auctions) {
-    if (state.status === "active_upcoming" && state.date === "ALL") {
-      const counts = getLifecycleCounts();
-      if (counts.closed > 0) {
-        const banner = makeEl("div", "feed-banner active-summary-banner");
-        banner.appendChild(
-          makeEl(
-            "span",
-            "tabular",
-            `Showing ${auctions.length} active & upcoming ${auctions.length === 1 ? "block" : "blocks"} (${counts.running} running, ${counts.upcoming} upcoming) • ${counts.closed} past/closed moved to Closed Bids`
-          )
-        );
-        const actions = makeEl("div", "banner-actions");
-        const viewClosedBtn = makeEl("button", "btn btn-primary-soft btn-sm", `View Closed (${counts.closed})`);
-        viewClosedBtn.type = "button";
-        viewClosedBtn.addEventListener("click", () => {
-          state.view = "closed_bids";
-          syncViewButtons();
-          render();
-        });
-        const showAllBtn = makeEl("button", "btn btn-outline btn-sm", `Show All (${counts.total})`);
-        showAllBtn.type = "button";
-        showAllBtn.addEventListener("click", () => {
-          state.status = "ALL";
-          el.statusSelect.value = "ALL";
-          render();
-        });
-        actions.appendChild(viewClosedBtn);
-        actions.appendChild(showAllBtn);
-        banner.appendChild(actions);
-        el.contentArea.appendChild(banner);
-      }
-    } else if (state.status === "running") {
+    if (state.status === "running") {
       const totalRunning = countRunningAuctions();
       const banner = makeEl("div", "feed-banner running-banner");
       banner.appendChild(
@@ -2559,6 +2608,7 @@
     syncCategoriesToggle();
     syncRunningButton();
     syncFavoritesButton();
+    if (dashboardInitialized) renderHeaderStats();
     el.contentArea.textContent = "";
     if (state.view === "closed_bids") {
       renderClosedBidsView();
