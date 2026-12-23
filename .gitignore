@@ -1,10 +1,20 @@
-# NEVER commit raw API dumps containing account credentials/hashes
+# Raw source dumps, backups, and sensitive local files (NEVER commit)
 70 links.json
 100links.json
 62 links.json
 fresh_70_scan*.json
 fresh_162_scan*.json
+applications_local_full_details.json
+applications_local_*.csv
+*.xlsx
+*.csv
+mmd/
+portal/
+auction-extension/
 scripts/live_feeder.local.js
+*.local.js
+.env
+.env.*
 *.bak
 __pycache__/
 *.pyc
