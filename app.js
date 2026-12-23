@@ -103,55 +103,72 @@
     return btn;
   }
 
-  // Compute unique user directory with exact list of blocks registered in
+  // Compute unique user directory with exact list of blocks registered in (rebuilt on live reg sync)
   const userDirectoryMap = new Map();
-  registry.auctions.forEach((auction) => {
-    (auction.users || []).forEach((user) => {
-      const uid = user.user_id || user.registered_user;
-      if (!uid) return;
-      if (!userDirectoryMap.has(uid)) {
-        userDirectoryMap.set(uid, {
-          user_id: user.user_id || "",
-          registered_user: user.registered_user || "",
-          firm_name: user.firm_name || "",
-          phone: user.phone || "",
-          cnic: user.cnic || "",
-          user_address: user.user_address || "",
-          blocks: [],
-          categoriesSet: new Set(),
-          total_reserved_price: 0,
-        });
-      }
-      const entry = userDirectoryMap.get(uid);
-      if (!entry.firm_name && user.firm_name) entry.firm_name = user.firm_name;
-      if (!entry.phone && user.phone) entry.phone = user.phone;
-      if (!entry.cnic && user.cnic) entry.cnic = user.cnic;
-      if (!entry.user_address && user.user_address) entry.user_address = user.user_address;
-      entry.blocks.push({
-        auction,
-        bid_status: user.bid_status || "No Bid Yet",
-        is_new: Boolean(user.is_new),
-        added_at: user.added_at || null,
-      });
-      if (auction.category) entry.categoriesSet.add(auction.category);
-      entry.total_reserved_price += Number(auction.reserved_price || 0);
-    });
-  });
-
-  const userDirectory = Array.from(userDirectoryMap.values())
-    .map((u) => ({
-      ...u,
-      block_count: u.blocks.length,
-      new_block_count: u.blocks.filter((b) => b.is_new).length,
-      has_new: u.blocks.some((b) => b.is_new),
-      categories: Array.from(u.categoriesSet).sort(),
-    }))
-    .sort((a, b) => b.block_count - a.block_count || a.registered_user.localeCompare(b.registered_user));
-
+  let userDirectory = [];
   const userBlockCounts = new Map();
-  userDirectory.forEach((u) => {
-    if (u.user_id) userBlockCounts.set(u.user_id, u.block_count);
-  });
+
+  function rebuildUserDirectory() {
+    userDirectoryMap.clear();
+    userBlockCounts.clear();
+    registry.auctions.forEach((auction) => {
+      (auction.users || []).forEach((user) => {
+        const uid = user.user_id || user.registered_user;
+        if (!uid) return;
+        if (!userDirectoryMap.has(uid)) {
+          userDirectoryMap.set(uid, {
+            user_id: user.user_id || "",
+            registered_user: user.registered_user || "",
+            firm_name: user.firm_name || "",
+            phone: user.phone || "",
+            cnic: user.cnic || "",
+            user_address: user.user_address || "",
+            blocks: [],
+            categoriesSet: new Set(),
+            total_reserved_price: 0,
+          });
+        }
+        const entry = userDirectoryMap.get(uid);
+        if (!entry.firm_name && user.firm_name) entry.firm_name = user.firm_name;
+        if (!entry.phone && user.phone) entry.phone = user.phone;
+        if (!entry.cnic && user.cnic) entry.cnic = user.cnic;
+        if (!entry.user_address && user.user_address) entry.user_address = user.user_address;
+        entry.blocks.push({
+          auction,
+          bid_status: user.bid_status || "No Bid Yet",
+          is_new: Boolean(user.is_new),
+          added_at: user.added_at || null,
+        });
+        if (auction.category) entry.categoriesSet.add(auction.category);
+        entry.total_reserved_price += Number(auction.reserved_price || 0);
+      });
+    });
+
+    userDirectory = Array.from(userDirectoryMap.values())
+      .map((u) => ({
+        ...u,
+        block_count: u.blocks.length,
+        new_block_count: u.blocks.filter((b) => b.is_new).length,
+        has_new: u.blocks.some((b) => b.is_new),
+        categories: Array.from(u.categoriesSet).sort(),
+      }))
+      .sort((a, b) => b.block_count - a.block_count || a.registered_user.localeCompare(b.registered_user));
+
+    userDirectory.forEach((u) => {
+      if (u.user_id) userBlockCounts.set(u.user_id, u.block_count);
+    });
+
+    registry.summary.total_auctions = registry.auctions.length;
+    registry.summary.checked_auctions = registry.auctions.length;
+    registry.summary.with_users = registry.auctions.filter((a) => (a.users || []).length > 0).length;
+    registry.summary.empty_auctions = registry.auctions.length - registry.summary.with_users;
+    registry.summary.total_registrations = registry.auctions.reduce((s, a) => s + (a.users || []).length, 0);
+    registry.summary.total_new_users = registry.auctions.reduce((s, a) => s + (a.users || []).filter((u) => u.is_new).length, 0);
+    registry.summary.updated_blocks = registry.auctions.filter((a) => (a.users || []).some((u) => u.is_new)).length;
+    registry.summary.unique_users = userDirectory.length;
+  }
+
+  rebuildUserDirectory();
 
   const el = {
     progressBanner: document.getElementById("progressBanner"),
@@ -645,8 +662,109 @@
     el.modalLiveBidsArea.appendChild(box);
   }
 
+  function isPlaceholderName(name) {
+    const s = String(name || "").trim().toLowerCase();
+    return !s || s.startsWith("user #") || s.startsWith("new user") || s.startsWith("excise user #") || /^\d+$/.test(s);
+  }
+
+  function mergeLiveMetaAndRegistrations(row) {
+    if (!row || row.auction_item_id === undefined) return false;
+    const id = Number(row.auction_item_id);
+    let dirty = false;
+    let auction = registry.auctions.find((a) => Number(a.auction_item_id) === id);
+
+    // 1. Auto-add brand-new discovered auction block from live Supabase metadata
+    if (!auction && row.auction_meta_json && typeof row.auction_meta_json === "object") {
+      const m = row.auction_meta_json;
+      auction = {
+        auction_item_id: id,
+        source: m.source || (id >= 900000 ? "excise" : "mmd"),
+        source_id: m.source_id || id,
+        uidd: m.uidd || "",
+        block_name: m.block_name || `Block #${id}`,
+        address: m.address || "",
+        district: m.district || "",
+        category: m.category || "Uncategorized",
+        raw_mineral: m.category || "",
+        reserved_price: m.reserved_price ? Number(m.reserved_price) : null,
+        start_date_time: m.start_date_time || "",
+        end_date_time: m.end_date_time || row.end_date_time || "",
+        url: m.url || "",
+        scrape_status: "empty",
+        registered_count: 0,
+        new_users_count: 0,
+        max_bid: Number(row.max_bid || 0),
+        no_of_bids: Number(row.no_of_bids || 0),
+        bidding_list: [],
+        users: [],
+      };
+      registry.auctions.push(auction);
+      registry.summary.total_auctions = registry.auctions.length;
+      if (auction.district && !registry.districts.includes(auction.district)) {
+        registry.districts.push(auction.district);
+        registry.districts.sort();
+      }
+      if (auction.category && !registry.categories.some((c) => c.name === auction.category)) {
+        registry.categories.push({ name: auction.category, total_blocks: 1, checked_blocks: 1, with_users: 0, empty_blocks: 1, pending_blocks: 0, total_registrations: 0 });
+      }
+      dirty = true;
+    }
+
+    if (!auction) return dirty;
+
+    // 2. Merge live registered users (never overwrite existing real CNICs or non-placeholder names)
+    if (Array.isArray(row.registered_users_json) && row.registered_users_json.length > 0) {
+      if (!Array.isArray(auction.users)) auction.users = [];
+      const existingByUid = new Map();
+      auction.users.forEach((u) => {
+        if (u && u.user_id) existingByUid.set(String(u.user_id), u);
+      });
+
+      row.registered_users_json.forEach((lu, idx) => {
+        if (!lu || !lu.user_id) return;
+        const uid = resolveUserIdKey(lu.user_id, auction);
+        const liveName = String(lu.registered_user || "").trim();
+        const prev = existingByUid.get(uid);
+        if (prev) {
+          if (isPlaceholderName(prev.registered_user) && liveName && !isPlaceholderName(liveName)) {
+            prev.registered_user = liveName;
+            dirty = true;
+          }
+          if (!prev.firm_name && lu.firm_name) { prev.firm_name = String(lu.firm_name).trim(); dirty = true; }
+          if (!prev.phone && lu.phone) { prev.phone = String(lu.phone).trim(); dirty = true; }
+          if (!prev.user_address && lu.user_address) { prev.user_address = String(lu.user_address).trim(); dirty = true; }
+        } else {
+          const newEntry = {
+            index: auction.users.length + 1,
+            user_id: uid,
+            registered_user: liveName || `User #${uid}`,
+            firm_details: [lu.firm_name, lu.phone, lu.user_address].filter(Boolean).join(" | "),
+            firm_name: String(lu.firm_name || "").trim(),
+            phone: String(lu.phone || "").trim(),
+            cnic: "",
+            user_address: String(lu.user_address || "").trim(),
+            bid_status: "No Bid Yet",
+            is_new: true,
+            added_at: row.reg_synced_at || row.updated_at || new Date().toISOString(),
+          };
+          auction.users.push(newEntry);
+          existingByUid.set(uid, newEntry);
+          dirty = true;
+        }
+      });
+
+      if (dirty) {
+        auction.registered_count = auction.users.length;
+        auction.new_users_count = auction.users.filter((u) => u.is_new).length;
+        auction.scrape_status = auction.users.length > 0 ? "has_users" : "empty";
+      }
+    }
+
+    return dirty;
+  }
+
   function applyLiveRow(row, isRealtimeEvent) {
-    if (!row || row.auction_item_id === undefined) return;
+    if (!row || row.auction_item_id === undefined) return false;
     const id = Number(row.auction_item_id);
     const prev = liveBidsMap.get(id);
     const changedBid =
@@ -656,12 +774,20 @@
     liveBidsMap.set(id, row);
     if (row.updated_at) state.liveLastUpdated = row.updated_at;
 
+    const regChanged = mergeLiveMetaAndRegistrations(row);
+    if (regChanged && isRealtimeEvent) {
+      rebuildUserDirectory();
+      renderHeaderStats();
+      renderFilterOptions();
+    }
+
     if (changedBid) {
       state.flashedIds.add(id);
       setTimeout(() => {
         state.flashedIds.delete(id);
       }, 1600);
     }
+    return regChanged;
   }
 
   function getSupabaseClient() {
@@ -687,7 +813,15 @@
         updateLivePill("offline", "Live Unavailable");
         return false;
       }
-      (data || []).forEach((row) => applyLiveRow(row, false));
+      let anyRegChanged = false;
+      (data || []).forEach((row) => {
+        if (applyLiveRow(row, false)) anyRegChanged = true;
+      });
+      if (anyRegChanged) {
+        rebuildUserDirectory();
+        renderHeaderStats();
+        renderFilterOptions();
+      }
       updateLivePill("online");
       updateLiveFeedTabLabel();
       render();
